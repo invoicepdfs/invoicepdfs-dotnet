@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
 VisualStudioVersion = 12.0.0.0
 MinimumVisualStudioVersion = 10.0.0.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoicePDFs", "src\InvoicePDFs\InvoicePDFs.csproj", "{CDC88F8C-FAF4-4C74-879B-D975E6422565}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoicePDFs", "src\InvoicePDFs\InvoicePDFs.csproj", "{44DAC7B8-F450-4ACC-8180-85D13EE0CB36}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoicePDFs.Test", "src\InvoicePDFs.Test\InvoicePDFs.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{CDC88F8C-FAF4-4C74-879B-D975E6422565}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CDC88F8C-FAF4-4C74-879B-D975E6422565}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CDC88F8C-FAF4-4C74-879B-D975E6422565}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CDC88F8C-FAF4-4C74-879B-D975E6422565}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44DAC7B8-F450-4ACC-8180-85D13EE0CB36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44DAC7B8-F450-4ACC-8180-85D13EE0CB36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44DAC7B8-F450-4ACC-8180-85D13EE0CB36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44DAC7B8-F450-4ACC-8180-85D13EE0CB36}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU
