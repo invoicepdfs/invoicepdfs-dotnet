@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchResponse</returns>
         BatchResponse CancelBatch(string batchId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchResponse</returns>
         ApiResponse<BatchResponse> CancelBatchWithHttpInfo(string batchId, int operationIndex = 0);
@@ -79,7 +79,7 @@ namespace InvoicePDFs.Api
         /// Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>System.IO.Stream</returns>
         System.IO.Stream DownloadBatch(string batchId, int operationIndex = 0);
@@ -91,7 +91,7 @@ namespace InvoicePDFs.Api
         /// Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of System.IO.Stream</returns>
         ApiResponse<System.IO.Stream> DownloadBatchWithHttpInfo(string batchId, int operationIndex = 0);
@@ -102,7 +102,7 @@ namespace InvoicePDFs.Api
         /// A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchResponse</returns>
         BatchResponse GetBatch(string batchId, int operationIndex = 0);
@@ -114,7 +114,7 @@ namespace InvoicePDFs.Api
         /// A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchResponse</returns>
         ApiResponse<BatchResponse> GetBatchWithHttpInfo(string batchId, int operationIndex = 0);
@@ -125,9 +125,9 @@ namespace InvoicePDFs.Api
         /// Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchItemsListResponse</returns>
         BatchItemsListResponse ListBatchItems(string batchId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -139,9 +139,9 @@ namespace InvoicePDFs.Api
         /// Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchItemsListResponse</returns>
         ApiResponse<BatchItemsListResponse> ListBatchItemsWithHttpInfo(string batchId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -152,8 +152,8 @@ namespace InvoicePDFs.Api
         /// Batch jobs on this account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchesListResponse</returns>
         BatchesListResponse ListBatches(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -165,8 +165,8 @@ namespace InvoicePDFs.Api
         /// Batch jobs on this account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchesListResponse</returns>
         ApiResponse<BatchesListResponse> ListBatchesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -186,7 +186,7 @@ namespace InvoicePDFs.Api
         /// Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchResponse</returns>
@@ -199,7 +199,7 @@ namespace InvoicePDFs.Api
         /// Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchResponse)</returns>
@@ -236,7 +236,7 @@ namespace InvoicePDFs.Api
         /// Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of System.IO.Stream</returns>
@@ -249,7 +249,7 @@ namespace InvoicePDFs.Api
         /// Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (System.IO.Stream)</returns>
@@ -261,7 +261,7 @@ namespace InvoicePDFs.Api
         /// A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchResponse</returns>
@@ -274,7 +274,7 @@ namespace InvoicePDFs.Api
         /// A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchResponse)</returns>
@@ -286,9 +286,9 @@ namespace InvoicePDFs.Api
         /// Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchItemsListResponse</returns>
@@ -301,9 +301,9 @@ namespace InvoicePDFs.Api
         /// Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchItemsListResponse)</returns>
@@ -315,8 +315,8 @@ namespace InvoicePDFs.Api
         /// Batch jobs on this account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchesListResponse</returns>
@@ -329,8 +329,8 @@ namespace InvoicePDFs.Api
         /// Batch jobs on this account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchesListResponse)</returns>
@@ -459,7 +459,7 @@ namespace InvoicePDFs.Api
         /// Cancel Batch Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchResponse</returns>
         public BatchResponse CancelBatch(string batchId, int operationIndex = 0)
@@ -472,7 +472,7 @@ namespace InvoicePDFs.Api
         /// Cancel Batch Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchResponse</returns>
         public InvoicePDFs.Client.ApiResponse<BatchResponse> CancelBatchWithHttpInfo(string batchId, int operationIndex = 0)
@@ -535,7 +535,7 @@ namespace InvoicePDFs.Api
         /// Cancel Batch Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchResponse</returns>
@@ -549,7 +549,7 @@ namespace InvoicePDFs.Api
         /// Cancel Batch Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchResponse)</returns>
@@ -773,7 +773,7 @@ namespace InvoicePDFs.Api
         /// Download Batch Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>System.IO.Stream</returns>
         public System.IO.Stream DownloadBatch(string batchId, int operationIndex = 0)
@@ -786,7 +786,7 @@ namespace InvoicePDFs.Api
         /// Download Batch Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of System.IO.Stream</returns>
         public InvoicePDFs.Client.ApiResponse<System.IO.Stream> DownloadBatchWithHttpInfo(string batchId, int operationIndex = 0)
@@ -850,7 +850,7 @@ namespace InvoicePDFs.Api
         /// Download Batch Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of System.IO.Stream</returns>
@@ -864,7 +864,7 @@ namespace InvoicePDFs.Api
         /// Download Batch Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (System.IO.Stream)</returns>
@@ -931,7 +931,7 @@ namespace InvoicePDFs.Api
         /// Get Batch A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchResponse</returns>
         public BatchResponse GetBatch(string batchId, int operationIndex = 0)
@@ -944,7 +944,7 @@ namespace InvoicePDFs.Api
         /// Get Batch A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchResponse</returns>
         public InvoicePDFs.Client.ApiResponse<BatchResponse> GetBatchWithHttpInfo(string batchId, int operationIndex = 0)
@@ -1007,7 +1007,7 @@ namespace InvoicePDFs.Api
         /// Get Batch A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchResponse</returns>
@@ -1021,7 +1021,7 @@ namespace InvoicePDFs.Api
         /// Get Batch A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchResponse)</returns>
@@ -1087,9 +1087,9 @@ namespace InvoicePDFs.Api
         /// List Batch Items Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchItemsListResponse</returns>
         public BatchItemsListResponse ListBatchItems(string batchId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1102,9 +1102,9 @@ namespace InvoicePDFs.Api
         /// List Batch Items Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchItemsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<BatchItemsListResponse> ListBatchItemsWithHttpInfo(string batchId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1175,9 +1175,9 @@ namespace InvoicePDFs.Api
         /// List Batch Items Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchItemsListResponse</returns>
@@ -1191,9 +1191,9 @@ namespace InvoicePDFs.Api
         /// List Batch Items Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="batchId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="batchId">The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchItemsListResponse)</returns>
@@ -1267,8 +1267,8 @@ namespace InvoicePDFs.Api
         /// List Batches Batch jobs on this account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BatchesListResponse</returns>
         public BatchesListResponse ListBatches(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1281,8 +1281,8 @@ namespace InvoicePDFs.Api
         /// List Batches Batch jobs on this account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BatchesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<BatchesListResponse> ListBatchesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1346,8 +1346,8 @@ namespace InvoicePDFs.Api
         /// List Batches Batch jobs on this account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BatchesListResponse</returns>
@@ -1361,8 +1361,8 @@ namespace InvoicePDFs.Api
         /// List Batches Batch jobs on this account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BatchesListResponse)</returns>

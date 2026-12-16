@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// One audit event by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AuditEventResponse</returns>
         AuditEventResponse GetAuditEvent(string auditEventId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// One audit event by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AuditEventResponse</returns>
         ApiResponse<AuditEventResponse> GetAuditEventWithHttpInfo(string auditEventId, int operationIndex = 0);
@@ -56,11 +56,11 @@ namespace InvoicePDFs.Api
         /// Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AuditEventsListResponse</returns>
         AuditEventsListResponse ListAuditEvents(int? limit = default(int?), string? cursor = default(string?), string? action = default(string?), string? resourceType = default(string?), string? resourceId = default(string?), int operationIndex = 0);
@@ -72,11 +72,11 @@ namespace InvoicePDFs.Api
         /// Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AuditEventsListResponse</returns>
         ApiResponse<AuditEventsListResponse> ListAuditEventsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? action = default(string?), string? resourceType = default(string?), string? resourceId = default(string?), int operationIndex = 0);
@@ -96,7 +96,7 @@ namespace InvoicePDFs.Api
         /// One audit event by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AuditEventResponse</returns>
@@ -109,7 +109,7 @@ namespace InvoicePDFs.Api
         /// One audit event by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AuditEventResponse)</returns>
@@ -121,11 +121,11 @@ namespace InvoicePDFs.Api
         /// Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AuditEventsListResponse</returns>
@@ -138,11 +138,11 @@ namespace InvoicePDFs.Api
         /// Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AuditEventsListResponse)</returns>
@@ -271,7 +271,7 @@ namespace InvoicePDFs.Api
         /// Get Audit Event One audit event by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AuditEventResponse</returns>
         public AuditEventResponse GetAuditEvent(string auditEventId, int operationIndex = 0)
@@ -284,7 +284,7 @@ namespace InvoicePDFs.Api
         /// Get Audit Event One audit event by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AuditEventResponse</returns>
         public InvoicePDFs.Client.ApiResponse<AuditEventResponse> GetAuditEventWithHttpInfo(string auditEventId, int operationIndex = 0)
@@ -347,7 +347,7 @@ namespace InvoicePDFs.Api
         /// Get Audit Event One audit event by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AuditEventResponse</returns>
@@ -361,7 +361,7 @@ namespace InvoicePDFs.Api
         /// Get Audit Event One audit event by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="auditEventId"></param>
+        /// <param name="auditEventId">The audit event&#39;s &#x60;id&#x60;, from the audit event list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AuditEventResponse)</returns>
@@ -427,11 +427,11 @@ namespace InvoicePDFs.Api
         /// List Audit Events Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AuditEventsListResponse</returns>
         public AuditEventsListResponse ListAuditEvents(int? limit = default(int?), string? cursor = default(string?), string? action = default(string?), string? resourceType = default(string?), string? resourceId = default(string?), int operationIndex = 0)
@@ -444,11 +444,11 @@ namespace InvoicePDFs.Api
         /// List Audit Events Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AuditEventsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<AuditEventsListResponse> ListAuditEventsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? action = default(string?), string? resourceType = default(string?), string? resourceId = default(string?), int operationIndex = 0)
@@ -524,11 +524,11 @@ namespace InvoicePDFs.Api
         /// List Audit Events Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AuditEventsListResponse</returns>
@@ -542,11 +542,11 @@ namespace InvoicePDFs.Api
         /// List Audit Events Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="action"> (optional)</param>
-        /// <param name="resourceType"> (optional)</param>
-        /// <param name="resourceId"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="action">Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)</param>
+        /// <param name="resourceType">Only events about this kind of object, such as &#x60;customer&#x60;. (optional)</param>
+        /// <param name="resourceId">Only events about the object with this &#x60;id&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AuditEventsListResponse)</returns>

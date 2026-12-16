@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse ArchiveDocument(string documentId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> ArchiveDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -53,7 +53,7 @@ namespace InvoicePDFs.Api
         /// Calculate Document
         /// </summary>
         /// <remarks>
-        /// Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -65,7 +65,7 @@ namespace InvoicePDFs.Api
         /// Calculate Document
         /// </summary>
         /// <remarks>
-        /// Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -76,11 +76,11 @@ namespace InvoicePDFs.Api
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse CreateDocument(DocumentCreateRequest documentCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -89,11 +89,11 @@ namespace InvoicePDFs.Api
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> CreateDocumentWithHttpInfo(DocumentCreateRequest documentCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -101,12 +101,12 @@ namespace InvoicePDFs.Api
         /// Create Document Render
         /// </summary>
         /// <remarks>
-        /// Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         RenderResponse CreateDocumentRender(string documentId, DocumentRenderOptions documentRenderOptions, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -115,12 +115,12 @@ namespace InvoicePDFs.Api
         /// Create Document Render
         /// </summary>
         /// <remarks>
-        /// Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         ApiResponse<RenderResponse> CreateDocumentRenderWithHttpInfo(string documentId, DocumentRenderOptions documentRenderOptions, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -131,7 +131,7 @@ namespace InvoicePDFs.Api
         /// Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteDocument(string documentId, int operationIndex = 0);
@@ -143,7 +143,7 @@ namespace InvoicePDFs.Api
         /// Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -151,10 +151,10 @@ namespace InvoicePDFs.Api
         /// Duplicate Document
         /// </summary>
         /// <remarks>
-        /// Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse DuplicateDocument(string documentId, int operationIndex = 0);
@@ -163,10 +163,10 @@ namespace InvoicePDFs.Api
         /// Duplicate Document
         /// </summary>
         /// <remarks>
-        /// Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> DuplicateDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -177,7 +177,7 @@ namespace InvoicePDFs.Api
         /// Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse FinalizeDocument(string documentId, int operationIndex = 0);
@@ -189,7 +189,7 @@ namespace InvoicePDFs.Api
         /// Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> FinalizeDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -197,10 +197,10 @@ namespace InvoicePDFs.Api
         /// Get Document
         /// </summary>
         /// <remarks>
-        /// One document, with the totals stored when it was created.
+        /// Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse GetDocument(string documentId, int operationIndex = 0);
@@ -209,10 +209,10 @@ namespace InvoicePDFs.Api
         /// Get Document
         /// </summary>
         /// <remarks>
-        /// One document, with the totals stored when it was created.
+        /// Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> GetDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -223,9 +223,9 @@ namespace InvoicePDFs.Api
         /// Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveriesListResponse</returns>
         DeliveriesListResponse ListDocumentDeliveries(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -237,9 +237,9 @@ namespace InvoicePDFs.Api
         /// Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveriesListResponse</returns>
         ApiResponse<DeliveriesListResponse> ListDocumentDeliveriesWithHttpInfo(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -247,13 +247,13 @@ namespace InvoicePDFs.Api
         /// List Documents
         /// </summary>
         /// <remarks>
-        /// Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentsListResponse</returns>
         DocumentsListResponse ListDocuments(int? limit = default(int?), string? cursor = default(string?), string? documentType = default(string?), string? status = default(string?), int operationIndex = 0);
@@ -262,13 +262,13 @@ namespace InvoicePDFs.Api
         /// List Documents
         /// </summary>
         /// <remarks>
-        /// Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentsListResponse</returns>
         ApiResponse<DocumentsListResponse> ListDocumentsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? documentType = default(string?), string? status = default(string?), int operationIndex = 0);
@@ -279,7 +279,7 @@ namespace InvoicePDFs.Api
         /// Record that the document was paid in full.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse MarkPaid(string documentId, int operationIndex = 0);
@@ -291,7 +291,7 @@ namespace InvoicePDFs.Api
         /// Record that the document was paid in full.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> MarkPaidWithHttpInfo(string documentId, int operationIndex = 0);
@@ -302,7 +302,7 @@ namespace InvoicePDFs.Api
         /// Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse MarkSent(string documentId, int operationIndex = 0);
@@ -314,7 +314,7 @@ namespace InvoicePDFs.Api
         /// Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> MarkSentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -325,7 +325,7 @@ namespace InvoicePDFs.Api
         /// Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse MarkUnpaid(string documentId, int operationIndex = 0);
@@ -337,7 +337,7 @@ namespace InvoicePDFs.Api
         /// Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> MarkUnpaidWithHttpInfo(string documentId, int operationIndex = 0);
@@ -345,11 +345,11 @@ namespace InvoicePDFs.Api
         /// Render Document
         /// </summary>
         /// <remarks>
-        /// Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         RenderResponse RenderDocument(DocumentRenderRequest documentRenderRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -358,11 +358,11 @@ namespace InvoicePDFs.Api
         /// Render Document
         /// </summary>
         /// <remarks>
-        /// Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         ApiResponse<RenderResponse> RenderDocumentWithHttpInfo(DocumentRenderRequest documentRenderRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -373,7 +373,7 @@ namespace InvoicePDFs.Api
         /// Bring an archived document back to &#x60;finalized&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse RestoreDocument(string documentId, int operationIndex = 0);
@@ -385,7 +385,7 @@ namespace InvoicePDFs.Api
         /// Bring an archived document back to &#x60;finalized&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> RestoreDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -393,10 +393,10 @@ namespace InvoicePDFs.Api
         /// Send Document
         /// </summary>
         /// <remarks>
-        /// Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveryResponse</returns>
@@ -406,10 +406,10 @@ namespace InvoicePDFs.Api
         /// Send Document
         /// </summary>
         /// <remarks>
-        /// Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveryResponse</returns>
@@ -418,10 +418,10 @@ namespace InvoicePDFs.Api
         /// Update Document
         /// </summary>
         /// <remarks>
-        /// Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
@@ -431,10 +431,10 @@ namespace InvoicePDFs.Api
         /// Update Document
         /// </summary>
         /// <remarks>
-        /// Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
@@ -443,7 +443,7 @@ namespace InvoicePDFs.Api
         /// Validate Document
         /// </summary>
         /// <remarks>
-        /// Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -455,7 +455,7 @@ namespace InvoicePDFs.Api
         /// Validate Document
         /// </summary>
         /// <remarks>
-        /// Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -469,7 +469,7 @@ namespace InvoicePDFs.Api
         /// Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         DocumentResponse VoidDocument(string documentId, int operationIndex = 0);
@@ -481,7 +481,7 @@ namespace InvoicePDFs.Api
         /// Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         ApiResponse<DocumentResponse> VoidDocumentWithHttpInfo(string documentId, int operationIndex = 0);
@@ -501,7 +501,7 @@ namespace InvoicePDFs.Api
         /// Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -514,7 +514,7 @@ namespace InvoicePDFs.Api
         /// Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -523,7 +523,7 @@ namespace InvoicePDFs.Api
         /// Calculate Document
         /// </summary>
         /// <remarks>
-        /// Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -536,7 +536,7 @@ namespace InvoicePDFs.Api
         /// Calculate Document
         /// </summary>
         /// <remarks>
-        /// Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -548,11 +548,11 @@ namespace InvoicePDFs.Api
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -562,11 +562,11 @@ namespace InvoicePDFs.Api
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -575,12 +575,12 @@ namespace InvoicePDFs.Api
         /// Create Document Render
         /// </summary>
         /// <remarks>
-        /// Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -590,12 +590,12 @@ namespace InvoicePDFs.Api
         /// Create Document Render
         /// </summary>
         /// <remarks>
-        /// Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -607,7 +607,7 @@ namespace InvoicePDFs.Api
         /// Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -620,7 +620,7 @@ namespace InvoicePDFs.Api
         /// Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -629,10 +629,10 @@ namespace InvoicePDFs.Api
         /// Duplicate Document
         /// </summary>
         /// <remarks>
-        /// Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -642,10 +642,10 @@ namespace InvoicePDFs.Api
         /// Duplicate Document
         /// </summary>
         /// <remarks>
-        /// Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -657,7 +657,7 @@ namespace InvoicePDFs.Api
         /// Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -670,7 +670,7 @@ namespace InvoicePDFs.Api
         /// Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -679,10 +679,10 @@ namespace InvoicePDFs.Api
         /// Get Document
         /// </summary>
         /// <remarks>
-        /// One document, with the totals stored when it was created.
+        /// Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -692,10 +692,10 @@ namespace InvoicePDFs.Api
         /// Get Document
         /// </summary>
         /// <remarks>
-        /// One document, with the totals stored when it was created.
+        /// Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -707,9 +707,9 @@ namespace InvoicePDFs.Api
         /// Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DeliveriesListResponse</returns>
@@ -722,9 +722,9 @@ namespace InvoicePDFs.Api
         /// Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DeliveriesListResponse)</returns>
@@ -733,13 +733,13 @@ namespace InvoicePDFs.Api
         /// List Documents
         /// </summary>
         /// <remarks>
-        /// Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentsListResponse</returns>
@@ -749,13 +749,13 @@ namespace InvoicePDFs.Api
         /// List Documents
         /// </summary>
         /// <remarks>
-        /// Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentsListResponse)</returns>
@@ -767,7 +767,7 @@ namespace InvoicePDFs.Api
         /// Record that the document was paid in full.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -780,7 +780,7 @@ namespace InvoicePDFs.Api
         /// Record that the document was paid in full.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -792,7 +792,7 @@ namespace InvoicePDFs.Api
         /// Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -805,7 +805,7 @@ namespace InvoicePDFs.Api
         /// Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -817,7 +817,7 @@ namespace InvoicePDFs.Api
         /// Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -830,7 +830,7 @@ namespace InvoicePDFs.Api
         /// Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -839,11 +839,11 @@ namespace InvoicePDFs.Api
         /// Render Document
         /// </summary>
         /// <remarks>
-        /// Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -853,11 +853,11 @@ namespace InvoicePDFs.Api
         /// Render Document
         /// </summary>
         /// <remarks>
-        /// Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -869,7 +869,7 @@ namespace InvoicePDFs.Api
         /// Bring an archived document back to &#x60;finalized&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -882,7 +882,7 @@ namespace InvoicePDFs.Api
         /// Bring an archived document back to &#x60;finalized&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -891,10 +891,10 @@ namespace InvoicePDFs.Api
         /// Send Document
         /// </summary>
         /// <remarks>
-        /// Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -905,10 +905,10 @@ namespace InvoicePDFs.Api
         /// Send Document
         /// </summary>
         /// <remarks>
-        /// Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -918,10 +918,10 @@ namespace InvoicePDFs.Api
         /// Update Document
         /// </summary>
         /// <remarks>
-        /// Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -932,10 +932,10 @@ namespace InvoicePDFs.Api
         /// Update Document
         /// </summary>
         /// <remarks>
-        /// Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -945,7 +945,7 @@ namespace InvoicePDFs.Api
         /// Validate Document
         /// </summary>
         /// <remarks>
-        /// Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -958,7 +958,7 @@ namespace InvoicePDFs.Api
         /// Validate Document
         /// </summary>
         /// <remarks>
-        /// Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -973,7 +973,7 @@ namespace InvoicePDFs.Api
         /// Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -986,7 +986,7 @@ namespace InvoicePDFs.Api
         /// Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -1115,7 +1115,7 @@ namespace InvoicePDFs.Api
         /// Archive Document Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse ArchiveDocument(string documentId, int operationIndex = 0)
@@ -1128,7 +1128,7 @@ namespace InvoicePDFs.Api
         /// Archive Document Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> ArchiveDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -1191,7 +1191,7 @@ namespace InvoicePDFs.Api
         /// Archive Document Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -1205,7 +1205,7 @@ namespace InvoicePDFs.Api
         /// Archive Document Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -1268,7 +1268,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Calculate Document Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Calculate Document Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -1281,7 +1281,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Calculate Document Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Calculate Document Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -1345,7 +1345,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Calculate Document Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Calculate Document Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -1359,7 +1359,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Calculate Document Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        /// Calculate Document Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCalculateRequest"></param>
@@ -1426,11 +1426,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create Document Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse CreateDocument(DocumentCreateRequest documentCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1440,11 +1440,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create Document Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> CreateDocumentWithHttpInfo(DocumentCreateRequest documentCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1509,11 +1509,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create Document Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -1524,11 +1524,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+        /// Create Document Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -1596,12 +1596,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Render Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Create Document Render Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         public RenderResponse CreateDocumentRender(string documentId, DocumentRenderOptions documentRenderOptions, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1611,12 +1611,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Render Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Create Document Render Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         public InvoicePDFs.Client.ApiResponse<RenderResponse> CreateDocumentRenderWithHttpInfo(string documentId, DocumentRenderOptions documentRenderOptions, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1688,12 +1688,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Render Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Create Document Render Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -1704,12 +1704,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Render Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
+        /// Create Document Render Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentRenderOptions"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -1787,7 +1787,7 @@ namespace InvoicePDFs.Api
         /// Delete Document Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteDocument(string documentId, int operationIndex = 0)
@@ -1800,7 +1800,7 @@ namespace InvoicePDFs.Api
         /// Delete Document Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -1863,7 +1863,7 @@ namespace InvoicePDFs.Api
         /// Delete Document Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -1877,7 +1877,7 @@ namespace InvoicePDFs.Api
         /// Delete Document Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -1940,10 +1940,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Duplicate Document Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Duplicate Document Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse DuplicateDocument(string documentId, int operationIndex = 0)
@@ -1953,10 +1953,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Duplicate Document Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Duplicate Document Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> DuplicateDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -2016,10 +2016,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Duplicate Document Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Duplicate Document Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -2030,10 +2030,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Duplicate Document Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
+        /// Duplicate Document Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -2099,7 +2099,7 @@ namespace InvoicePDFs.Api
         /// Finalize Document Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse FinalizeDocument(string documentId, int operationIndex = 0)
@@ -2112,7 +2112,7 @@ namespace InvoicePDFs.Api
         /// Finalize Document Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> FinalizeDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -2175,7 +2175,7 @@ namespace InvoicePDFs.Api
         /// Finalize Document Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -2189,7 +2189,7 @@ namespace InvoicePDFs.Api
         /// Finalize Document Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -2252,10 +2252,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Document One document, with the totals stored when it was created.
+        /// Get Document Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse GetDocument(string documentId, int operationIndex = 0)
@@ -2265,10 +2265,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Document One document, with the totals stored when it was created.
+        /// Get Document Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> GetDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -2328,10 +2328,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Document One document, with the totals stored when it was created.
+        /// Get Document Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -2342,10 +2342,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Document One document, with the totals stored when it was created.
+        /// Get Document Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -2411,9 +2411,9 @@ namespace InvoicePDFs.Api
         /// List Document Deliveries Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveriesListResponse</returns>
         public DeliveriesListResponse ListDocumentDeliveries(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -2426,9 +2426,9 @@ namespace InvoicePDFs.Api
         /// List Document Deliveries Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveriesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DeliveriesListResponse> ListDocumentDeliveriesWithHttpInfo(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -2499,9 +2499,9 @@ namespace InvoicePDFs.Api
         /// List Document Deliveries Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DeliveriesListResponse</returns>
@@ -2515,9 +2515,9 @@ namespace InvoicePDFs.Api
         /// List Document Deliveries Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DeliveriesListResponse)</returns>
@@ -2588,13 +2588,13 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Documents Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List Documents List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentsListResponse</returns>
         public DocumentsListResponse ListDocuments(int? limit = default(int?), string? cursor = default(string?), string? documentType = default(string?), string? status = default(string?), int operationIndex = 0)
@@ -2604,13 +2604,13 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Documents Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List Documents List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentsListResponse> ListDocumentsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? documentType = default(string?), string? status = default(string?), int operationIndex = 0)
@@ -2679,13 +2679,13 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Documents Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List Documents List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentsListResponse</returns>
@@ -2696,13 +2696,13 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Documents Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+        /// List Documents List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
-        /// <param name="documentType"> (optional)</param>
-        /// <param name="status"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="documentType">Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. (optional)</param>
+        /// <param name="status">Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentsListResponse)</returns>
@@ -2777,7 +2777,7 @@ namespace InvoicePDFs.Api
         /// Mark Paid Record that the document was paid in full.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse MarkPaid(string documentId, int operationIndex = 0)
@@ -2790,7 +2790,7 @@ namespace InvoicePDFs.Api
         /// Mark Paid Record that the document was paid in full.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> MarkPaidWithHttpInfo(string documentId, int operationIndex = 0)
@@ -2853,7 +2853,7 @@ namespace InvoicePDFs.Api
         /// Mark Paid Record that the document was paid in full.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -2867,7 +2867,7 @@ namespace InvoicePDFs.Api
         /// Mark Paid Record that the document was paid in full.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -2933,7 +2933,7 @@ namespace InvoicePDFs.Api
         /// Mark Sent Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse MarkSent(string documentId, int operationIndex = 0)
@@ -2946,7 +2946,7 @@ namespace InvoicePDFs.Api
         /// Mark Sent Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> MarkSentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -3009,7 +3009,7 @@ namespace InvoicePDFs.Api
         /// Mark Sent Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -3023,7 +3023,7 @@ namespace InvoicePDFs.Api
         /// Mark Sent Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -3089,7 +3089,7 @@ namespace InvoicePDFs.Api
         /// Mark Unpaid Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse MarkUnpaid(string documentId, int operationIndex = 0)
@@ -3102,7 +3102,7 @@ namespace InvoicePDFs.Api
         /// Mark Unpaid Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> MarkUnpaidWithHttpInfo(string documentId, int operationIndex = 0)
@@ -3165,7 +3165,7 @@ namespace InvoicePDFs.Api
         /// Mark Unpaid Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -3179,7 +3179,7 @@ namespace InvoicePDFs.Api
         /// Mark Unpaid Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -3242,11 +3242,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Render Document Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render Document Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         public RenderResponse RenderDocument(DocumentRenderRequest documentRenderRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -3256,11 +3256,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Render Document Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render Document Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         public InvoicePDFs.Client.ApiResponse<RenderResponse> RenderDocumentWithHttpInfo(DocumentRenderRequest documentRenderRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -3326,11 +3326,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Render Document Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render Document Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -3341,11 +3341,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Render Document Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+        /// Render Document Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentRenderRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -3417,7 +3417,7 @@ namespace InvoicePDFs.Api
         /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse RestoreDocument(string documentId, int operationIndex = 0)
@@ -3430,7 +3430,7 @@ namespace InvoicePDFs.Api
         /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> RestoreDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -3493,7 +3493,7 @@ namespace InvoicePDFs.Api
         /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -3507,7 +3507,7 @@ namespace InvoicePDFs.Api
         /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>
@@ -3570,10 +3570,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Send Document Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Send Document Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveryResponse</returns>
@@ -3584,10 +3584,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Send Document Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Send Document Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveryResponse</returns>
@@ -3656,10 +3656,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Send Document Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Send Document Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3671,10 +3671,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Send Document Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
+        /// Send Document Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="deliverySendRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3746,10 +3746,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Document Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Update Document Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
@@ -3760,10 +3760,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Document Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Update Document Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
@@ -3832,10 +3832,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Document Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Update Document Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3847,10 +3847,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Document Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
+        /// Update Document Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="documentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3922,7 +3922,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Validate Document Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Validate Document Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -3935,7 +3935,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Validate Document Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Validate Document Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -3999,7 +3999,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Validate Document Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Validate Document Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -4013,7 +4013,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Validate Document Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+        /// Validate Document Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentValidateRequest"></param>
@@ -4083,7 +4083,7 @@ namespace InvoicePDFs.Api
         /// Void Document Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DocumentResponse</returns>
         public DocumentResponse VoidDocument(string documentId, int operationIndex = 0)
@@ -4096,7 +4096,7 @@ namespace InvoicePDFs.Api
         /// Void Document Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DocumentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DocumentResponse> VoidDocumentWithHttpInfo(string documentId, int operationIndex = 0)
@@ -4159,7 +4159,7 @@ namespace InvoicePDFs.Api
         /// Void Document Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentResponse</returns>
@@ -4173,7 +4173,7 @@ namespace InvoicePDFs.Api
         /// Void Document Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentResponse)</returns>

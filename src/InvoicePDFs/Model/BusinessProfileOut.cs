@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BusinessProfileOut" /> class.
         /// </summary>
-        /// <param name="legalName">legalName (required).</param>
+        /// <param name="legalName">Your registered company name. Printed as the seller&#39;s legal name, and as the name too unless &#x60;display_name&#x60; is set. (required).</param>
         /// <param name="displayName">displayName.</param>
         /// <param name="contactName">contactName.</param>
         /// <param name="email">email.</param>
@@ -98,8 +98,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets LegalName
+        /// Your registered company name. Printed as the seller&#39;s legal name, and as the name too unless &#x60;display_name&#x60; is set.
         /// </summary>
+        /// <value>Your registered company name. Printed as the seller&#39;s legal name, and as the name too unless &#x60;display_name&#x60; is set.</value>
         /// <example>Acme Corp Inc.</example>
         [DataMember(Name = "legal_name", IsRequired = true, EmitDefaultValue = true)]
         public string LegalName { get; set; }

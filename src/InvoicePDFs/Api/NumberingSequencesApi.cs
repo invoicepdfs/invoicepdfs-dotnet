@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Consume and return the next number, incrementing the counter.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingNextResponse</returns>
         NumberingNextResponse ConsumeSequenceNumber(string sequenceId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// Consume and return the next number, incrementing the counter.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingNextResponse</returns>
         ApiResponse<NumberingNextResponse> ConsumeSequenceNumberWithHttpInfo(string sequenceId, int operationIndex = 0);
@@ -79,7 +79,7 @@ namespace InvoicePDFs.Api
         /// Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteSequence(string sequenceId, int operationIndex = 0);
@@ -91,7 +91,7 @@ namespace InvoicePDFs.Api
         /// Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteSequenceWithHttpInfo(string sequenceId, int operationIndex = 0);
@@ -102,7 +102,7 @@ namespace InvoicePDFs.Api
         /// One numbering sequence, including the number it will issue next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequenceResponse</returns>
         NumberingSequenceResponse GetSequence(string sequenceId, int operationIndex = 0);
@@ -114,7 +114,7 @@ namespace InvoicePDFs.Api
         /// One numbering sequence, including the number it will issue next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequenceResponse</returns>
         ApiResponse<NumberingSequenceResponse> GetSequenceWithHttpInfo(string sequenceId, int operationIndex = 0);
@@ -125,8 +125,8 @@ namespace InvoicePDFs.Api
         /// The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequencesListResponse</returns>
         NumberingSequencesListResponse ListSequences(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -138,8 +138,8 @@ namespace InvoicePDFs.Api
         /// The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequencesListResponse</returns>
         ApiResponse<NumberingSequencesListResponse> ListSequencesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -150,7 +150,7 @@ namespace InvoicePDFs.Api
         /// Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequencePreviewResponse</returns>
         NumberingSequencePreviewResponse PreviewSequence(string sequenceId, int operationIndex = 0);
@@ -162,7 +162,7 @@ namespace InvoicePDFs.Api
         /// Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequencePreviewResponse</returns>
         ApiResponse<NumberingSequencePreviewResponse> PreviewSequenceWithHttpInfo(string sequenceId, int operationIndex = 0);
@@ -173,7 +173,7 @@ namespace InvoicePDFs.Api
         /// Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequenceResponse</returns>
@@ -186,7 +186,7 @@ namespace InvoicePDFs.Api
         /// Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequenceResponse</returns>
@@ -207,7 +207,7 @@ namespace InvoicePDFs.Api
         /// Consume and return the next number, incrementing the counter.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingNextResponse</returns>
@@ -220,7 +220,7 @@ namespace InvoicePDFs.Api
         /// Consume and return the next number, incrementing the counter.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingNextResponse)</returns>
@@ -257,7 +257,7 @@ namespace InvoicePDFs.Api
         /// Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -270,7 +270,7 @@ namespace InvoicePDFs.Api
         /// Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -282,7 +282,7 @@ namespace InvoicePDFs.Api
         /// One numbering sequence, including the number it will issue next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingSequenceResponse</returns>
@@ -295,7 +295,7 @@ namespace InvoicePDFs.Api
         /// One numbering sequence, including the number it will issue next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingSequenceResponse)</returns>
@@ -307,8 +307,8 @@ namespace InvoicePDFs.Api
         /// The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingSequencesListResponse</returns>
@@ -321,8 +321,8 @@ namespace InvoicePDFs.Api
         /// The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingSequencesListResponse)</returns>
@@ -334,7 +334,7 @@ namespace InvoicePDFs.Api
         /// Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingSequencePreviewResponse</returns>
@@ -347,7 +347,7 @@ namespace InvoicePDFs.Api
         /// Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingSequencePreviewResponse)</returns>
@@ -359,7 +359,7 @@ namespace InvoicePDFs.Api
         /// Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -373,7 +373,7 @@ namespace InvoicePDFs.Api
         /// Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -503,7 +503,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number Consume and return the next number, incrementing the counter.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingNextResponse</returns>
         public NumberingNextResponse ConsumeSequenceNumber(string sequenceId, int operationIndex = 0)
@@ -516,7 +516,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number Consume and return the next number, incrementing the counter.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingNextResponse</returns>
         public InvoicePDFs.Client.ApiResponse<NumberingNextResponse> ConsumeSequenceNumberWithHttpInfo(string sequenceId, int operationIndex = 0)
@@ -579,7 +579,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number Consume and return the next number, incrementing the counter.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingNextResponse</returns>
@@ -593,7 +593,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number Consume and return the next number, incrementing the counter.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingNextResponse)</returns>
@@ -817,7 +817,7 @@ namespace InvoicePDFs.Api
         /// Delete Sequence Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteSequence(string sequenceId, int operationIndex = 0)
@@ -830,7 +830,7 @@ namespace InvoicePDFs.Api
         /// Delete Sequence Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteSequenceWithHttpInfo(string sequenceId, int operationIndex = 0)
@@ -893,7 +893,7 @@ namespace InvoicePDFs.Api
         /// Delete Sequence Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -907,7 +907,7 @@ namespace InvoicePDFs.Api
         /// Delete Sequence Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -973,7 +973,7 @@ namespace InvoicePDFs.Api
         /// Get Sequence One numbering sequence, including the number it will issue next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequenceResponse</returns>
         public NumberingSequenceResponse GetSequence(string sequenceId, int operationIndex = 0)
@@ -986,7 +986,7 @@ namespace InvoicePDFs.Api
         /// Get Sequence One numbering sequence, including the number it will issue next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequenceResponse</returns>
         public InvoicePDFs.Client.ApiResponse<NumberingSequenceResponse> GetSequenceWithHttpInfo(string sequenceId, int operationIndex = 0)
@@ -1049,7 +1049,7 @@ namespace InvoicePDFs.Api
         /// Get Sequence One numbering sequence, including the number it will issue next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingSequenceResponse</returns>
@@ -1063,7 +1063,7 @@ namespace InvoicePDFs.Api
         /// Get Sequence One numbering sequence, including the number it will issue next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingSequenceResponse)</returns>
@@ -1129,8 +1129,8 @@ namespace InvoicePDFs.Api
         /// List Sequences The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequencesListResponse</returns>
         public NumberingSequencesListResponse ListSequences(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1143,8 +1143,8 @@ namespace InvoicePDFs.Api
         /// List Sequences The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequencesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<NumberingSequencesListResponse> ListSequencesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1208,8 +1208,8 @@ namespace InvoicePDFs.Api
         /// List Sequences The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingSequencesListResponse</returns>
@@ -1223,8 +1223,8 @@ namespace InvoicePDFs.Api
         /// List Sequences The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingSequencesListResponse)</returns>
@@ -1291,7 +1291,7 @@ namespace InvoicePDFs.Api
         /// Preview Sequence Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequencePreviewResponse</returns>
         public NumberingSequencePreviewResponse PreviewSequence(string sequenceId, int operationIndex = 0)
@@ -1304,7 +1304,7 @@ namespace InvoicePDFs.Api
         /// Preview Sequence Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequencePreviewResponse</returns>
         public InvoicePDFs.Client.ApiResponse<NumberingSequencePreviewResponse> PreviewSequenceWithHttpInfo(string sequenceId, int operationIndex = 0)
@@ -1367,7 +1367,7 @@ namespace InvoicePDFs.Api
         /// Preview Sequence Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingSequencePreviewResponse</returns>
@@ -1381,7 +1381,7 @@ namespace InvoicePDFs.Api
         /// Preview Sequence Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingSequencePreviewResponse)</returns>
@@ -1447,7 +1447,7 @@ namespace InvoicePDFs.Api
         /// Update Sequence Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>NumberingSequenceResponse</returns>
@@ -1461,7 +1461,7 @@ namespace InvoicePDFs.Api
         /// Update Sequence Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of NumberingSequenceResponse</returns>
@@ -1533,7 +1533,7 @@ namespace InvoicePDFs.Api
         /// Update Sequence Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1548,7 +1548,7 @@ namespace InvoicePDFs.Api
         /// Update Sequence Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sequenceId"></param>
+        /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="numberingSequencePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

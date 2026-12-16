@@ -39,12 +39,12 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DeliverySendRequest" /> class.
         /// </summary>
-        /// <param name="to">to (required).</param>
-        /// <param name="cc">cc.</param>
-        /// <param name="bcc">bcc.</param>
+        /// <param name="to">Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. (required).</param>
+        /// <param name="cc">Addresses to copy..</param>
+        /// <param name="bcc">Addresses to copy unseen..</param>
         /// <param name="subject">subject.</param>
         /// <param name="message">message.</param>
-        /// <param name="attachPdf">attachPdf (default to true).</param>
+        /// <param name="attachPdf">Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one. (default to true).</param>
         public DeliverySendRequest(List<string> to = default(List<string>), List<string> cc = default(List<string>), List<string> bcc = default(List<string>), string subject = default(string), string message = default(string), bool attachPdf = true)
         {
             // to ensure "to" is required (not null)
@@ -61,22 +61,25 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets To
+        /// Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here.
         /// </summary>
+        /// <value>Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here.</value>
         /// <example>[&quot;client@example.com&quot;]</example>
         [DataMember(Name = "to", IsRequired = true, EmitDefaultValue = true)]
         public List<string> To { get; set; }
 
         /// <summary>
-        /// Gets or Sets Cc
+        /// Addresses to copy.
         /// </summary>
+        /// <value>Addresses to copy.</value>
         /// <example>[]</example>
         [DataMember(Name = "cc", EmitDefaultValue = false)]
         public List<string> Cc { get; set; }
 
         /// <summary>
-        /// Gets or Sets Bcc
+        /// Addresses to copy unseen.
         /// </summary>
+        /// <value>Addresses to copy unseen.</value>
         /// <example>[]</example>
         [DataMember(Name = "bcc", EmitDefaultValue = false)]
         public List<string> Bcc { get; set; }
@@ -94,8 +97,9 @@ namespace InvoicePDFs.Model
         public string Message { get; set; }
 
         /// <summary>
-        /// Gets or Sets AttachPdf
+        /// Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one.
         /// </summary>
+        /// <value>Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one.</value>
         [DataMember(Name = "attach_pdf", EmitDefaultValue = true)]
         public bool AttachPdf { get; set; }
 

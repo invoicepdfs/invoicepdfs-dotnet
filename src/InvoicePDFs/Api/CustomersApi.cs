@@ -30,11 +30,11 @@ namespace InvoicePDFs.Api
         /// Create Customer
         /// </summary>
         /// <remarks>
-        /// Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomerResponse</returns>
         CustomerResponse CreateCustomer(CustomerCreate customerCreate, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -43,11 +43,11 @@ namespace InvoicePDFs.Api
         /// Create Customer
         /// </summary>
         /// <remarks>
-        /// Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomerResponse</returns>
         ApiResponse<CustomerResponse> CreateCustomerWithHttpInfo(CustomerCreate customerCreate, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -58,7 +58,7 @@ namespace InvoicePDFs.Api
         /// Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteCustomer(string customerId, int operationIndex = 0);
@@ -70,7 +70,7 @@ namespace InvoicePDFs.Api
         /// Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteCustomerWithHttpInfo(string customerId, int operationIndex = 0);
@@ -78,10 +78,10 @@ namespace InvoicePDFs.Api
         /// Get Customer
         /// </summary>
         /// <remarks>
-        /// One stored customer.
+        /// Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomerResponse</returns>
         CustomerResponse GetCustomer(string customerId, int operationIndex = 0);
@@ -90,10 +90,10 @@ namespace InvoicePDFs.Api
         /// Get Customer
         /// </summary>
         /// <remarks>
-        /// One stored customer.
+        /// Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomerResponse</returns>
         ApiResponse<CustomerResponse> GetCustomerWithHttpInfo(string customerId, int operationIndex = 0);
@@ -101,11 +101,11 @@ namespace InvoicePDFs.Api
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomersListResponse</returns>
         CustomersListResponse ListCustomers(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -114,11 +114,11 @@ namespace InvoicePDFs.Api
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomersListResponse</returns>
         ApiResponse<CustomersListResponse> ListCustomersWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -126,12 +126,12 @@ namespace InvoicePDFs.Api
         /// Update Customer
         /// </summary>
         /// <remarks>
-        /// Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomerResponse</returns>
         CustomerResponse UpdateCustomer(string customerId, CustomerPatch customerPatch, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -140,12 +140,12 @@ namespace InvoicePDFs.Api
         /// Update Customer
         /// </summary>
         /// <remarks>
-        /// Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomerResponse</returns>
         ApiResponse<CustomerResponse> UpdateCustomerWithHttpInfo(string customerId, CustomerPatch customerPatch, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -162,11 +162,11 @@ namespace InvoicePDFs.Api
         /// Create Customer
         /// </summary>
         /// <remarks>
-        /// Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomerResponse</returns>
@@ -176,11 +176,11 @@ namespace InvoicePDFs.Api
         /// Create Customer
         /// </summary>
         /// <remarks>
-        /// Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomerResponse)</returns>
@@ -192,7 +192,7 @@ namespace InvoicePDFs.Api
         /// Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -205,7 +205,7 @@ namespace InvoicePDFs.Api
         /// Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -214,10 +214,10 @@ namespace InvoicePDFs.Api
         /// Get Customer
         /// </summary>
         /// <remarks>
-        /// One stored customer.
+        /// Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomerResponse</returns>
@@ -227,10 +227,10 @@ namespace InvoicePDFs.Api
         /// Get Customer
         /// </summary>
         /// <remarks>
-        /// One stored customer.
+        /// Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomerResponse)</returns>
@@ -239,11 +239,11 @@ namespace InvoicePDFs.Api
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomersListResponse</returns>
@@ -253,11 +253,11 @@ namespace InvoicePDFs.Api
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomersListResponse)</returns>
@@ -266,12 +266,12 @@ namespace InvoicePDFs.Api
         /// Update Customer
         /// </summary>
         /// <remarks>
-        /// Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomerResponse</returns>
@@ -281,12 +281,12 @@ namespace InvoicePDFs.Api
         /// Update Customer
         /// </summary>
         /// <remarks>
-        /// Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomerResponse)</returns>
@@ -412,11 +412,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Customer Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Create Customer Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomerResponse</returns>
         public CustomerResponse CreateCustomer(CustomerCreate customerCreate, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -426,11 +426,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Customer Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Create Customer Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomerResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomerResponse> CreateCustomerWithHttpInfo(CustomerCreate customerCreate, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -495,11 +495,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Customer Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Create Customer Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomerResponse</returns>
@@ -510,11 +510,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Customer Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        /// Create Customer Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerCreate"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomerResponse)</returns>
@@ -585,7 +585,7 @@ namespace InvoicePDFs.Api
         /// Delete Customer Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteCustomer(string customerId, int operationIndex = 0)
@@ -598,7 +598,7 @@ namespace InvoicePDFs.Api
         /// Delete Customer Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteCustomerWithHttpInfo(string customerId, int operationIndex = 0)
@@ -661,7 +661,7 @@ namespace InvoicePDFs.Api
         /// Delete Customer Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -675,7 +675,7 @@ namespace InvoicePDFs.Api
         /// Delete Customer Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -738,10 +738,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Customer One stored customer.
+        /// Get Customer Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomerResponse</returns>
         public CustomerResponse GetCustomer(string customerId, int operationIndex = 0)
@@ -751,10 +751,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Customer One stored customer.
+        /// Get Customer Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomerResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomerResponse> GetCustomerWithHttpInfo(string customerId, int operationIndex = 0)
@@ -814,10 +814,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Customer One stored customer.
+        /// Get Customer Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomerResponse</returns>
@@ -828,10 +828,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Customer One stored customer.
+        /// Get Customer Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomerResponse)</returns>
@@ -894,11 +894,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Customers The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomersListResponse</returns>
         public CustomersListResponse ListCustomers(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -908,11 +908,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Customers The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomersListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomersListResponse> ListCustomersWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -973,11 +973,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Customers The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomersListResponse</returns>
@@ -988,11 +988,11 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Customers The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomersListResponse)</returns>
@@ -1056,12 +1056,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Customer Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Update Customer Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomerResponse</returns>
         public CustomerResponse UpdateCustomer(string customerId, CustomerPatch customerPatch, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1071,12 +1071,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Customer Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Update Customer Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomerResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomerResponse> UpdateCustomerWithHttpInfo(string customerId, CustomerPatch customerPatch, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1148,12 +1148,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Customer Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Update Customer Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomerResponse</returns>
@@ -1164,12 +1164,12 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Customer Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        /// Update Customer Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="customerId"></param>
+        /// <param name="customerId">The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.</param>
         /// <param name="customerPatch"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomerResponse)</returns>

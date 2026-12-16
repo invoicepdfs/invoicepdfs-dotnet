@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteWebhookEndpoint(string endpointId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteWebhookEndpointWithHttpInfo(string endpointId, int operationIndex = 0);
@@ -79,7 +79,7 @@ namespace InvoicePDFs.Api
         /// One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveryResponse</returns>
         WebhookDeliveryResponse GetWebhookDelivery(string deliveryId, int operationIndex = 0);
@@ -91,7 +91,7 @@ namespace InvoicePDFs.Api
         /// One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveryResponse</returns>
         ApiResponse<WebhookDeliveryResponse> GetWebhookDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0);
@@ -102,7 +102,7 @@ namespace InvoicePDFs.Api
         /// One webhook endpoint by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookEndpointResponse</returns>
         WebhookEndpointResponse GetWebhookEndpoint(string endpointId, int operationIndex = 0);
@@ -114,7 +114,7 @@ namespace InvoicePDFs.Api
         /// One webhook endpoint by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookEndpointResponse</returns>
         ApiResponse<WebhookEndpointResponse> GetWebhookEndpointWithHttpInfo(string endpointId, int operationIndex = 0);
@@ -125,8 +125,8 @@ namespace InvoicePDFs.Api
         /// Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveriesListResponse</returns>
         WebhookDeliveriesListResponse ListWebhookDeliveries(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -138,8 +138,8 @@ namespace InvoicePDFs.Api
         /// Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveriesListResponse</returns>
         ApiResponse<WebhookDeliveriesListResponse> ListWebhookDeliveriesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -150,8 +150,8 @@ namespace InvoicePDFs.Api
         /// Every webhook endpoint registered on the account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookEndpointsListResponse</returns>
         WebhookEndpointsListResponse ListWebhookEndpoints(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -163,8 +163,8 @@ namespace InvoicePDFs.Api
         /// Every webhook endpoint registered on the account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookEndpointsListResponse</returns>
         ApiResponse<WebhookEndpointsListResponse> ListWebhookEndpointsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -175,7 +175,7 @@ namespace InvoicePDFs.Api
         /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveryResponse</returns>
         WebhookDeliveryResponse RetryWebhookDelivery(string deliveryId, int operationIndex = 0);
@@ -187,7 +187,7 @@ namespace InvoicePDFs.Api
         /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveryResponse</returns>
         ApiResponse<WebhookDeliveryResponse> RetryWebhookDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0);
@@ -198,7 +198,7 @@ namespace InvoicePDFs.Api
         /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookSecretResponse</returns>
         WebhookSecretResponse RotateWebhookSecret(string endpointId, int operationIndex = 0);
@@ -210,7 +210,7 @@ namespace InvoicePDFs.Api
         /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookSecretResponse</returns>
         ApiResponse<WebhookSecretResponse> RotateWebhookSecretWithHttpInfo(string endpointId, int operationIndex = 0);
@@ -221,7 +221,7 @@ namespace InvoicePDFs.Api
         /// Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveryResponse</returns>
         WebhookDeliveryResponse TestWebhookEndpoint(string endpointId, int operationIndex = 0);
@@ -233,7 +233,7 @@ namespace InvoicePDFs.Api
         /// Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveryResponse</returns>
         ApiResponse<WebhookDeliveryResponse> TestWebhookEndpointWithHttpInfo(string endpointId, int operationIndex = 0);
@@ -244,7 +244,7 @@ namespace InvoicePDFs.Api
         /// Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookEndpointResponse</returns>
@@ -257,7 +257,7 @@ namespace InvoicePDFs.Api
         /// Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookEndpointResponse</returns>
@@ -303,7 +303,7 @@ namespace InvoicePDFs.Api
         /// Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -316,7 +316,7 @@ namespace InvoicePDFs.Api
         /// Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -328,7 +328,7 @@ namespace InvoicePDFs.Api
         /// One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveryResponse</returns>
@@ -341,7 +341,7 @@ namespace InvoicePDFs.Api
         /// One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveryResponse)</returns>
@@ -353,7 +353,7 @@ namespace InvoicePDFs.Api
         /// One webhook endpoint by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookEndpointResponse</returns>
@@ -366,7 +366,7 @@ namespace InvoicePDFs.Api
         /// One webhook endpoint by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookEndpointResponse)</returns>
@@ -378,8 +378,8 @@ namespace InvoicePDFs.Api
         /// Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveriesListResponse</returns>
@@ -392,8 +392,8 @@ namespace InvoicePDFs.Api
         /// Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveriesListResponse)</returns>
@@ -405,8 +405,8 @@ namespace InvoicePDFs.Api
         /// Every webhook endpoint registered on the account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookEndpointsListResponse</returns>
@@ -419,8 +419,8 @@ namespace InvoicePDFs.Api
         /// Every webhook endpoint registered on the account, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookEndpointsListResponse)</returns>
@@ -432,7 +432,7 @@ namespace InvoicePDFs.Api
         /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveryResponse</returns>
@@ -445,7 +445,7 @@ namespace InvoicePDFs.Api
         /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveryResponse)</returns>
@@ -457,7 +457,7 @@ namespace InvoicePDFs.Api
         /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookSecretResponse</returns>
@@ -470,7 +470,7 @@ namespace InvoicePDFs.Api
         /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookSecretResponse)</returns>
@@ -482,7 +482,7 @@ namespace InvoicePDFs.Api
         /// Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveryResponse</returns>
@@ -495,7 +495,7 @@ namespace InvoicePDFs.Api
         /// Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveryResponse)</returns>
@@ -507,7 +507,7 @@ namespace InvoicePDFs.Api
         /// Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -521,7 +521,7 @@ namespace InvoicePDFs.Api
         /// Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -809,7 +809,7 @@ namespace InvoicePDFs.Api
         /// Delete Webhook Endpoint Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteWebhookEndpoint(string endpointId, int operationIndex = 0)
@@ -822,7 +822,7 @@ namespace InvoicePDFs.Api
         /// Delete Webhook Endpoint Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteWebhookEndpointWithHttpInfo(string endpointId, int operationIndex = 0)
@@ -885,7 +885,7 @@ namespace InvoicePDFs.Api
         /// Delete Webhook Endpoint Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -899,7 +899,7 @@ namespace InvoicePDFs.Api
         /// Delete Webhook Endpoint Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -965,7 +965,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Delivery One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveryResponse</returns>
         public WebhookDeliveryResponse GetWebhookDelivery(string deliveryId, int operationIndex = 0)
@@ -978,7 +978,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Delivery One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveryResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookDeliveryResponse> GetWebhookDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0)
@@ -1041,7 +1041,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Delivery One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveryResponse</returns>
@@ -1055,7 +1055,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Delivery One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveryResponse)</returns>
@@ -1121,7 +1121,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Endpoint One webhook endpoint by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookEndpointResponse</returns>
         public WebhookEndpointResponse GetWebhookEndpoint(string endpointId, int operationIndex = 0)
@@ -1134,7 +1134,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Endpoint One webhook endpoint by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookEndpointResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookEndpointResponse> GetWebhookEndpointWithHttpInfo(string endpointId, int operationIndex = 0)
@@ -1197,7 +1197,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Endpoint One webhook endpoint by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookEndpointResponse</returns>
@@ -1211,7 +1211,7 @@ namespace InvoicePDFs.Api
         /// Get Webhook Endpoint One webhook endpoint by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookEndpointResponse)</returns>
@@ -1277,8 +1277,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Deliveries Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveriesListResponse</returns>
         public WebhookDeliveriesListResponse ListWebhookDeliveries(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1291,8 +1291,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Deliveries Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveriesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookDeliveriesListResponse> ListWebhookDeliveriesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1356,8 +1356,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Deliveries Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveriesListResponse</returns>
@@ -1371,8 +1371,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Deliveries Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveriesListResponse)</returns>
@@ -1439,8 +1439,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Endpoints Every webhook endpoint registered on the account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookEndpointsListResponse</returns>
         public WebhookEndpointsListResponse ListWebhookEndpoints(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1453,8 +1453,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Endpoints Every webhook endpoint registered on the account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookEndpointsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookEndpointsListResponse> ListWebhookEndpointsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1518,8 +1518,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Endpoints Every webhook endpoint registered on the account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookEndpointsListResponse</returns>
@@ -1533,8 +1533,8 @@ namespace InvoicePDFs.Api
         /// List Webhook Endpoints Every webhook endpoint registered on the account, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookEndpointsListResponse)</returns>
@@ -1601,7 +1601,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveryResponse</returns>
         public WebhookDeliveryResponse RetryWebhookDelivery(string deliveryId, int operationIndex = 0)
@@ -1614,7 +1614,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveryResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookDeliveryResponse> RetryWebhookDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0)
@@ -1677,7 +1677,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveryResponse</returns>
@@ -1691,7 +1691,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveryResponse)</returns>
@@ -1757,7 +1757,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookSecretResponse</returns>
         public WebhookSecretResponse RotateWebhookSecret(string endpointId, int operationIndex = 0)
@@ -1770,7 +1770,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookSecretResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookSecretResponse> RotateWebhookSecretWithHttpInfo(string endpointId, int operationIndex = 0)
@@ -1833,7 +1833,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookSecretResponse</returns>
@@ -1847,7 +1847,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookSecretResponse)</returns>
@@ -1913,7 +1913,7 @@ namespace InvoicePDFs.Api
         /// Test Webhook Endpoint Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookDeliveryResponse</returns>
         public WebhookDeliveryResponse TestWebhookEndpoint(string endpointId, int operationIndex = 0)
@@ -1926,7 +1926,7 @@ namespace InvoicePDFs.Api
         /// Test Webhook Endpoint Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookDeliveryResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WebhookDeliveryResponse> TestWebhookEndpointWithHttpInfo(string endpointId, int operationIndex = 0)
@@ -1989,7 +1989,7 @@ namespace InvoicePDFs.Api
         /// Test Webhook Endpoint Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveryResponse</returns>
@@ -2003,7 +2003,7 @@ namespace InvoicePDFs.Api
         /// Test Webhook Endpoint Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveryResponse)</returns>
@@ -2069,7 +2069,7 @@ namespace InvoicePDFs.Api
         /// Update Webhook Endpoint Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WebhookEndpointResponse</returns>
@@ -2083,7 +2083,7 @@ namespace InvoicePDFs.Api
         /// Update Webhook Endpoint Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WebhookEndpointResponse</returns>
@@ -2155,7 +2155,7 @@ namespace InvoicePDFs.Api
         /// Update Webhook Endpoint Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2170,7 +2170,7 @@ namespace InvoicePDFs.Api
         /// Update Webhook Endpoint Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="endpointId"></param>
+        /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="webhookEndpointPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

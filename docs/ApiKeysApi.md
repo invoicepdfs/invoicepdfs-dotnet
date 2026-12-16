@@ -134,7 +134,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ApiKeysApi(config);
-            var apiKeyId = "apiKeyId_example";  // string | 
+            var apiKeyId = "apiKeyId_example";  // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
             try
             {
@@ -177,7 +177,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **apiKeyId** | **string** |  |  |
+| **apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -318,7 +318,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ApiKeysApi(config);
-            var apiKeyId = "apiKeyId_example";  // string | 
+            var apiKeyId = "apiKeyId_example";  // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
             try
             {
@@ -361,7 +361,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **apiKeyId** | **string** |  |  |
+| **apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -413,7 +413,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ApiKeysApi(config);
-            var apiKeyId = "apiKeyId_example";  // string | 
+            var apiKeyId = "apiKeyId_example";  // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
             try
             {
@@ -456,7 +456,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **apiKeyId** | **string** |  |  |
+| **apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -508,7 +508,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ApiKeysApi(config);
-            var apiKeyId = "apiKeyId_example";  // string | 
+            var apiKeyId = "apiKeyId_example";  // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
             var apiKeyPatchRequest = new ApiKeyPatchRequest(); // ApiKeyPatchRequest | 
 
             try
@@ -552,7 +552,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **apiKeyId** | **string** |  |  |
+| **apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 | **apiKeyPatchRequest** | [**ApiKeyPatchRequest**](ApiKeyPatchRequest.md) |  |  |
 
 ### Return type

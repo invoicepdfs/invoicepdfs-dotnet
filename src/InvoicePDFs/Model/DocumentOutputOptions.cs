@@ -32,8 +32,9 @@ namespace InvoicePDFs.Model
     public partial class DocumentOutputOptions : IValidatableObject
     {
         /// <summary>
-        /// Defines Format
+        /// &#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.
         /// </summary>
+        /// <value>&#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum FormatEnum
         {
@@ -52,13 +53,15 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// Gets or Sets Format
+        /// &#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.
         /// </summary>
+        /// <value>&#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.</value>
         [DataMember(Name = "format", EmitDefaultValue = false)]
         public FormatEnum? Format { get; set; }
         /// <summary>
-        /// Defines Delivery
+        /// &#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode.
         /// </summary>
+        /// <value>&#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum DeliveryEnum
         {
@@ -77,8 +80,9 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// Gets or Sets Delivery
+        /// &#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode.
         /// </summary>
+        /// <value>&#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode.</value>
         [DataMember(Name = "delivery", EmitDefaultValue = false)]
         public DeliveryEnum? Delivery { get; set; }
         /// <summary>
@@ -111,8 +115,8 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentOutputOptions" /> class.
         /// </summary>
-        /// <param name="format">format (default to FormatEnum.Pdf).</param>
-        /// <param name="delivery">delivery (default to DeliveryEnum.Url).</param>
+        /// <param name="format">&#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules. (default to FormatEnum.Pdf).</param>
+        /// <param name="delivery">&#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode. (default to DeliveryEnum.Url).</param>
         /// <param name="mode">&#x60;sync&#x60; renders inside the request and answers with the finished document. &#x60;async&#x60; returns &#x60;202&#x60; with a &#x60;queued&#x60; render a worker picks up; follow it with &#x60;GET /renders/{id}&#x60;. Use it for bursts — rendering is CPU-bound, so a hundred at once queue behind each other whichever mode you ask for, and only one of the two holds a connection open while they do. (default to ModeEnum.Sync).</param>
         /// <param name="expiresIn">How long the render stays downloadable, in seconds (1 minute to 7 days). It is also the lifetime of the signature in &#x60;download_url&#x60;, which is why it is bounded: an unbounded value meant an unbounded grant. A value below the floor used to be accepted and produced a render that had already expired. (default to 3600).</param>
         public DocumentOutputOptions(FormatEnum? format = FormatEnum.Pdf, DeliveryEnum? delivery = DeliveryEnum.Url, ModeEnum? mode = ModeEnum.Sync, int expiresIn = 3600)

@@ -42,9 +42,9 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
             var workspaceMemberCreateRequest = new WorkspaceMemberCreateRequest(); // WorkspaceMemberCreateRequest | 
-            var idempotencyKey = "idempotencyKey_example";  // string? |  (optional) 
+            var idempotencyKey = "idempotencyKey_example";  // string? | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional) 
 
             try
             {
@@ -87,9 +87,9 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **workspaceMemberCreateRequest** | [**WorkspaceMemberCreateRequest**](WorkspaceMemberCreateRequest.md) |  |  |
-| **idempotencyKey** | **string?** |  | [optional]  |
+| **idempotencyKey** | **string?** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional]  |
 
 ### Return type
 
@@ -142,7 +142,7 @@ namespace Example
 
             var apiInstance = new WorkspacesApi(config);
             var workspaceCreateRequest = new WorkspaceCreateRequest(); // WorkspaceCreateRequest | 
-            var idempotencyKey = "idempotencyKey_example";  // string? |  (optional) 
+            var idempotencyKey = "idempotencyKey_example";  // string? | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional) 
 
             try
             {
@@ -186,7 +186,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **workspaceCreateRequest** | [**WorkspaceCreateRequest**](WorkspaceCreateRequest.md) |  |  |
-| **idempotencyKey** | **string?** |  | [optional]  |
+| **idempotencyKey** | **string?** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional]  |
 
 ### Return type
 
@@ -238,7 +238,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
 
             try
             {
@@ -281,7 +281,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -333,7 +333,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
 
             try
             {
@@ -376,7 +376,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -428,7 +428,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
 
             try
             {
@@ -471,7 +471,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -523,8 +523,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -567,8 +567,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 
@@ -620,8 +620,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
-            var memberId = "memberId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
+            var memberId = "memberId_example";  // string | The workspace member's `id`, from the workspace's member list.
 
             try
             {
@@ -664,8 +664,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
-| **memberId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **memberId** | **string** | The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. |  |
 
 ### Return type
 
@@ -717,9 +717,9 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
             var workspacePatchRequest = new WorkspacePatchRequest(); // WorkspacePatchRequest | 
-            var idempotencyKey = "idempotencyKey_example";  // string? |  (optional) 
+            var idempotencyKey = "idempotencyKey_example";  // string? | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional) 
 
             try
             {
@@ -762,9 +762,9 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **workspacePatchRequest** | [**WorkspacePatchRequest**](WorkspacePatchRequest.md) |  |  |
-| **idempotencyKey** | **string?** |  | [optional]  |
+| **idempotencyKey** | **string?** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional]  |
 
 ### Return type
 
@@ -816,8 +816,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorkspacesApi(config);
-            var workspaceId = "workspaceId_example";  // string | 
-            var memberId = "memberId_example";  // string | 
+            var workspaceId = "workspaceId_example";  // string | The workspace's `id`, as returned when it was created or listed.
+            var memberId = "memberId_example";  // string | The workspace member's `id`, from the workspace's member list.
             var workspaceMemberPatchRequest = new WorkspaceMemberPatchRequest(); // WorkspaceMemberPatchRequest | 
 
             try
@@ -861,8 +861,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **workspaceId** | **string** |  |  |
-| **memberId** | **string** |  |  |
+| **workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **memberId** | **string** | The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. |  |
 | **workspaceMemberPatchRequest** | [**WorkspaceMemberPatchRequest**](WorkspaceMemberPatchRequest.md) |  |  |
 
 ### Return type

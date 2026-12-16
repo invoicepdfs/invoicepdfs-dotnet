@@ -36,7 +36,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new DocumentAttachmentsApi(config);
-            var documentId = "documentId_example";  // string | 
+            var documentId = "documentId_example";  // string | The document's `id`, as returned when it was created or listed.
             var invoiceAttachmentCreateRequest = new InvoiceAttachmentCreateRequest(); // InvoiceAttachmentCreateRequest | 
 
             try
@@ -80,7 +80,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **documentId** | **string** |  |  |
+| **documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **invoiceAttachmentCreateRequest** | [**InvoiceAttachmentCreateRequest**](InvoiceAttachmentCreateRequest.md) |  |  |
 
 ### Return type
@@ -133,8 +133,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new DocumentAttachmentsApi(config);
-            var documentId = "documentId_example";  // string | 
-            var attachmentId = "attachmentId_example";  // string | 
+            var documentId = "documentId_example";  // string | The document's `id`, as returned when it was created or listed.
+            var attachmentId = "attachmentId_example";  // string | The attachment's `id`, from the document's attachment list.
 
             try
             {
@@ -177,8 +177,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **documentId** | **string** |  |  |
-| **attachmentId** | **string** |  |  |
+| **documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **attachmentId** | **string** | The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. |  |
 
 ### Return type
 
@@ -230,7 +230,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new DocumentAttachmentsApi(config);
-            var documentId = "documentId_example";  // string | 
+            var documentId = "documentId_example";  // string | The document's `id`, as returned when it was created or listed.
 
             try
             {
@@ -273,7 +273,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **documentId** | **string** |  |  |
+| **documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 

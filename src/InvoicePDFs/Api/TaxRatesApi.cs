@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored tax rate. Documents already issued are unaffected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteTaxRate(string taxRateId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored tax rate. Documents already issued are unaffected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteTaxRateWithHttpInfo(string taxRateId, int operationIndex = 0);
@@ -79,7 +79,7 @@ namespace InvoicePDFs.Api
         /// One stored tax rate.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TaxRateResponse</returns>
         TaxRateResponse GetTaxRate(string taxRateId, int operationIndex = 0);
@@ -91,7 +91,7 @@ namespace InvoicePDFs.Api
         /// One stored tax rate.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TaxRateResponse</returns>
         ApiResponse<TaxRateResponse> GetTaxRateWithHttpInfo(string taxRateId, int operationIndex = 0);
@@ -102,8 +102,8 @@ namespace InvoicePDFs.Api
         /// Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TaxRatesListResponse</returns>
         TaxRatesListResponse ListTaxRates(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -115,8 +115,8 @@ namespace InvoicePDFs.Api
         /// Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TaxRatesListResponse</returns>
         ApiResponse<TaxRatesListResponse> ListTaxRatesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -127,7 +127,7 @@ namespace InvoicePDFs.Api
         /// Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TaxRateResponse</returns>
@@ -140,7 +140,7 @@ namespace InvoicePDFs.Api
         /// Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TaxRateResponse</returns>
@@ -186,7 +186,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored tax rate. Documents already issued are unaffected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -199,7 +199,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored tax rate. Documents already issued are unaffected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -211,7 +211,7 @@ namespace InvoicePDFs.Api
         /// One stored tax rate.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TaxRateResponse</returns>
@@ -224,7 +224,7 @@ namespace InvoicePDFs.Api
         /// One stored tax rate.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TaxRateResponse)</returns>
@@ -236,8 +236,8 @@ namespace InvoicePDFs.Api
         /// Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TaxRatesListResponse</returns>
@@ -250,8 +250,8 @@ namespace InvoicePDFs.Api
         /// Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TaxRatesListResponse)</returns>
@@ -263,7 +263,7 @@ namespace InvoicePDFs.Api
         /// Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -277,7 +277,7 @@ namespace InvoicePDFs.Api
         /// Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -565,7 +565,7 @@ namespace InvoicePDFs.Api
         /// Delete Tax Rate Remove a stored tax rate. Documents already issued are unaffected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteTaxRate(string taxRateId, int operationIndex = 0)
@@ -578,7 +578,7 @@ namespace InvoicePDFs.Api
         /// Delete Tax Rate Remove a stored tax rate. Documents already issued are unaffected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteTaxRateWithHttpInfo(string taxRateId, int operationIndex = 0)
@@ -641,7 +641,7 @@ namespace InvoicePDFs.Api
         /// Delete Tax Rate Remove a stored tax rate. Documents already issued are unaffected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -655,7 +655,7 @@ namespace InvoicePDFs.Api
         /// Delete Tax Rate Remove a stored tax rate. Documents already issued are unaffected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -721,7 +721,7 @@ namespace InvoicePDFs.Api
         /// Get Tax Rate One stored tax rate.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TaxRateResponse</returns>
         public TaxRateResponse GetTaxRate(string taxRateId, int operationIndex = 0)
@@ -734,7 +734,7 @@ namespace InvoicePDFs.Api
         /// Get Tax Rate One stored tax rate.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TaxRateResponse</returns>
         public InvoicePDFs.Client.ApiResponse<TaxRateResponse> GetTaxRateWithHttpInfo(string taxRateId, int operationIndex = 0)
@@ -797,7 +797,7 @@ namespace InvoicePDFs.Api
         /// Get Tax Rate One stored tax rate.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TaxRateResponse</returns>
@@ -811,7 +811,7 @@ namespace InvoicePDFs.Api
         /// Get Tax Rate One stored tax rate.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TaxRateResponse)</returns>
@@ -877,8 +877,8 @@ namespace InvoicePDFs.Api
         /// List Tax Rates Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TaxRatesListResponse</returns>
         public TaxRatesListResponse ListTaxRates(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -891,8 +891,8 @@ namespace InvoicePDFs.Api
         /// List Tax Rates Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TaxRatesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<TaxRatesListResponse> ListTaxRatesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -956,8 +956,8 @@ namespace InvoicePDFs.Api
         /// List Tax Rates Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TaxRatesListResponse</returns>
@@ -971,8 +971,8 @@ namespace InvoicePDFs.Api
         /// List Tax Rates Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TaxRatesListResponse)</returns>
@@ -1039,7 +1039,7 @@ namespace InvoicePDFs.Api
         /// Update Tax Rate Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TaxRateResponse</returns>
@@ -1053,7 +1053,7 @@ namespace InvoicePDFs.Api
         /// Update Tax Rate Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TaxRateResponse</returns>
@@ -1125,7 +1125,7 @@ namespace InvoicePDFs.Api
         /// Update Tax Rate Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1140,7 +1140,7 @@ namespace InvoicePDFs.Api
         /// Update Tax Rate Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="taxRateId"></param>
+        /// <param name="taxRateId">The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="taxRatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

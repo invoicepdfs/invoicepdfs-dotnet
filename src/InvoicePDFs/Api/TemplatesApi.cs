@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
         void DeleteTemplate(string templateId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteTemplateWithHttpInfo(string templateId, int operationIndex = 0);
@@ -79,7 +79,7 @@ namespace InvoicePDFs.Api
         /// Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
         CustomTemplateResponse DuplicateTemplate(string templateId, int operationIndex = 0);
@@ -91,7 +91,7 @@ namespace InvoicePDFs.Api
         /// Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
         ApiResponse<CustomTemplateResponse> DuplicateTemplateWithHttpInfo(string templateId, int operationIndex = 0);
@@ -102,7 +102,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TemplateDetailResponse</returns>
         TemplateDetailResponse GetBuiltinTemplate(string templateId, int operationIndex = 0);
@@ -114,7 +114,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TemplateDetailResponse</returns>
         ApiResponse<TemplateDetailResponse> GetBuiltinTemplateWithHttpInfo(string templateId, int operationIndex = 0);
@@ -125,7 +125,7 @@ namespace InvoicePDFs.Api
         /// One of this account&#39;s templates.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
         CustomTemplateResponse GetCustomTemplate(string templateId, int operationIndex = 0);
@@ -137,7 +137,7 @@ namespace InvoicePDFs.Api
         /// One of this account&#39;s templates.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
         ApiResponse<CustomTemplateResponse> GetCustomTemplateWithHttpInfo(string templateId, int operationIndex = 0);
@@ -148,7 +148,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TemplateDetailResponse</returns>
         TemplateDetailResponse GetTemplate(string templateId, int operationIndex = 0);
@@ -160,7 +160,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TemplateDetailResponse</returns>
         ApiResponse<TemplateDetailResponse> GetTemplateWithHttpInfo(string templateId, int operationIndex = 0);
@@ -171,8 +171,8 @@ namespace InvoicePDFs.Api
         /// Templates this account has designed, newest first. Cursor-paginated.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplatesListResponse</returns>
         CustomTemplatesListResponse ListCustomTemplates(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -184,8 +184,8 @@ namespace InvoicePDFs.Api
         /// Templates this account has designed, newest first. Cursor-paginated.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplatesListResponse</returns>
         ApiResponse<CustomTemplatesListResponse> ListCustomTemplatesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -193,7 +193,7 @@ namespace InvoicePDFs.Api
         /// List Templates
         /// </summary>
         /// <remarks>
-        /// The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -204,7 +204,7 @@ namespace InvoicePDFs.Api
         /// List Templates
         /// </summary>
         /// <remarks>
-        /// The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -217,10 +217,10 @@ namespace InvoicePDFs.Api
         /// Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         RenderResponse PreviewTemplate(string templateId, DocumentRenderRequest documentRenderRequest, int? version = default(int?), string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -232,10 +232,10 @@ namespace InvoicePDFs.Api
         /// Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         ApiResponse<RenderResponse> PreviewTemplateWithHttpInfo(string templateId, DocumentRenderRequest documentRenderRequest, int? version = default(int?), string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -246,7 +246,7 @@ namespace InvoicePDFs.Api
         /// Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
         CustomTemplateResponse PublishTemplate(string templateId, int operationIndex = 0);
@@ -258,7 +258,7 @@ namespace InvoicePDFs.Api
         /// Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
         ApiResponse<CustomTemplateResponse> PublishTemplateWithHttpInfo(string templateId, int operationIndex = 0);
@@ -269,7 +269,7 @@ namespace InvoicePDFs.Api
         /// Change a custom template. Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
@@ -282,7 +282,7 @@ namespace InvoicePDFs.Api
         /// Change a custom template. Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
@@ -328,7 +328,7 @@ namespace InvoicePDFs.Api
         /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
@@ -341,7 +341,7 @@ namespace InvoicePDFs.Api
         /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
@@ -353,7 +353,7 @@ namespace InvoicePDFs.Api
         /// Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplateResponse</returns>
@@ -366,7 +366,7 @@ namespace InvoicePDFs.Api
         /// Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplateResponse)</returns>
@@ -378,7 +378,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TemplateDetailResponse</returns>
@@ -391,7 +391,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TemplateDetailResponse)</returns>
@@ -403,7 +403,7 @@ namespace InvoicePDFs.Api
         /// One of this account&#39;s templates.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplateResponse</returns>
@@ -416,7 +416,7 @@ namespace InvoicePDFs.Api
         /// One of this account&#39;s templates.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplateResponse)</returns>
@@ -428,7 +428,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TemplateDetailResponse</returns>
@@ -441,7 +441,7 @@ namespace InvoicePDFs.Api
         /// One built-in template: its id, name and the options it accepts.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TemplateDetailResponse)</returns>
@@ -453,8 +453,8 @@ namespace InvoicePDFs.Api
         /// Templates this account has designed, newest first. Cursor-paginated.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplatesListResponse</returns>
@@ -467,8 +467,8 @@ namespace InvoicePDFs.Api
         /// Templates this account has designed, newest first. Cursor-paginated.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplatesListResponse)</returns>
@@ -477,7 +477,7 @@ namespace InvoicePDFs.Api
         /// List Templates
         /// </summary>
         /// <remarks>
-        /// The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -489,7 +489,7 @@ namespace InvoicePDFs.Api
         /// List Templates
         /// </summary>
         /// <remarks>
-        /// The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -503,10 +503,10 @@ namespace InvoicePDFs.Api
         /// Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -519,10 +519,10 @@ namespace InvoicePDFs.Api
         /// Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -534,7 +534,7 @@ namespace InvoicePDFs.Api
         /// Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplateResponse</returns>
@@ -547,7 +547,7 @@ namespace InvoicePDFs.Api
         /// Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplateResponse)</returns>
@@ -559,7 +559,7 @@ namespace InvoicePDFs.Api
         /// Change a custom template. Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -573,7 +573,7 @@ namespace InvoicePDFs.Api
         /// Change a custom template. Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -861,7 +861,7 @@ namespace InvoicePDFs.Api
         /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
         public void DeleteTemplate(string templateId, int operationIndex = 0)
@@ -873,7 +873,7 @@ namespace InvoicePDFs.Api
         /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
         public InvoicePDFs.Client.ApiResponse<Object> DeleteTemplateWithHttpInfo(string templateId, int operationIndex = 0)
@@ -936,7 +936,7 @@ namespace InvoicePDFs.Api
         /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
@@ -949,7 +949,7 @@ namespace InvoicePDFs.Api
         /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
@@ -1015,7 +1015,7 @@ namespace InvoicePDFs.Api
         /// Duplicate Template Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
         public CustomTemplateResponse DuplicateTemplate(string templateId, int operationIndex = 0)
@@ -1028,7 +1028,7 @@ namespace InvoicePDFs.Api
         /// Duplicate Template Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomTemplateResponse> DuplicateTemplateWithHttpInfo(string templateId, int operationIndex = 0)
@@ -1091,7 +1091,7 @@ namespace InvoicePDFs.Api
         /// Duplicate Template Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplateResponse</returns>
@@ -1105,7 +1105,7 @@ namespace InvoicePDFs.Api
         /// Duplicate Template Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplateResponse)</returns>
@@ -1171,7 +1171,7 @@ namespace InvoicePDFs.Api
         /// Get Builtin Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TemplateDetailResponse</returns>
         public TemplateDetailResponse GetBuiltinTemplate(string templateId, int operationIndex = 0)
@@ -1184,7 +1184,7 @@ namespace InvoicePDFs.Api
         /// Get Builtin Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TemplateDetailResponse</returns>
         public InvoicePDFs.Client.ApiResponse<TemplateDetailResponse> GetBuiltinTemplateWithHttpInfo(string templateId, int operationIndex = 0)
@@ -1247,7 +1247,7 @@ namespace InvoicePDFs.Api
         /// Get Builtin Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TemplateDetailResponse</returns>
@@ -1261,7 +1261,7 @@ namespace InvoicePDFs.Api
         /// Get Builtin Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TemplateDetailResponse)</returns>
@@ -1327,7 +1327,7 @@ namespace InvoicePDFs.Api
         /// Get Custom Template One of this account&#39;s templates.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
         public CustomTemplateResponse GetCustomTemplate(string templateId, int operationIndex = 0)
@@ -1340,7 +1340,7 @@ namespace InvoicePDFs.Api
         /// Get Custom Template One of this account&#39;s templates.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomTemplateResponse> GetCustomTemplateWithHttpInfo(string templateId, int operationIndex = 0)
@@ -1403,7 +1403,7 @@ namespace InvoicePDFs.Api
         /// Get Custom Template One of this account&#39;s templates.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplateResponse</returns>
@@ -1417,7 +1417,7 @@ namespace InvoicePDFs.Api
         /// Get Custom Template One of this account&#39;s templates.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplateResponse)</returns>
@@ -1483,7 +1483,7 @@ namespace InvoicePDFs.Api
         /// Get Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>TemplateDetailResponse</returns>
         public TemplateDetailResponse GetTemplate(string templateId, int operationIndex = 0)
@@ -1496,7 +1496,7 @@ namespace InvoicePDFs.Api
         /// Get Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of TemplateDetailResponse</returns>
         public InvoicePDFs.Client.ApiResponse<TemplateDetailResponse> GetTemplateWithHttpInfo(string templateId, int operationIndex = 0)
@@ -1559,7 +1559,7 @@ namespace InvoicePDFs.Api
         /// Get Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TemplateDetailResponse</returns>
@@ -1573,7 +1573,7 @@ namespace InvoicePDFs.Api
         /// Get Template One built-in template: its id, name and the options it accepts.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TemplateDetailResponse)</returns>
@@ -1639,8 +1639,8 @@ namespace InvoicePDFs.Api
         /// List Custom Templates Templates this account has designed, newest first. Cursor-paginated.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplatesListResponse</returns>
         public CustomTemplatesListResponse ListCustomTemplates(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1653,8 +1653,8 @@ namespace InvoicePDFs.Api
         /// List Custom Templates Templates this account has designed, newest first. Cursor-paginated.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplatesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomTemplatesListResponse> ListCustomTemplatesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1718,8 +1718,8 @@ namespace InvoicePDFs.Api
         /// List Custom Templates Templates this account has designed, newest first. Cursor-paginated.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplatesListResponse</returns>
@@ -1733,8 +1733,8 @@ namespace InvoicePDFs.Api
         /// List Custom Templates Templates this account has designed, newest first. Cursor-paginated.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplatesListResponse)</returns>
@@ -1798,7 +1798,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Templates The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List Templates List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1810,7 +1810,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Templates The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List Templates List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1865,7 +1865,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Templates The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List Templates List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1878,7 +1878,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Templates The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+        /// List Templates List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1939,10 +1939,10 @@ namespace InvoicePDFs.Api
         /// Preview Template Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         public RenderResponse PreviewTemplate(string templateId, DocumentRenderRequest documentRenderRequest, int? version = default(int?), string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1955,10 +1955,10 @@ namespace InvoicePDFs.Api
         /// Preview Template Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         public InvoicePDFs.Client.ApiResponse<RenderResponse> PreviewTemplateWithHttpInfo(string templateId, DocumentRenderRequest documentRenderRequest, int? version = default(int?), string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -2038,10 +2038,10 @@ namespace InvoicePDFs.Api
         /// Preview Template Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -2055,10 +2055,10 @@ namespace InvoicePDFs.Api
         /// Preview Template Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="documentRenderRequest"></param>
         /// <param name="version">Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)</param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -2141,7 +2141,7 @@ namespace InvoicePDFs.Api
         /// Publish Template Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
         public CustomTemplateResponse PublishTemplate(string templateId, int operationIndex = 0)
@@ -2154,7 +2154,7 @@ namespace InvoicePDFs.Api
         /// Publish Template Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
         public InvoicePDFs.Client.ApiResponse<CustomTemplateResponse> PublishTemplateWithHttpInfo(string templateId, int operationIndex = 0)
@@ -2217,7 +2217,7 @@ namespace InvoicePDFs.Api
         /// Publish Template Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomTemplateResponse</returns>
@@ -2231,7 +2231,7 @@ namespace InvoicePDFs.Api
         /// Publish Template Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomTemplateResponse)</returns>
@@ -2297,7 +2297,7 @@ namespace InvoicePDFs.Api
         /// Update Template Change a custom template. Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomTemplateResponse</returns>
@@ -2311,7 +2311,7 @@ namespace InvoicePDFs.Api
         /// Update Template Change a custom template. Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomTemplateResponse</returns>
@@ -2383,7 +2383,7 @@ namespace InvoicePDFs.Api
         /// Update Template Change a custom template. Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2398,7 +2398,7 @@ namespace InvoicePDFs.Api
         /// Update Template Change a custom template. Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="templateId"></param>
+        /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
         /// <param name="templatePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

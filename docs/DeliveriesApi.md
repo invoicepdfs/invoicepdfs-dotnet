@@ -35,7 +35,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new DeliveriesApi(config);
-            var deliveryId = "deliveryId_example";  // string | 
+            var deliveryId = "deliveryId_example";  // string | The delivery's `id`, from the list of deliveries.
 
             try
             {
@@ -78,7 +78,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **deliveryId** | **string** |  |  |
+| **deliveryId** | **string** | The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. |  |
 
 ### Return type
 
@@ -130,7 +130,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new DeliveriesApi(config);
-            var deliveryId = "deliveryId_example";  // string | 
+            var deliveryId = "deliveryId_example";  // string | The delivery's `id`, from the list of deliveries.
 
             try
             {
@@ -173,7 +173,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **deliveryId** | **string** |  |  |
+| **deliveryId** | **string** | The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. |  |
 
 ### Return type
 

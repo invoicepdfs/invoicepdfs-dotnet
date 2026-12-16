@@ -35,7 +35,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new AuditLogApi(config);
-            var auditEventId = "auditEventId_example";  // string | 
+            var auditEventId = "auditEventId_example";  // string | The audit event's `id`, from the audit event list.
 
             try
             {
@@ -78,7 +78,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **auditEventId** | **string** |  |  |
+| **auditEventId** | **string** | The audit event&#39;s &#x60;id&#x60;, from the audit event list. |  |
 
 ### Return type
 
@@ -130,11 +130,11 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new AuditLogApi(config);
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
-            var action = "action_example";  // string? |  (optional) 
-            var resourceType = "resourceType_example";  // string? |  (optional) 
-            var resourceId = "resourceId_example";  // string? |  (optional) 
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
+            var action = "action_example";  // string? | Only events with this action, such as `customer.created` or `api_key.revoked`. (optional) 
+            var resourceType = "resourceType_example";  // string? | Only events about this kind of object, such as `customer`. (optional) 
+            var resourceId = "resourceId_example";  // string? | Only events about the object with this `id`. (optional) 
 
             try
             {
@@ -177,11 +177,11 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
-| **action** | **string?** |  | [optional]  |
-| **resourceType** | **string?** |  | [optional]  |
-| **resourceId** | **string?** |  | [optional]  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
+| **action** | **string?** | Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. | [optional]  |
+| **resourceType** | **string?** | Only events about this kind of object, such as &#x60;customer&#x60;. | [optional]  |
+| **resourceId** | **string?** | Only events about the object with this &#x60;id&#x60;. | [optional]  |
 
 ### Return type
 

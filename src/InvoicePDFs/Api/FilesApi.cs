@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteFile(string fileId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteFileWithHttpInfo(string fileId, int operationIndex = 0);
@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// A stored file&#39;s metadata — name, type and size.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>FileResponse</returns>
         FileResponse GetFile(string fileId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// A stored file&#39;s metadata — name, type and size.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of FileResponse</returns>
         ApiResponse<FileResponse> GetFileWithHttpInfo(string fileId, int operationIndex = 0);
@@ -80,7 +80,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>FileResponse</returns>
         FileResponse UploadFile(System.IO.Stream file, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -93,7 +93,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of FileResponse</returns>
         ApiResponse<FileResponse> UploadFileWithHttpInfo(System.IO.Stream file, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -113,7 +113,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -126,7 +126,7 @@ namespace InvoicePDFs.Api
         /// Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -138,7 +138,7 @@ namespace InvoicePDFs.Api
         /// A stored file&#39;s metadata — name, type and size.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileResponse</returns>
@@ -151,7 +151,7 @@ namespace InvoicePDFs.Api
         /// A stored file&#39;s metadata — name, type and size.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileResponse)</returns>
@@ -164,7 +164,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileResponse</returns>
@@ -178,7 +178,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileResponse)</returns>
@@ -307,7 +307,7 @@ namespace InvoicePDFs.Api
         /// Delete File Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteFile(string fileId, int operationIndex = 0)
@@ -320,7 +320,7 @@ namespace InvoicePDFs.Api
         /// Delete File Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteFileWithHttpInfo(string fileId, int operationIndex = 0)
@@ -383,7 +383,7 @@ namespace InvoicePDFs.Api
         /// Delete File Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -397,7 +397,7 @@ namespace InvoicePDFs.Api
         /// Delete File Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -463,7 +463,7 @@ namespace InvoicePDFs.Api
         /// Get File A stored file&#39;s metadata — name, type and size.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>FileResponse</returns>
         public FileResponse GetFile(string fileId, int operationIndex = 0)
@@ -476,7 +476,7 @@ namespace InvoicePDFs.Api
         /// Get File A stored file&#39;s metadata — name, type and size.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of FileResponse</returns>
         public InvoicePDFs.Client.ApiResponse<FileResponse> GetFileWithHttpInfo(string fileId, int operationIndex = 0)
@@ -539,7 +539,7 @@ namespace InvoicePDFs.Api
         /// Get File A stored file&#39;s metadata — name, type and size.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileResponse</returns>
@@ -553,7 +553,7 @@ namespace InvoicePDFs.Api
         /// Get File A stored file&#39;s metadata — name, type and size.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileId"></param>
+        /// <param name="fileId">The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileResponse)</returns>
@@ -620,7 +620,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>FileResponse</returns>
         public FileResponse UploadFile(System.IO.Stream file, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -634,7 +634,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of FileResponse</returns>
         public InvoicePDFs.Client.ApiResponse<FileResponse> UploadFileWithHttpInfo(System.IO.Stream file, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -703,7 +703,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileResponse</returns>
@@ -718,7 +718,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileResponse)</returns>

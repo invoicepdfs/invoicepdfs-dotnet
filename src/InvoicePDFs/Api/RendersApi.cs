@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>System.IO.Stream</returns>
@@ -46,7 +46,7 @@ namespace InvoicePDFs.Api
         /// Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of System.IO.Stream</returns>
@@ -55,10 +55,10 @@ namespace InvoicePDFs.Api
         /// Get Render
         /// </summary>
         /// <remarks>
-        /// One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         RenderResponse GetRender(string renderId, int operationIndex = 0);
@@ -67,10 +67,10 @@ namespace InvoicePDFs.Api
         /// Get Render
         /// </summary>
         /// <remarks>
-        /// One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         ApiResponse<RenderResponse> GetRenderWithHttpInfo(string renderId, int operationIndex = 0);
@@ -90,7 +90,7 @@ namespace InvoicePDFs.Api
         /// Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -104,7 +104,7 @@ namespace InvoicePDFs.Api
         /// Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -114,10 +114,10 @@ namespace InvoicePDFs.Api
         /// Get Render
         /// </summary>
         /// <remarks>
-        /// One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -127,10 +127,10 @@ namespace InvoicePDFs.Api
         /// Get Render
         /// </summary>
         /// <remarks>
-        /// One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>
@@ -259,7 +259,7 @@ namespace InvoicePDFs.Api
         /// Download Render Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>System.IO.Stream</returns>
@@ -273,7 +273,7 @@ namespace InvoicePDFs.Api
         /// Download Render Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of System.IO.Stream</returns>
@@ -342,7 +342,7 @@ namespace InvoicePDFs.Api
         /// Download Render Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -357,7 +357,7 @@ namespace InvoicePDFs.Api
         /// Download Render Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="token">The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -426,10 +426,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Render One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Get Render Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RenderResponse</returns>
         public RenderResponse GetRender(string renderId, int operationIndex = 0)
@@ -439,10 +439,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Render One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Get Render Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RenderResponse</returns>
         public InvoicePDFs.Client.ApiResponse<RenderResponse> GetRenderWithHttpInfo(string renderId, int operationIndex = 0)
@@ -502,10 +502,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Render One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Get Render Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RenderResponse</returns>
@@ -516,10 +516,10 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Render One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+        /// Get Render Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="renderId"></param>
+        /// <param name="renderId">The render&#39;s &#x60;id&#x60;, as returned when the render was requested.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RenderResponse)</returns>

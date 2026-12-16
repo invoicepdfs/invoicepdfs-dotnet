@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Stop a job that has not finished.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobResponse</returns>
         JobResponse CancelJob(string jobId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// Stop a job that has not finished.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobResponse</returns>
         ApiResponse<JobResponse> CancelJobWithHttpInfo(string jobId, int operationIndex = 0);
@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// One job&#39;s status and progress.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobResponse</returns>
         JobResponse GetJob(string jobId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// One job&#39;s status and progress.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobResponse</returns>
         ApiResponse<JobResponse> GetJobWithHttpInfo(string jobId, int operationIndex = 0);
@@ -79,8 +79,8 @@ namespace InvoicePDFs.Api
         /// This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobsListResponse</returns>
         JobsListResponse ListJobs(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -92,8 +92,8 @@ namespace InvoicePDFs.Api
         /// This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobsListResponse</returns>
         ApiResponse<JobsListResponse> ListJobsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -104,7 +104,7 @@ namespace InvoicePDFs.Api
         /// Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobResponse</returns>
         JobResponse RetryJob(string jobId, int operationIndex = 0);
@@ -116,7 +116,7 @@ namespace InvoicePDFs.Api
         /// Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobResponse</returns>
         ApiResponse<JobResponse> RetryJobWithHttpInfo(string jobId, int operationIndex = 0);
@@ -136,7 +136,7 @@ namespace InvoicePDFs.Api
         /// Stop a job that has not finished.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobResponse</returns>
@@ -149,7 +149,7 @@ namespace InvoicePDFs.Api
         /// Stop a job that has not finished.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobResponse)</returns>
@@ -161,7 +161,7 @@ namespace InvoicePDFs.Api
         /// One job&#39;s status and progress.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobResponse</returns>
@@ -174,7 +174,7 @@ namespace InvoicePDFs.Api
         /// One job&#39;s status and progress.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobResponse)</returns>
@@ -186,8 +186,8 @@ namespace InvoicePDFs.Api
         /// This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobsListResponse</returns>
@@ -200,8 +200,8 @@ namespace InvoicePDFs.Api
         /// This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobsListResponse)</returns>
@@ -213,7 +213,7 @@ namespace InvoicePDFs.Api
         /// Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobResponse</returns>
@@ -226,7 +226,7 @@ namespace InvoicePDFs.Api
         /// Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobResponse)</returns>
@@ -355,7 +355,7 @@ namespace InvoicePDFs.Api
         /// Cancel Job Stop a job that has not finished.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobResponse</returns>
         public JobResponse CancelJob(string jobId, int operationIndex = 0)
@@ -368,7 +368,7 @@ namespace InvoicePDFs.Api
         /// Cancel Job Stop a job that has not finished.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobResponse</returns>
         public InvoicePDFs.Client.ApiResponse<JobResponse> CancelJobWithHttpInfo(string jobId, int operationIndex = 0)
@@ -431,7 +431,7 @@ namespace InvoicePDFs.Api
         /// Cancel Job Stop a job that has not finished.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobResponse</returns>
@@ -445,7 +445,7 @@ namespace InvoicePDFs.Api
         /// Cancel Job Stop a job that has not finished.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobResponse)</returns>
@@ -511,7 +511,7 @@ namespace InvoicePDFs.Api
         /// Get Job One job&#39;s status and progress.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobResponse</returns>
         public JobResponse GetJob(string jobId, int operationIndex = 0)
@@ -524,7 +524,7 @@ namespace InvoicePDFs.Api
         /// Get Job One job&#39;s status and progress.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobResponse</returns>
         public InvoicePDFs.Client.ApiResponse<JobResponse> GetJobWithHttpInfo(string jobId, int operationIndex = 0)
@@ -587,7 +587,7 @@ namespace InvoicePDFs.Api
         /// Get Job One job&#39;s status and progress.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobResponse</returns>
@@ -601,7 +601,7 @@ namespace InvoicePDFs.Api
         /// Get Job One job&#39;s status and progress.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobResponse)</returns>
@@ -667,8 +667,8 @@ namespace InvoicePDFs.Api
         /// List Jobs This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobsListResponse</returns>
         public JobsListResponse ListJobs(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -681,8 +681,8 @@ namespace InvoicePDFs.Api
         /// List Jobs This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<JobsListResponse> ListJobsWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -746,8 +746,8 @@ namespace InvoicePDFs.Api
         /// List Jobs This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobsListResponse</returns>
@@ -761,8 +761,8 @@ namespace InvoicePDFs.Api
         /// List Jobs This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobsListResponse)</returns>
@@ -829,7 +829,7 @@ namespace InvoicePDFs.Api
         /// Retry Job Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>JobResponse</returns>
         public JobResponse RetryJob(string jobId, int operationIndex = 0)
@@ -842,7 +842,7 @@ namespace InvoicePDFs.Api
         /// Retry Job Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of JobResponse</returns>
         public InvoicePDFs.Client.ApiResponse<JobResponse> RetryJobWithHttpInfo(string jobId, int operationIndex = 0)
@@ -905,7 +905,7 @@ namespace InvoicePDFs.Api
         /// Retry Job Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of JobResponse</returns>
@@ -919,7 +919,7 @@ namespace InvoicePDFs.Api
         /// Retry Job Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="jobId"></param>
+        /// <param name="jobId">The job&#39;s &#x60;id&#x60;, as returned when the job was started.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (JobResponse)</returns>

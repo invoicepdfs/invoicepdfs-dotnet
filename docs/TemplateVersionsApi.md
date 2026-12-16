@@ -37,7 +37,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplateVersionsApi(config);
-            var templateId = "templateId_example";  // string | 
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
             var templateVersionCreateRequest = new TemplateVersionCreateRequest(); // TemplateVersionCreateRequest | 
 
             try
@@ -81,7 +81,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** |  |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 | **templateVersionCreateRequest** | [**TemplateVersionCreateRequest**](TemplateVersionCreateRequest.md) |  |  |
 
 ### Return type
@@ -134,8 +134,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplateVersionsApi(config);
-            var templateId = "templateId_example";  // string | 
-            var version = 56;  // int | 
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var version = 56;  // int | The template version's number, from the template's version list.
 
             try
             {
@@ -178,8 +178,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** |  |  |
-| **version** | **int** |  |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **version** | **int** | The template version&#39;s number, from the template&#39;s version list. |  |
 
 ### Return type
 
@@ -231,7 +231,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplateVersionsApi(config);
-            var templateId = "templateId_example";  // string | 
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
             try
             {
@@ -274,7 +274,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** |  |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -326,8 +326,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplateVersionsApi(config);
-            var templateId = "templateId_example";  // string | 
-            var version = 56;  // int | 
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var version = 56;  // int | The template version's number, from the template's version list.
 
             try
             {
@@ -370,8 +370,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** |  |  |
-| **version** | **int** |  |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **version** | **int** | The template version&#39;s number, from the template&#39;s version list. |  |
 
 ### Return type
 

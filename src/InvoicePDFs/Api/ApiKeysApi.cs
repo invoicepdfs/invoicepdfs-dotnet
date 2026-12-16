@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// One API key&#39;s details by id, without the key itself.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyDetailResponse</returns>
         ApiKeyDetailResponse GetApiKey(string apiKeyId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// One API key&#39;s details by id, without the key itself.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyDetailResponse</returns>
         ApiResponse<ApiKeyDetailResponse> GetApiKeyWithHttpInfo(string apiKeyId, int operationIndex = 0);
@@ -100,7 +100,7 @@ namespace InvoicePDFs.Api
         /// Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyRevokeResponse</returns>
         ApiKeyRevokeResponse RevokeApiKey(string apiKeyId, int operationIndex = 0);
@@ -112,7 +112,7 @@ namespace InvoicePDFs.Api
         /// Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyRevokeResponse</returns>
         ApiResponse<ApiKeyRevokeResponse> RevokeApiKeyWithHttpInfo(string apiKeyId, int operationIndex = 0);
@@ -123,7 +123,7 @@ namespace InvoicePDFs.Api
         /// Revoke the existing key and create a new one with the same name.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyRotateResponse</returns>
         ApiKeyRotateResponse RotateApiKey(string apiKeyId, int operationIndex = 0);
@@ -135,7 +135,7 @@ namespace InvoicePDFs.Api
         /// Revoke the existing key and create a new one with the same name.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyRotateResponse</returns>
         ApiResponse<ApiKeyRotateResponse> RotateApiKeyWithHttpInfo(string apiKeyId, int operationIndex = 0);
@@ -146,7 +146,7 @@ namespace InvoicePDFs.Api
         /// Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyDetailResponse</returns>
@@ -159,7 +159,7 @@ namespace InvoicePDFs.Api
         /// Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyDetailResponse</returns>
@@ -205,7 +205,7 @@ namespace InvoicePDFs.Api
         /// One API key&#39;s details by id, without the key itself.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKeyDetailResponse</returns>
@@ -218,7 +218,7 @@ namespace InvoicePDFs.Api
         /// One API key&#39;s details by id, without the key itself.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyDetailResponse)</returns>
@@ -253,7 +253,7 @@ namespace InvoicePDFs.Api
         /// Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKeyRevokeResponse</returns>
@@ -266,7 +266,7 @@ namespace InvoicePDFs.Api
         /// Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyRevokeResponse)</returns>
@@ -278,7 +278,7 @@ namespace InvoicePDFs.Api
         /// Revoke the existing key and create a new one with the same name.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKeyRotateResponse</returns>
@@ -291,7 +291,7 @@ namespace InvoicePDFs.Api
         /// Revoke the existing key and create a new one with the same name.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyRotateResponse)</returns>
@@ -303,7 +303,7 @@ namespace InvoicePDFs.Api
         /// Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -317,7 +317,7 @@ namespace InvoicePDFs.Api
         /// Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -605,7 +605,7 @@ namespace InvoicePDFs.Api
         /// Get Api Key One API key&#39;s details by id, without the key itself.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyDetailResponse</returns>
         public ApiKeyDetailResponse GetApiKey(string apiKeyId, int operationIndex = 0)
@@ -618,7 +618,7 @@ namespace InvoicePDFs.Api
         /// Get Api Key One API key&#39;s details by id, without the key itself.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyDetailResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ApiKeyDetailResponse> GetApiKeyWithHttpInfo(string apiKeyId, int operationIndex = 0)
@@ -681,7 +681,7 @@ namespace InvoicePDFs.Api
         /// Get Api Key One API key&#39;s details by id, without the key itself.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKeyDetailResponse</returns>
@@ -695,7 +695,7 @@ namespace InvoicePDFs.Api
         /// Get Api Key One API key&#39;s details by id, without the key itself.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyDetailResponse)</returns>
@@ -899,7 +899,7 @@ namespace InvoicePDFs.Api
         /// Revoke Api Key Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyRevokeResponse</returns>
         public ApiKeyRevokeResponse RevokeApiKey(string apiKeyId, int operationIndex = 0)
@@ -912,7 +912,7 @@ namespace InvoicePDFs.Api
         /// Revoke Api Key Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyRevokeResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ApiKeyRevokeResponse> RevokeApiKeyWithHttpInfo(string apiKeyId, int operationIndex = 0)
@@ -975,7 +975,7 @@ namespace InvoicePDFs.Api
         /// Revoke Api Key Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKeyRevokeResponse</returns>
@@ -989,7 +989,7 @@ namespace InvoicePDFs.Api
         /// Revoke Api Key Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyRevokeResponse)</returns>
@@ -1055,7 +1055,7 @@ namespace InvoicePDFs.Api
         /// Rotate Api Key Revoke the existing key and create a new one with the same name.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyRotateResponse</returns>
         public ApiKeyRotateResponse RotateApiKey(string apiKeyId, int operationIndex = 0)
@@ -1068,7 +1068,7 @@ namespace InvoicePDFs.Api
         /// Rotate Api Key Revoke the existing key and create a new one with the same name.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyRotateResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ApiKeyRotateResponse> RotateApiKeyWithHttpInfo(string apiKeyId, int operationIndex = 0)
@@ -1131,7 +1131,7 @@ namespace InvoicePDFs.Api
         /// Rotate Api Key Revoke the existing key and create a new one with the same name.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKeyRotateResponse</returns>
@@ -1145,7 +1145,7 @@ namespace InvoicePDFs.Api
         /// Rotate Api Key Revoke the existing key and create a new one with the same name.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyRotateResponse)</returns>
@@ -1211,7 +1211,7 @@ namespace InvoicePDFs.Api
         /// Update Api Key Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKeyDetailResponse</returns>
@@ -1225,7 +1225,7 @@ namespace InvoicePDFs.Api
         /// Update Api Key Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyDetailResponse</returns>
@@ -1297,7 +1297,7 @@ namespace InvoicePDFs.Api
         /// Update Api Key Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1312,7 +1312,7 @@ namespace InvoicePDFs.Api
         /// Update Api Key Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="apiKeyId"></param>
+        /// <param name="apiKeyId">The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.</param>
         /// <param name="apiKeyPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

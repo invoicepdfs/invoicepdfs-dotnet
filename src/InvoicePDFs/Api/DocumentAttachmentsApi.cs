@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>InvoiceAttachmentResponse</returns>
@@ -46,7 +46,7 @@ namespace InvoicePDFs.Api
         /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of InvoiceAttachmentResponse</returns>
@@ -58,8 +58,8 @@ namespace InvoicePDFs.Api
         /// Detach a file from this document. The file itself is kept.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteDocumentAttachment(string documentId, string attachmentId, int operationIndex = 0);
@@ -71,8 +71,8 @@ namespace InvoicePDFs.Api
         /// Detach a file from this document. The file itself is kept.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteDocumentAttachmentWithHttpInfo(string documentId, string attachmentId, int operationIndex = 0);
@@ -83,7 +83,7 @@ namespace InvoicePDFs.Api
         /// Files attached to this document.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>InvoiceAttachmentsListResponse</returns>
         InvoiceAttachmentsListResponse ListDocumentAttachments(string documentId, int operationIndex = 0);
@@ -95,7 +95,7 @@ namespace InvoicePDFs.Api
         /// Files attached to this document.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of InvoiceAttachmentsListResponse</returns>
         ApiResponse<InvoiceAttachmentsListResponse> ListDocumentAttachmentsWithHttpInfo(string documentId, int operationIndex = 0);
@@ -115,7 +115,7 @@ namespace InvoicePDFs.Api
         /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -129,7 +129,7 @@ namespace InvoicePDFs.Api
         /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -142,8 +142,8 @@ namespace InvoicePDFs.Api
         /// Detach a file from this document. The file itself is kept.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -156,8 +156,8 @@ namespace InvoicePDFs.Api
         /// Detach a file from this document. The file itself is kept.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -169,7 +169,7 @@ namespace InvoicePDFs.Api
         /// Files attached to this document.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of InvoiceAttachmentsListResponse</returns>
@@ -182,7 +182,7 @@ namespace InvoicePDFs.Api
         /// Files attached to this document.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (InvoiceAttachmentsListResponse)</returns>
@@ -311,7 +311,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>InvoiceAttachmentResponse</returns>
@@ -325,7 +325,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of InvoiceAttachmentResponse</returns>
@@ -397,7 +397,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -412,7 +412,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="invoiceAttachmentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -487,8 +487,8 @@ namespace InvoicePDFs.Api
         /// Delete Document Attachment Detach a file from this document. The file itself is kept.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteDocumentAttachment(string documentId, string attachmentId, int operationIndex = 0)
@@ -501,8 +501,8 @@ namespace InvoicePDFs.Api
         /// Delete Document Attachment Detach a file from this document. The file itself is kept.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteDocumentAttachmentWithHttpInfo(string documentId, string attachmentId, int operationIndex = 0)
@@ -572,8 +572,8 @@ namespace InvoicePDFs.Api
         /// Delete Document Attachment Detach a file from this document. The file itself is kept.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -587,8 +587,8 @@ namespace InvoicePDFs.Api
         /// Delete Document Attachment Detach a file from this document. The file itself is kept.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="attachmentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="attachmentId">The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -661,7 +661,7 @@ namespace InvoicePDFs.Api
         /// List Document Attachments Files attached to this document.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>InvoiceAttachmentsListResponse</returns>
         public InvoiceAttachmentsListResponse ListDocumentAttachments(string documentId, int operationIndex = 0)
@@ -674,7 +674,7 @@ namespace InvoicePDFs.Api
         /// List Document Attachments Files attached to this document.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of InvoiceAttachmentsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<InvoiceAttachmentsListResponse> ListDocumentAttachmentsWithHttpInfo(string documentId, int operationIndex = 0)
@@ -737,7 +737,7 @@ namespace InvoicePDFs.Api
         /// List Document Attachments Files attached to this document.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of InvoiceAttachmentsListResponse</returns>
@@ -751,7 +751,7 @@ namespace InvoicePDFs.Api
         /// List Document Attachments Files attached to this document.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (InvoiceAttachmentsListResponse)</returns>

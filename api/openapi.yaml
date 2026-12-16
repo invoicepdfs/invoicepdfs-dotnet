@@ -350,7 +350,9 @@ paths:
         Revoking an already-revoked key succeeds and changes nothing.
       operationId: revoke_api_key
       parameters:
-      - explode: false
+      - description: The API key's `id` — not the secret key itself — as returned
+          when it was created or listed.
+        explode: false
         in: path
         name: api_key_id
         required: true
@@ -381,7 +383,9 @@ paths:
       description: "One API key's details by id, without the key itself."
       operationId: get_api_key
       parameters:
-      - explode: false
+      - description: The API key's `id` — not the secret key itself — as returned
+          when it was created or listed.
+        explode: false
         in: path
         name: api_key_id
         required: true
@@ -416,7 +420,9 @@ paths:
         keeping the record, use `rotate_api_key`.
       operationId: update_api_key
       parameters:
-      - explode: false
+      - description: The API key's `id` — not the secret key itself — as returned
+          when it was created or listed.
+        explode: false
         in: path
         name: api_key_id
         required: true
@@ -454,7 +460,9 @@ paths:
       description: Revoke the existing key and create a new one with the same name.
       operationId: rotate_api_key
       parameters:
-      - explode: false
+      - description: The API key's `id` — not the secret key itself — as returned
+          when it was created or listed.
+        explode: false
         in: path
         name: api_key_id
         required: true
@@ -484,14 +492,22 @@ paths:
   /api/v1/business-profiles:
     get:
       description: |-
-        The identities you issue documents *as*, newest first.
+        List the identities you issue documents as — the seller side — newest first.
 
-        One per entity you bill from — a business with two trading names or two tax
-        registrations needs two. For how documents *look* rather than who issues
-        them, see the branding profiles.
+        Use it to find the `business_profile_id` that creating a document or a
+        recurring schedule needs; create one with `create_business_profile` if the
+        list is empty. One profile per entity you bill from: two trading names or two
+        tax registrations need two. How documents look is a branding profile, not
+        this.
+
+        Returns `data`, a page of full profiles (legal name, tax id, address, bank
+        account, electronic address), and `pagination`; while `pagination.has_more`
+        is true, pass `pagination.next_cursor` as `cursor` for the next page.
       operationId: list_business_profiles
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -502,7 +518,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -531,14 +550,27 @@ paths:
       x-visibility: public
     post:
       description: |-
-        Create an identity to issue documents as: the seller side.
+        Create an identity to issue documents as — the seller — and return it with its `id`.
 
-        `legal_name`, `tax_id`, address and bank details are what appears as the
-        issuer, and what an e-invoicing ruleset checks. Distinct from a branding
-        profile, which sets colours and a logo and says nothing about who you are.
+        Do this once, before the first stored document: creating a document or a
+        recurring schedule needs a `business_profile_id`. Check
+        `list_business_profiles` first; every call creates a new profile. Stateless
+        rendering does not need one — it takes the seller inline.
+
+        Only `legal_name` is required. `legal_name`, `tax_id`, address and bank
+        details are what prints as the issuer and what an e-invoicing ruleset checks.
+        Every field can be changed later with `update_business_profile`. Send an
+        `Idempotency-Key` to make a retry safe.
+
+        Returns `data`, the stored profile, whose `id` (starts `biz_`) is the
+        `business_profile_id` to pass on.
       operationId: create_business_profile
       parameters:
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -579,7 +611,9 @@ paths:
         `409` if any document was issued under it, naming what still points at it.
       operationId: delete_business_profile
       parameters:
-      - explode: false
+      - description: "The business profile's `id` (starts `biz_`), as returned when\
+          \ it was created or listed."
+        explode: false
         in: path
         name: business_profile_id
         required: true
@@ -617,7 +651,9 @@ paths:
       description: One business profile.
       operationId: get_business_profile
       parameters:
-      - explode: false
+      - description: "The business profile's `id` (starts `biz_`), as returned when\
+          \ it was created or listed."
+        explode: false
         in: path
         name: business_profile_id
         required: true
@@ -652,7 +688,9 @@ paths:
         issuer details they carried at the time.
       operationId: update_business_profile
       parameters:
-      - explode: false
+      - description: "The business profile's `id` (starts `biz_`), as returned when\
+          \ it was created or listed."
+        explode: false
         in: path
         name: business_profile_id
         required: true
@@ -660,7 +698,11 @@ paths:
           title: Business Profile Id
           type: string
         style: simple
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -756,7 +798,9 @@ paths:
         default in its place, so documents that name no profile keep rendering.
       operationId: delete_branding_profile
       parameters:
-      - explode: false
+      - description: "The branding profile's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: profile_id
         required: true
@@ -787,7 +831,9 @@ paths:
       description: One branding profile.
       operationId: get_branding_profile
       parameters:
-      - explode: false
+      - description: "The branding profile's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: profile_id
         required: true
@@ -824,7 +870,9 @@ paths:
         it is accepted and has no effect.
       operationId: update_branding_profile
       parameters:
-      - explode: false
+      - description: "The branding profile's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: profile_id
         required: true
@@ -865,7 +913,9 @@ paths:
         Exactly one profile is the default; setting a new one clears the previous.
       operationId: set_default_branding_profile
       parameters:
-      - explode: false
+      - description: "The branding profile's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: profile_id
         required: true
@@ -897,7 +947,9 @@ paths:
       description: "Remove this profile's logo, leaving its colours and text intact."
       operationId: delete_branding_logo
       parameters:
-      - explode: false
+      - description: "The branding profile's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: profile_id
         required: true
@@ -933,7 +985,9 @@ paths:
         PDFs already produced as they were.
       operationId: upload_branding_logo
       parameters:
-      - explode: false
+      - description: "The branding profile's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: profile_id
         required: true
@@ -969,13 +1023,20 @@ paths:
   /api/v1/customers:
     get:
       description: |-
-        The people and companies you bill, newest first.
+        List the people and companies you bill, newest first.
 
-        Cursor-paginated. A customer is optional — the stateless render endpoints take
-        a buyer inline — but storing one lets a document reference it by id.
+        Use it to find a customer's `id` before creating a document or schedule for
+        them, or to check whether a customer already exists before creating one. For
+        a single customer whose id you know, `get_customer` is cheaper.
+
+        Returns `data`, a page of full customer records — the same shape
+        `get_customer` returns — and `pagination`; while `pagination.has_more` is
+        true, pass `pagination.next_cursor` as `cursor` for the next page.
       operationId: list_customers
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -986,7 +1047,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -1015,14 +1079,27 @@ paths:
       x-visibility: public
     post:
       description: |-
-        Store a customer you can bill repeatedly.
+        Store a new customer you can bill repeatedly, and return it with its `id`.
 
-        `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT
-        number and the Peppol identifier a receiver is addressed by. Neither is
-        required for a plain PDF.
+        Use it before creating a stored document or a recurring schedule, which take
+        a `customer_id`. Stateless rendering does not need one — it takes the buyer
+        inline. Every call creates a new customer; nothing is matched on name or
+        email, so check `list_customers` first, and send an `Idempotency-Key` to make
+        a retry safe. To change a customer use `update_customer`.
+
+        Only `name` is required. `tax_id` and `electronic_address` are what
+        e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver
+        is addressed by — and neither is needed for a plain PDF.
+
+        Returns `data`, the stored customer, whose `id` (starts `cus_`) is the
+        `customer_id` to pass on.
       operationId: create_customer
       parameters:
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -1064,7 +1141,9 @@ paths:
         kept rather than rewritten.
       operationId: delete_customer
       parameters:
-      - explode: false
+      - description: "The customer's `id` (starts `cus_`), as returned when it was\
+          \ created or listed."
+        explode: false
         in: path
         name: customer_id
         required: true
@@ -1099,10 +1178,23 @@ paths:
       - customers
       x-visibility: public
     get:
-      description: One stored customer.
+      description: |-
+        Fetch one stored customer by its id.
+
+        Use it to read a customer's current details — for example the email to send
+        a document to. To find an id, use `list_customers`; to change a customer, use
+        `update_customer`.
+
+        Returns `data`, the customer as stored: `name`, `contact_name`, `email`,
+        `phone`, `tax_id`, `billing_address`, `shipping_address`,
+        `electronic_address` and `metadata`, with its `id`, `created_at` and
+        `updated_at`. An id that does not exist, or belongs to another account, is a
+        404 `not_found`.
       operationId: get_customer
       parameters:
-      - explode: false
+      - description: "The customer's `id` (starts `cus_`), as returned when it was\
+          \ created or listed."
+        explode: false
         in: path
         name: customer_id
         required: true
@@ -1131,14 +1223,21 @@ paths:
       x-visibility: public
     patch:
       description: |-
-        Change a stored customer.
+        Change the details of a stored customer.
 
-        Only the fields you send are changed — omit one to leave it alone, send
-        `null` to clear it. Documents already issued keep the details they were
-        issued with; this does not rewrite them.
+        Use it to correct or complete a customer — an address, a VAT number, a
+        Peppol address — rather than creating a second one. Only the fields you send
+        change: omit one to leave it alone, send `null` to clear it. An address or
+        other object you send replaces the stored one whole. Documents already
+        created keep the details they were issued with; this does not rewrite them.
+
+        Returns `data`, the customer as it now stands. An unknown id is a 404
+        `not_found`. Send an `Idempotency-Key` to make a retry safe.
       operationId: update_customer
       parameters:
-      - explode: false
+      - description: "The customer's `id` (starts `cus_`), as returned when it was\
+          \ created or listed."
+        explode: false
         in: path
         name: customer_id
         required: true
@@ -1146,7 +1245,11 @@ paths:
           title: Customer Id
           type: string
         style: simple
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -1182,13 +1285,22 @@ paths:
   /api/v1/documents:
     get:
       description: |-
-        Every document on the account, newest first.
+        List the stored documents on this account, newest first.
 
-        Cursor-paginated: pass the `next_cursor` from a response to fetch the page
-        after it. Filter by `document_type` or `status` to narrow the list.
+        Use it to find a document's `id`, or to answer questions like "which invoices
+        are unpaid" by filtering on `status` (`draft`, `finalized`, `sent`, `paid`,
+        `void`, `archived`) and `document_type`. Every status is included unless
+        you filter. For one document whose id you know, use `get_document`.
+
+        Returns `data`, a page of full document records — the same shape
+        `get_document` returns, totals included — and `pagination`; while
+        `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for
+        the next page.
       operationId: list_documents
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -1199,7 +1311,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -1207,7 +1322,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: "Only documents of this type: `invoice`, `credit_note`, `debit_note`,\
+          \ `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`."
+        explode: true
         in: query
         name: document_type
         required: false
@@ -1215,7 +1332,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: "Only documents in this state: `draft`, `finalized`, `sent`,\
+          \ `paid`, `void` or `archived`."
+        explode: true
         in: query
         name: status
         required: false
@@ -1244,14 +1363,30 @@ paths:
       x-visibility: public
     post:
       description: |-
-        Create a document in `draft`.
+        Create a stored document — an invoice, quote, credit note or other type — as a `draft`.
 
-        Totals are computed and stored at creation, so the figures you read back are
-        the ones that were issued rather than a recalculation. Nothing is rendered —
-        use `create_document_render` once the document is final.
+        Use it when the document should live here: be numbered, finalized, sent,
+        marked paid and listed later. It needs a `business_profile_id` (the seller)
+        and a `customer_id` (the buyer), so create those first. To get a PDF for a
+        document you keep yourself, `render_document` needs neither. To copy an
+        existing document, use `duplicate_document`.
+
+        Required: `number`, `issue_date`, `currency`, `business_profile_id`,
+        `customer_id` and `line_items`. Send prices and quantities only — the totals
+        are computed here and stored, so the figures read back later are the ones
+        issued. A `number` already used is a 409; an unknown profile or customer is a
+        404. Nothing is rendered: once it is final, finalize it with
+        `finalize_document` and render with `create_document_render`. Send an
+        `Idempotency-Key` to make a retry safe.
+
+        Returns `data`, the stored document with its `id` and computed `totals`.
       operationId: create_document
       parameters:
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -1293,7 +1428,8 @@ paths:
         naming what does. Finalized documents are voided or archived, not deleted.
       operationId: delete_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1327,10 +1463,23 @@ paths:
       - documents
       x-visibility: public
     get:
-      description: "One document, with the totals stored when it was created."
+      description: |-
+        Fetch one stored document by its id — its data, state and totals, not a PDF.
+
+        Use it to read a document's status or figures, or to check it before
+        updating, finalizing or sending. To find an id, use `list_documents`; for
+        the PDF, use `create_document_render`.
+
+        Returns `data`: the document's `document_type`, `number`, `status`, dates,
+        `currency`, the `business_profile_id` and `customer_id` it uses, the full
+        `data` it was created with (parties, line items, notes) and `totals`. The
+        totals are the figures as stored — what was issued — and `totals_drift` is
+        set only if today's calculation rules would give a different total. An id
+        that does not exist, or belongs to another account, is a 404 `not_found`.
       operationId: get_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1359,14 +1508,21 @@ paths:
       x-visibility: public
     patch:
       description: |-
-        Change a document that is still a `draft`.
+        Change a stored document while it is still a `draft`.
 
-        A finalized document is a record of what was issued and cannot be edited;
-        `409` if it has moved past `draft`. Only the fields you send are changed —
-        omit one to leave it alone, and send `null` to clear it.
+        Use it to fix a draft before finalizing it. A document that has moved past
+        `draft` is a record of what was issued and is refused with 409: to correct
+        an issued invoice, issue a credit note instead. Only the fields you send
+        change — omit one to leave it alone, send `null` to clear it — and a list
+        you send, such as `line_items`, replaces the stored list whole. Totals are
+        recomputed from the result.
+
+        Returns `data`, the document as it now stands, with its new `totals`. An
+        unknown id is a 404.
       operationId: update_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1402,13 +1558,20 @@ paths:
   /api/v1/documents/{document_id}/duplicate:
     post:
       description: |-
-        Copy a document into a new `draft`.
+        Copy a stored document into a new `draft`, and return the copy.
 
-        The copy gets the next available number rather than the original's, so it can
-        be finalized without colliding with the document it came from.
+        Use it to bill the same thing again, or to start from an existing document
+        rather than typing it out. The original is not changed. The copy has its own
+        `id`, the same type, parties, line items and currency, recalculated totals,
+        and the next free number derived from the original's (`INV-001-COPY`, then
+        `INV-001-COPY-2`), so it never collides with the document it came from. Edit
+        it with `update_document` before finalizing. Any status can be copied.
+
+        Returns `data`, the new draft document. An unknown id is a 404.
       operationId: duplicate_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1444,7 +1607,8 @@ paths:
         archived, but not edited — `update_document` returns `409` afterwards.
       operationId: finalize_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1481,7 +1645,8 @@ paths:
         distinguishable from the live one.
       operationId: void_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1518,7 +1683,8 @@ paths:
         have us email it.
       operationId: mark_sent
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1550,7 +1716,8 @@ paths:
       description: Record that the document was paid in full.
       operationId: mark_paid
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1585,7 +1752,8 @@ paths:
         For a payment that was recorded in error or later reversed.
       operationId: mark_unpaid
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1621,7 +1789,8 @@ paths:
         `restore_document` brings it back. Drafts are deleted rather than archived.
       operationId: archive_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1653,7 +1822,8 @@ paths:
       description: Bring an archived document back to `finalized`.
       operationId: restore_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1683,16 +1853,22 @@ paths:
   /api/v1/documents/{document_id}/renders:
     post:
       description: |-
-        Render a stored document to a PDF.
+        Render a stored document to a PDF, and return a link to download it.
 
-        Use this when the document lives here. To render one you hold yourself,
-        without storing it, use `render_document`.
+        Use it for a document that lives here (created with `create_document`); to
+        render one you hold yourself, without storing it, use `render_document`. A
+        render is also what `send_document` attaches. Each call produces a new PDF
+        and counts one render against the monthly quota; at the limit it is refused
+        with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD
+        invoice, which must pass the e-invoicing rules first.
 
-        The response carries a signed `download_url` that needs no API key, valid
-        until `expires_at`.
+        Returns `data`, the render: its `id`, `status`, `download_url` — signed, so
+        it needs no API key — and `expires_at`, after which the link stops working
+        (`expires_in`, default one hour). An unknown document id is a 404.
       operationId: create_document_render
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1700,7 +1876,11 @@ paths:
           title: Document Id
           type: string
         style: simple
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -1736,21 +1916,23 @@ paths:
   /api/v1/documents/{document_id}/send:
     post:
       description: |-
-        Queue the document to be emailed, with its PDF attached.
+        Email a finalized document to its recipients, with its PDF attached.
 
-        The document must be finalized; sending a draft is a 409. `attach_pdf`
-        defaults to true, and on that path a render must already exist — the email
-        attaches an existing render rather than making one — so the natural
-        sequence is create, finalize, render, send, and sending straight after
-        finalizing is refused with `No render exists for this document`. Send with
-        `attach_pdf: false` and no render is needed, because none is attached.
+        Use it once a document is finalized and rendered: the sequence is create,
+        finalize (`finalize_document`), render (`create_document_render`), send.
+        A `draft` is refused with 409. With `attach_pdf` true (the default) the most
+        recent render is attached, and with no render yet the call is refused with
+        409 `No render exists for this document`; send `attach_pdf: false` to email
+        without one. Recipients are the `to` addresses you pass, not looked up from
+        the customer. This emails a real person and cannot be recalled.
 
-        Returns 202 with the delivery in `queued`. The mail is sent in the
-        background and retried on transient failure; poll `GET /deliveries/{id}`
-        for the outcome.
+        Returns 202 with `data`, the delivery in `queued`: the mail goes out in the
+        background and is retried on a transient failure. Check the outcome later
+        with `get_delivery`.
       operationId: send_document
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1792,7 +1974,8 @@ paths:
         where to look when a customer says the invoice never arrived.
       operationId: list_document_deliveries
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -1800,7 +1983,9 @@ paths:
           title: Document Id
           type: string
         style: simple
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -1811,7 +1996,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -1841,11 +2029,16 @@ paths:
   /api/v1/documents/validate:
     post:
       description: |-
-        Check that a document body is well-formed, without pricing it.
+        Check that a document body is well-formed, without pricing, storing or rendering it.
 
-        The cheapest of the three stateless operations: no totals are computed and no
-        PDF is produced. Use `calculate_document` for the money and `render_document`
-        for the document.
+        Use it to test a payload before `render_document` — it is the cheapest of
+        the three stateless operations and costs no render. It checks structure and
+        arithmetic inputs: required fields, decimal strings, non-negative
+        quantities. It does not check e-invoicing rules; use `validate_compliance`
+        for those. For the totals, use `calculate_document`.
+
+        Returns `data: {"valid": true}` when the body is well-formed. When it is
+        not, the answer is a 422 error naming the field and what is wrong with it.
       operationId: validate_document
       requestBody:
         content:
@@ -1875,11 +2068,17 @@ paths:
   /api/v1/documents/calculate:
     post:
       description: |-
-        Compute the totals for a document without storing or rendering it.
+        Compute a document's totals without storing or rendering it.
 
-        Returns the same breakdown — subtotal, discounts, tax, shipping, total — that
-        a render would print, so a checkout page can show a figure before committing
-        to one.
+        Use it to show or check a figure before committing to a document — a
+        checkout total, or a sanity check of tax and discounts. It costs no render
+        and stores nothing. Takes the same body as `render_document`, minus the
+        template and output options.
+
+        Returns `data.calculation`: `subtotal`, `discount_total`,
+        `document_discount_total`, `tax_total`, `shipping_total` and `total`, each
+        with its currency — the same figures a render prints. Invalid input is a 422
+        naming the field.
       operationId: calculate_document
       requestBody:
         content:
@@ -1909,17 +2108,27 @@ paths:
   /api/v1/documents/render:
     post:
       description: |-
-        Render a document supplied inline, storing nothing but the PDF.
+        Render a document supplied inline to a PDF, storing nothing but the PDF.
 
-        The stateless path: pass the whole document in the body and get a PDF back,
-        with no customer, business profile or stored document required. To render a
-        document that already lives here, use `create_document_render`.
+        Use it when you hold the document yourself: pass the whole document — seller,
+        buyer, line items — in `data` and the design in `template`, with no
+        customer, business profile or stored document needed. To render a document
+        stored here, use `create_document_render`. Each call counts one render
+        against the monthly quota; at the limit it is refused with 429
+        `quota_exceeded`. Check a body first with `validate_document` or
+        `calculate_document`, which cost nothing.
 
-        Returns JSON with a signed `download_url` by default. Ask for the bytes
-        directly with `output.delivery: "binary"` or `Accept: application/pdf`.
+        Returns JSON with the render's `id`, `status`, `download_url` — signed, so
+        it needs no API key — and `expires_at`. Ask for the PDF bytes instead with
+        `output.delivery: "binary"` or `Accept: application/pdf`. Invalid input is a
+        422 naming the field.
       operationId: render_document
       parameters:
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -1967,20 +2176,24 @@ paths:
   /api/v1/documents/validate-compliance:
     post:
       description: |-
-        Check a document against an e-invoicing ruleset without rendering it.
+        Check a document against an e-invoicing ruleset, without rendering or storing it.
 
-        Costs no renders: nothing is stored and no PDF is produced, so a caller can
-        check every invoice they are about to send rather than discovering the
-        problem from a rejection weeks later.
+        Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and
+        before `render_document` with `format: facturx_pdf`, which refuses a
+        document that fails. It costs no render and stores nothing, so check every
+        document. Takes the same body as `render_document_xml`, which produces the
+        XML once this passes. For structure only, `validate_document` is cheaper.
 
-        Two tiers run, and both are reported. The mandatory-field check names a
-        field of the request you can go and change. Schematron then serializes the
-        document and runs the **published rules at a pinned version** over the
-        result — the same artefacts an access point runs — so a finding here quotes
-        the rule id a rejection notice would quote.
+        Two tiers run. The mandatory-field check names a field of the request to
+        change; Schematron then serializes the document and runs the published
+        rules at the version in `ruleset_version` — the artefacts an access point
+        runs — so a finding quotes the rule id a rejection notice would quote.
 
-        Read `valid` together with `fully_checked`: `valid` says nothing fatal was
-        found, and `rulesets` says what actually ran to find it.
+        Returns `data`: `valid` (nothing fatal found), `fully_checked` (every
+        ruleset ran), `rulesets` (what ran), `in_scope`, and `violations`, each with
+        `rule`, `path`, `message`, `severity` and `ruleset`; warnings do not make a
+        document invalid. An unknown `profile` is a 422 listing the valid ones, as is
+        a body whose arithmetic is invalid.
       operationId: validate_compliance
       requestBody:
         content:
@@ -2010,17 +2223,23 @@ paths:
   /api/v1/documents/xml:
     post:
       description: |-
-        The e-invoicing XML for a document, without storing anything.
+        Produce the e-invoicing XML for a document supplied inline, storing nothing.
 
-        Takes the same body as `/validate-compliance`, and the pairing is the point:
-        check first, then take the XML once it passes. Nothing here validates
-        against the ruleset — a document missing mandatory fields serialises to XML
-        missing those elements, which is a more useful artefact to look at than a
-        refusal, and `/validate-compliance` is where the refusal belongs.
+        Use it to get the file to send through a Peppol access point or to a
+        German public buyer. Takes the same body as `validate_compliance`, and the
+        pairing is the point: check there first, then take the XML once it passes.
+        Nothing here checks the ruleset — a document missing mandatory fields
+        serializes to XML missing those elements, so this does not tell you the
+        file will be accepted. For a document stored here, use
+        `download_document_xml`.
 
-        The syntax is not a parameter. It follows from the profile, because a
-        profile already is a syntax plus a ruleset, and asking a caller for both is
-        asking them to know that Peppol means UBL.
+        The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`,
+        CII for Factur-X and `xrechnung_cii` — so it is not a separate input.
+
+        Returns the XML itself (`application/xml`), named after the document
+        number and profile. A 422 explains a refusal: an unknown `profile`, a
+        `document_type` with no e-invoice form (invoices and credit notes have
+        one), a document that states no `tax_scheme`, or invalid arithmetic.
       operationId: render_document_xml
       requestBody:
         content:
@@ -2060,7 +2279,8 @@ paths:
         the document was written.
       operationId: download_document_xml
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -2106,7 +2326,8 @@ paths:
       description: Files attached to this document.
       operationId: list_document_attachments
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -2141,7 +2362,8 @@ paths:
         can be attached to several documents.
       operationId: create_document_attachment
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -2179,7 +2401,8 @@ paths:
       description: Detach a file from this document. The file itself is kept.
       operationId: delete_document_attachment
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -2187,7 +2410,8 @@ paths:
           title: Document Id
           type: string
         style: simple
-      - explode: false
+      - description: "The attachment's `id`, from the document's attachment list."
+        explode: false
         in: path
         name: attachment_id
         required: true
@@ -2217,9 +2441,14 @@ paths:
   /api/v1/templates:
     get:
       description: |-
-        The built-in templates every account can render with.
+        List the built-in designs every account can render with.
 
-        Your own designs are listed separately by `list_custom_templates`.
+        Use it to find a valid template id before rendering — the `template_id`
+        of `create_document_render` or `template.id` of `render_document`. Your own
+        designs are listed separately by `list_custom_templates`.
+
+        Returns `data`, every built-in template with its `template_id` (such as
+        `tpl_modern`) and `name`. There is no paging; the list is short.
       operationId: list_templates
       responses:
         "200":
@@ -2239,7 +2468,9 @@ paths:
       description: "One built-in template: its id, name and the options it accepts."
       operationId: get_builtin_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2271,7 +2502,9 @@ paths:
       description: "Templates this account has designed, newest first. Cursor-paginated."
       operationId: list_custom_templates
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -2282,7 +2515,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -2350,7 +2586,9 @@ paths:
         `409` if a document or a recurring schedule still names it.
       operationId: delete_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2377,7 +2615,9 @@ paths:
       description: One of this account's templates.
       operationId: get_custom_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2408,7 +2648,9 @@ paths:
       description: Change a custom template. Only the fields you send are changed.
       operationId: update_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2447,7 +2689,9 @@ paths:
         \ the original."
       operationId: duplicate_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2483,7 +2727,9 @@ paths:
         pinnable, so a document rendered months from now can still be reproduced.
       operationId: publish_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2515,7 +2761,9 @@ paths:
       description: "One built-in template: its id, name and the options it accepts."
       operationId: get_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2552,7 +2800,9 @@ paths:
         as a way to render documents.
       operationId: preview_template
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2571,7 +2821,11 @@ paths:
           nullable: true
           type: integer
         style: form
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -2614,7 +2868,9 @@ paths:
       description: "Every published version of a custom template, newest first."
       operationId: list_template_versions
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2649,7 +2905,9 @@ paths:
         that was live when it was issued rather than today's.
       operationId: create_template_version
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2687,7 +2945,9 @@ paths:
       description: One version's stored configuration.
       operationId: get_template_version
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2695,7 +2955,8 @@ paths:
           title: Template Id
           type: string
         style: simple
-      - explode: false
+      - description: "The template version's number, from the template's version list."
+        explode: false
         in: path
         name: version
         required: true
@@ -2733,7 +2994,9 @@ paths:
         Take a version first if the config being replaced is worth keeping.
       operationId: restore_template_version
       parameters:
-      - explode: false
+      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+          \ the `id` of a custom template you created."
+        explode: false
         in: path
         name: template_id
         required: true
@@ -2741,7 +3004,8 @@ paths:
           title: Template Id
           type: string
         style: simple
-      - explode: false
+      - description: "The template version's number, from the template's version list."
+        explode: false
         in: path
         name: version
         required: true
@@ -2771,14 +3035,22 @@ paths:
   /api/v1/renders/{render_id}:
     get:
       description: |-
-        One render: its status, its totals, and how to download it.
+        Fetch one render by its id: its status, totals, and how to download it.
 
-        `download_url` and `expires_at` are `null` until the render is `completed`,
-        and a `failed` render carries a `failure` explaining why. Poll this after an
-        asynchronous render.
+        Use it to follow a render that was started asynchronously, or to get a fresh
+        look at one made earlier. The `id` is the one returned when the render was
+        requested. Poll every second or two until `status` is `completed` or
+        `failed`.
+
+        Returns `data`, the render: `status`, `document_type`, `template_id`,
+        `format`, the `calculation` it printed, and — once `completed` — a signed
+        `download_url` that needs no API key, valid until `expires_at`. Both are
+        `null` before then, and a `failed` render carries a `failure` saying why.
+        An unknown id is a 404.
       operationId: get_render
       parameters:
-      - explode: false
+      - description: "The render's `id`, as returned when the render was requested."
+        explode: false
         in: path
         name: render_id
         required: true
@@ -2816,7 +3088,8 @@ paths:
         matters because this is the one endpoint a browser hits directly.
       operationId: download_render
       parameters:
-      - explode: false
+      - description: "The render's `id`, as returned when the render was requested."
+        explode: false
         in: path
         name: render_id
         required: true
@@ -2860,7 +3133,8 @@ paths:
       description: "Payments recorded against one document, newest first."
       operationId: list_document_payments
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -2868,7 +3142,9 @@ paths:
           title: Document Id
           type: string
         style: simple
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -2879,7 +3155,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -2917,7 +3196,8 @@ paths:
         does not move the invoice to `paid` — use `mark_paid` for that.
       operationId: create_document_payment
       parameters:
-      - explode: false
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: document_id
         required: true
@@ -2959,7 +3239,8 @@ paths:
         status is left alone. The deletion is kept in the audit log.
       operationId: delete_payment
       parameters:
-      - explode: false
+      - description: "The payment's `id`, as returned when it was recorded."
+        explode: false
         in: path
         name: payment_id
         required: true
@@ -2990,7 +3271,8 @@ paths:
       description: One recorded payment by id.
       operationId: get_payment
       parameters:
-      - explode: false
+      - description: "The payment's `id`, as returned when it was recorded."
+        explode: false
         in: path
         name: payment_id
         required: true
@@ -3025,7 +3307,8 @@ paths:
         left alone.
       operationId: update_payment
       parameters:
-      - explode: false
+      - description: "The payment's `id`, as returned when it was recorded."
+        explode: false
         in: path
         name: payment_id
         required: true
@@ -3063,7 +3346,9 @@ paths:
       description: "Batch jobs on this account, newest first."
       operationId: list_batches
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3074,7 +3359,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -3146,7 +3434,8 @@ paths:
         far it has got without listing every item.
       operationId: get_batch
       parameters:
-      - explode: false
+      - description: "The batch's `id`, as returned when the batch was submitted."
+        explode: false
         in: path
         name: batch_id
         required: true
@@ -3182,7 +3471,8 @@ paths:
         once rendered, its `render_id`.
       operationId: list_batch_items
       parameters:
-      - explode: false
+      - description: "The batch's `id`, as returned when the batch was submitted."
+        explode: false
         in: path
         name: batch_id
         required: true
@@ -3190,7 +3480,9 @@ paths:
           title: Batch Id
           type: string
         style: simple
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3201,7 +3493,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -3237,7 +3532,8 @@ paths:
         the work is done and cancelling it would waste it.
       operationId: cancel_batch
       parameters:
-      - explode: false
+      - description: "The batch's `id`, as returned when the batch was submitted."
+        explode: false
         in: path
         name: batch_id
         required: true
@@ -3273,7 +3569,8 @@ paths:
         check `failed_items` rather than counting files.
       operationId: download_batch
       parameters:
-      - explode: false
+      - description: "The batch's `id`, as returned when the batch was submitted."
+        explode: false
         in: path
         name: batch_id
         required: true
@@ -3310,7 +3607,8 @@ paths:
         one of your webhook endpoints.
       operationId: get_delivery
       parameters:
-      - explode: false
+      - description: "The delivery's `id`, from the list of deliveries."
+        explode: false
         in: path
         name: delivery_id
         required: true
@@ -3346,7 +3644,8 @@ paths:
         already retried automatically; this is for after those are exhausted.
       operationId: retry_delivery
       parameters:
-      - explode: false
+      - description: "The delivery's `id`, from the list of deliveries."
+        explode: false
         in: path
         name: delivery_id
         required: true
@@ -3376,13 +3675,21 @@ paths:
   /api/v1/recurring-invoices:
     get:
       description: |-
-        The schedules on this account, newest first.
+        List the recurring schedules on this account, newest first.
 
-        These are the recurring definitions, not the invoices they produce; for
-        those, use `list_generated_invoices`. Narrow with `status`.
+        Use it to find a schedule's `id`, or to see which are `active`, `paused`,
+        `cancelled` or `completed` (filter with `status`). These are the schedules,
+        not the invoices they produce; for those, use `list_generated_invoices`.
+
+        Returns `data`, a page of schedules — each with its `frequency`,
+        `next_occurrence_date`, `occurrences_created` and status — and
+        `pagination`; while `pagination.has_more` is true, pass
+        `pagination.next_cursor` as `cursor` for the next page.
       operationId: list_recurring_invoices
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3393,7 +3700,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -3401,7 +3711,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: "Only schedules in this state: `active`, `paused`, `cancelled`\
+          \ or `completed`."
+        explode: true
         in: query
         name: status
         required: false
@@ -3430,11 +3742,19 @@ paths:
       x-visibility: public
     post:
       description: |-
-        Set up a schedule that issues invoices on its own.
+        Set up a schedule that issues an invoice on its own every period.
 
-        Starts `active`, so the first invoice is issued when the schedule next
-        falls due. The invoices it produces are ordinary documents — read them with
-        `list_generated_invoices`.
+        Use it for repeat billing — a monthly retainer, a yearly licence. It needs a
+        `business_profile_id` and `customer_id`, and an `invoice_template` that
+        every issued invoice copies. The schedule starts `active`: the first
+        invoice is issued on `start_date` and then every `interval` periods of
+        `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize`
+        each one is finalized as it is issued; otherwise it waits as a `draft`.
+        Pause, resume or cancel it with `recurring_transition`.
+
+        Returns `data`, the schedule with its `id` (starts `rinv_`) and
+        `next_occurrence_date`. The invoices it issues are ordinary documents; read
+        them with `list_generated_invoices`. An unknown profile or customer is a 404.
       operationId: create_recurring_invoice
       requestBody:
         content:
@@ -3473,7 +3793,9 @@ paths:
         Invoices already issued are left alone.
       operationId: cancel_recurring_invoice
       parameters:
-      - explode: false
+      - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
+          \ when it was created or listed."
+        explode: false
         in: path
         name: recurring_id
         required: true
@@ -3504,7 +3826,9 @@ paths:
       description: One recurring schedule by id.
       operationId: get_recurring_invoice
       parameters:
-      - explode: false
+      - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
+          \ when it was created or listed."
+        explode: false
         in: path
         name: recurring_id
         required: true
@@ -3539,7 +3863,9 @@ paths:
         cancelled, which is terminal. Invoices already issued are not revisited.
       operationId: update_recurring_invoice
       parameters:
-      - explode: false
+      - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
+          \ when it was created or listed."
+        explode: false
         in: path
         name: recurring_id
         required: true
@@ -3581,7 +3907,9 @@ paths:
         Nothing already issued changes. Restart it with `resume_recurring_invoice`.
       operationId: pause_recurring_invoice
       parameters:
-      - explode: false
+      - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
+          \ when it was created or listed."
+        explode: false
         in: path
         name: recurring_id
         required: true
@@ -3617,7 +3945,9 @@ paths:
         A cancelled schedule cannot be brought back — create a new one.
       operationId: resume_recurring_invoice
       parameters:
-      - explode: false
+      - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
+          \ when it was created or listed."
+        explode: false
         in: path
         name: recurring_id
         required: true
@@ -3647,13 +3977,21 @@ paths:
   /api/v1/recurring-invoices/{recurring_id}/invoices:
     get:
       description: |-
-        The invoices one schedule has actually issued, newest first.
+        List the invoices one schedule has actually issued, newest first.
 
-        The documents produced by this schedule, as opposed to
-        `list_recurring_invoices`, which lists the schedules themselves.
+        Use it to see what a schedule has billed so far. These are the documents it
+        produced; `list_recurring_invoices` lists the schedules themselves. Each item
+        is a full document record, the same shape `get_document` returns — number,
+        status, dates and totals — so there is no need to fetch them one by one.
+
+        Returns `data`, a page of documents, and `pagination`; while
+        `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for
+        the next page. An unknown schedule id is a 404.
       operationId: list_generated_invoices
       parameters:
-      - explode: false
+      - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
+          \ when it was created or listed."
+        explode: false
         in: path
         name: recurring_id
         required: true
@@ -3661,7 +3999,9 @@ paths:
           title: Recurring Id
           type: string
         style: simple
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3672,7 +4012,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -3708,7 +4051,11 @@ paths:
         the returned `file_id` from a branding profile or an attachment.
       operationId: upload_file
       parameters:
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -3749,7 +4096,8 @@ paths:
         `409` if a branding profile or a document attachment still references it.
       operationId: delete_file
       parameters:
-      - explode: false
+      - description: "The file's `id`, as returned when it was uploaded."
+        explode: false
         in: path
         name: file_id
         required: true
@@ -3780,7 +4128,8 @@ paths:
       description: "A stored file's metadata — name, type and size."
       operationId: get_file
       parameters:
-      - explode: false
+      - description: "The file's `id`, as returned when it was uploaded."
+        explode: false
         in: path
         name: file_id
         required: true
@@ -3839,7 +4188,9 @@ paths:
         render that produced it.
       operationId: list_usage_events
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3850,7 +4201,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -3939,7 +4293,9 @@ paths:
         depends on the plan — `get_usage_limits` reports the retention.
       operationId: list_logs
       parameters:
-      - explode: true
+      - description: "`success` for requests answered below 400, `error` for 400 and\
+          \ above. Omit it for both."
+        explode: true
         in: query
         name: status
         required: false
@@ -3949,7 +4305,9 @@ paths:
           title: Status
           type: string
         style: form
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3988,7 +4346,9 @@ paths:
         run on separate counters.
       operationId: list_sequences
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -3999,7 +4359,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -4066,7 +4429,9 @@ paths:
         Documents of that type then need their number supplied explicitly.
       operationId: delete_sequence
       parameters:
-      - explode: false
+      - description: "The numbering sequence's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: sequence_id
         required: true
@@ -4097,7 +4462,9 @@ paths:
       description: "One numbering sequence, including the number it will issue next."
       operationId: get_sequence
       parameters:
-      - explode: false
+      - description: "The numbering sequence's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: sequence_id
         required: true
@@ -4133,7 +4500,9 @@ paths:
         used.
       operationId: update_sequence
       parameters:
-      - explode: false
+      - description: "The numbering sequence's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: sequence_id
         required: true
@@ -4175,7 +4544,9 @@ paths:
         number stays available. Use `consume_sequence_number` to take it.
       operationId: preview_sequence
       parameters:
-      - explode: false
+      - description: "The numbering sequence's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: sequence_id
         required: true
@@ -4207,7 +4578,9 @@ paths:
       description: "Consume and return the next number, incrementing the counter."
       operationId: consume_sequence_number
       parameters:
-      - explode: false
+      - description: "The numbering sequence's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: sequence_id
         required: true
@@ -4243,7 +4616,9 @@ paths:
         instead. Storing one means a rate change is made in a single place.
       operationId: list_tax_rates
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -4254,7 +4629,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -4319,7 +4697,8 @@ paths:
       description: Remove a stored tax rate. Documents already issued are unaffected.
       operationId: delete_tax_rate
       parameters:
-      - explode: false
+      - description: "The tax rate's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: tax_rate_id
         required: true
@@ -4350,7 +4729,8 @@ paths:
       description: One stored tax rate.
       operationId: get_tax_rate
       parameters:
-      - explode: false
+      - description: "The tax rate's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: tax_rate_id
         required: true
@@ -4385,7 +4765,8 @@ paths:
         affects future documents only.
       operationId: update_tax_rate
       parameters:
-      - explode: false
+      - description: "The tax rate's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: tax_rate_id
         required: true
@@ -4427,7 +4808,9 @@ paths:
         returned by anything, so there was no way to arrive at one.
       operationId: list_jobs
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -4438,7 +4821,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -4470,7 +4856,8 @@ paths:
       description: One job's status and progress.
       operationId: get_job
       parameters:
-      - explode: false
+      - description: "The job's `id`, as returned when the job was started."
+        explode: false
         in: path
         name: job_id
         required: true
@@ -4502,7 +4889,8 @@ paths:
       description: Stop a job that has not finished.
       operationId: cancel_job
       parameters:
-      - explode: false
+      - description: "The job's `id`, as returned when the job was started."
+        explode: false
         in: path
         name: job_id
         required: true
@@ -4537,7 +4925,8 @@ paths:
         `409` from any other status.
       operationId: retry_job
       parameters:
-      - explode: false
+      - description: "The job's `id`, as returned when the job was started."
+        explode: false
         in: path
         name: job_id
         required: true
@@ -4602,7 +4991,8 @@ paths:
       description: An import's status and how many rows it holds.
       operationId: get_import
       parameters:
-      - explode: false
+      - description: "The import's `id`, as returned when the file was uploaded."
+        explode: false
         in: path
         name: import_id
         required: true
@@ -4637,7 +5027,8 @@ paths:
         Only from `pending` — an import already confirmed or cancelled returns `409`.
       operationId: confirm_import
       parameters:
-      - explode: false
+      - description: "The import's `id`, as returned when the file was uploaded."
+        explode: false
         in: path
         name: import_id
         required: true
@@ -4670,7 +5061,8 @@ paths:
         or `processing`.
       operationId: cancel_import
       parameters:
-      - explode: false
+      - description: "The import's `id`, as returned when the file was uploaded."
+        explode: false
         in: path
         name: import_id
         required: true
@@ -4878,7 +5270,9 @@ paths:
       description: "Workspaces this account owns, newest first."
       operationId: list_workspaces
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -4889,7 +5283,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -4926,7 +5323,11 @@ paths:
         same key and body returns the original workspace instead of a second one.
       operationId: create_workspace
       parameters:
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -4968,7 +5369,8 @@ paths:
         unaffected — they belong to the account, not the workspace.
       operationId: delete_workspace
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -4999,7 +5401,8 @@ paths:
       description: One workspace by id.
       operationId: get_workspace
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -5033,7 +5436,8 @@ paths:
         Only the fields you send are changed.
       operationId: update_workspace
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -5041,7 +5445,11 @@ paths:
           title: Workspace Id
           type: string
         style: simple
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -5079,7 +5487,8 @@ paths:
       description: "Everyone on a workspace, with their role."
       operationId: list_workspace_members
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -5114,7 +5523,8 @@ paths:
         have to belong to an existing account.
       operationId: add_workspace_member
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -5122,7 +5532,11 @@ paths:
           title: Workspace Id
           type: string
         style: simple
-      - explode: false
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
         in: header
         name: Idempotency-Key
         required: false
@@ -5163,7 +5577,8 @@ paths:
         Removes the membership only; nothing they created is affected.
       operationId: remove_workspace_member
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -5171,7 +5586,8 @@ paths:
           title: Workspace Id
           type: string
         style: simple
-      - explode: false
+      - description: "The workspace member's `id`, from the workspace's member list."
+        explode: false
         in: path
         name: member_id
         required: true
@@ -5202,7 +5618,8 @@ paths:
       description: Change a member's role.
       operationId: update_workspace_member
       parameters:
-      - explode: false
+      - description: "The workspace's `id`, as returned when it was created or listed."
+        explode: false
         in: path
         name: workspace_id
         required: true
@@ -5210,7 +5627,8 @@ paths:
           title: Workspace Id
           type: string
         style: simple
-      - explode: false
+      - description: "The workspace member's `id`, from the workspace's member list."
+        explode: false
         in: path
         name: member_id
         required: true
@@ -5248,7 +5666,9 @@ paths:
       description: "Every webhook endpoint registered on the account, newest first."
       operationId: list_webhook_endpoints
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -5259,7 +5679,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -5332,7 +5755,9 @@ paths:
         `is_active` to false instead.
       operationId: delete_webhook_endpoint
       parameters:
-      - explode: false
+      - description: "The webhook endpoint's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: endpoint_id
         required: true
@@ -5363,7 +5788,9 @@ paths:
       description: One webhook endpoint by id.
       operationId: get_webhook_endpoint
       parameters:
-      - explode: false
+      - description: "The webhook endpoint's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: endpoint_id
         required: true
@@ -5399,7 +5826,9 @@ paths:
         reversible alternative to deleting it.
       operationId: update_webhook_endpoint
       parameters:
-      - explode: false
+      - description: "The webhook endpoint's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: endpoint_id
         required: true
@@ -5442,7 +5871,9 @@ paths:
         being accepted immediately: signatures computed with it will not verify.
       operationId: rotate_webhook_secret
       parameters:
-      - explode: false
+      - description: "The webhook endpoint's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: endpoint_id
         required: true
@@ -5481,7 +5912,9 @@ paths:
         `get_webhook_delivery` to see whether it arrived.
       operationId: test_webhook_endpoint
       parameters:
-      - explode: false
+      - description: "The webhook endpoint's `id`, as returned when it was created\
+          \ or listed."
+        explode: false
         in: path
         name: endpoint_id
         required: true
@@ -5518,7 +5951,9 @@ paths:
         `get_delivery`.
       operationId: list_webhook_deliveries
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -5529,7 +5964,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -5565,7 +6003,8 @@ paths:
         customer.
       operationId: get_webhook_delivery
       parameters:
-      - explode: false
+      - description: "The delivery's `id`, from the list of deliveries."
+        explode: false
         in: path
         name: delivery_id
         required: true
@@ -5606,7 +6045,8 @@ paths:
         `retry_delivery`.
       operationId: retry_webhook_delivery
       parameters:
-      - explode: false
+      - description: "The delivery's `id`, from the list of deliveries."
+        explode: false
         in: path
         name: delivery_id
         required: true
@@ -5756,7 +6196,9 @@ paths:
         object's history.
       operationId: list_audit_events
       parameters:
-      - explode: true
+      - description: How many items to return in this page. Fewer come back on the
+          last page.
+        explode: true
         in: query
         name: limit
         required: false
@@ -5767,7 +6209,10 @@ paths:
           title: Limit
           type: integer
         style: form
-      - explode: true
+      - description: "Where the page starts: the `pagination.next_cursor` from the\
+          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
+          \ is false there are no more pages."
+        explode: true
         in: query
         name: cursor
         required: false
@@ -5775,7 +6220,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: "Only events with this action, such as `customer.created` or\
+          \ `api_key.revoked`."
+        explode: true
         in: query
         name: action
         required: false
@@ -5783,7 +6230,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: "Only events about this kind of object, such as `customer`."
+        explode: true
         in: query
         name: resource_type
         required: false
@@ -5791,7 +6239,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: Only events about the object with this `id`.
+        explode: true
         in: query
         name: resource_id
         required: false
@@ -5823,7 +6272,8 @@ paths:
       description: One audit event by id.
       operationId: get_audit_event
       parameters:
-      - explode: false
+      - description: "The audit event's `id`, from the audit event list."
+        explode: false
         in: path
         name: audit_event_id
         required: true
@@ -7294,6 +7744,8 @@ components:
           swift: swift
       properties:
         legal_name:
+          description: "Your registered company name. Printed as the seller's legal\
+            \ name, and as the name too unless `display_name` is set."
           example: Acme Corp Inc.
           title: Legal Name
           type: string
@@ -7372,6 +7824,8 @@ components:
           swift: swift
       properties:
         legal_name:
+          description: "Your registered company name. Printed as the seller's legal\
+            \ name, and as the name too unless `display_name` is set."
           example: Acme Corp Inc.
           title: Legal Name
           type: string
@@ -7459,6 +7913,8 @@ components:
           swift: swift
       properties:
         legal_name:
+          description: "Your registered company name. Printed as the seller's legal\
+            \ name, and as the name too unless `display_name` is set."
           title: Legal Name
           type: string
         display_name:
@@ -8139,6 +8595,8 @@ components:
           value: "9482348239"
       properties:
         name:
+          description: "The customer's name as it prints on documents: a person or\
+            \ a company."
           example: Jane Smith
           title: Name
           type: string
@@ -8199,6 +8657,8 @@ components:
           value: "9482348239"
       properties:
         name:
+          description: "The customer's name as it prints on documents: a person or\
+            \ a company."
           example: Jane Smith
           title: Name
           type: string
@@ -8268,6 +8728,8 @@ components:
           value: "9482348239"
       properties:
         name:
+          description: "The customer's name as it prints on documents: a person or\
+            \ a company."
           title: Name
           type: string
         contact_name:
@@ -8563,6 +9025,8 @@ components:
         message: message
       properties:
         to:
+          description: "Recipient email addresses. Not taken from the customer record,\
+            \ so pass the customer's email here."
           example:
           - client@example.com
           items:
@@ -8570,12 +9034,14 @@ components:
           title: To
           type: array
         cc:
+          description: Addresses to copy.
           example: []
           items:
             type: string
           title: Cc
           type: array
         bcc:
+          description: Addresses to copy unseen.
           example: []
           items:
             type: string
@@ -8589,6 +9055,8 @@ components:
           type: string
         attach_pdf:
           default: true
+          description: Attach the document's most recent render as a PDF. True needs
+            a render to exist already; false sends the email without one.
           title: Attach Pdf
           type: boolean
       required:
@@ -8820,6 +9288,9 @@ components:
       properties:
         document_type:
           default: invoice
+          description: "Which kind of document: `invoice`, `credit_note`, `debit_note`,\
+            \ `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.\
+            \ Types differ in title and labels, not in the shape of `data`."
           enum:
           - invoice
           - credit_note
@@ -9052,6 +9523,9 @@ components:
       properties:
         document_type:
           default: invoice
+          description: "Which kind of document: `invoice`, `credit_note`, `debit_note`,\
+            \ `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.\
+            \ Types differ in title and labels, not in the shape of `data`."
           enum:
           - invoice
           - credit_note
@@ -9066,9 +9540,12 @@ components:
         data:
           $ref: '#/components/schemas/DocumentInvoiceDataInput'
         profile:
-          description: "Which ruleset to hold the document to. Rulesets differ: a\
-            \ document valid under one can be rejected by another, so there is no\
-            \ default."
+          description: "Which ruleset to hold the document to, one of: `factur_x_en16931`\
+            \ (Factur-X / ZUGFeRD (EN 16931 profile)); `peppol_bis_billing_3` (Peppol\
+            \ BIS Billing 3.0); `xrechnung_ubl` (XRechnung 3.0 (UBL)); `xrechnung_cii`\
+            \ (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can\
+            \ be rejected by another, so there is no default. The XML syntax follows\
+            \ from it."
           example: peppol_bis_billing_3
           title: Profile
           type: string
@@ -9197,7 +9674,7 @@ components:
           sku: sku
         locale: locale
         buyer_reference: buyer_reference
-        business_profile_id: bp_01ABC
+        business_profile_id: biz_01ABC
         number: INV-2026-001
         delivery_date: 2000-01-23
         issue_date: 2026-07-20
@@ -9244,6 +9721,10 @@ components:
       properties:
         document_type:
           default: invoice
+          description: "Which kind of document: `invoice`, `credit_note`, `debit_note`,\
+            \ `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.\
+            \ Types differ in title, numbering and lifecycle, not in the shape of\
+            \ the data."
           enum:
           - invoice
           - credit_note
@@ -9256,10 +9737,14 @@ components:
           title: Document Type
           type: string
         number:
+          description: "The document number as printed, such as `INV-2026-001`. Unique\
+            \ within your account: a number another document already holds is refused\
+            \ with 409."
           example: INV-2026-001
           title: Number
           type: string
         issue_date:
+          description: "The date the document is issued, `YYYY-MM-DD`."
           example: 2026-07-20
           format: date
           title: Issue Date
@@ -9269,6 +9754,8 @@ components:
           nullable: true
           type: string
         currency:
+          description: "Three-letter ISO 4217 code, such as `USD` or `EUR`. Every\
+            \ amount on the document is in this currency."
           example: USD
           maxLength: 3
           minLength: 3
@@ -9278,10 +9765,16 @@ components:
           nullable: true
           type: string
         business_profile_id:
-          example: bp_01ABC
+          description: "The `id` of the business profile to issue as (starts `biz_`):\
+            \ the seller printed on the document. An id not on your account is refused\
+            \ with 404."
+          example: biz_01ABC
           title: Business Profile Id
           type: string
         customer_id:
+          description: "The `id` of the stored customer to bill (starts `cus_`): the\
+            \ buyer printed on the document, with their billing address. An id not\
+            \ on your account is refused with 404."
           example: cus_01XYZ
           title: Customer Id
           type: string
@@ -9304,11 +9797,17 @@ components:
           nullable: true
           type: string
         line_items:
+          description: "What is being billed, one entry per line: `name`, `quantity`\
+            \ and `unit_price` as decimal strings, with optional per-line taxes and\
+            \ discounts. Send prices only — every total is computed from these."
           items:
             $ref: '#/components/schemas/StandardLineItemInput'
           title: Line Items
           type: array
         discounts:
+          description: "Discounts on the whole document, each `percentage` or a `fixed`\
+            \ amount. They reduce the taxable value, spread across the lines in proportion,\
+            \ before tax. A discount on one line goes on that line item instead."
           items:
             $ref: '#/components/schemas/LineItemDiscountInput'
           title: Discounts
@@ -9316,16 +9815,20 @@ components:
         shipping:
           $ref: '#/components/schemas/InvoiceShippingInput'
         notes:
+          description: "Free-text notes printed on the document, such as a thank-you."
           items:
             $ref: '#/components/schemas/InvoiceNoteInput'
           title: Notes
           type: array
         terms:
+          description: "Terms printed on the document, such as payment terms."
           items:
             $ref: '#/components/schemas/InvoiceTermInput'
           title: Terms
           type: array
         custom_fields:
+          description: "Extra labelled values printed on the document, such as a PO\
+            \ number."
           items:
             $ref: '#/components/schemas/InvoiceCustomFieldInput'
           title: Custom Fields
@@ -9861,6 +10364,9 @@ components:
       properties:
         format:
           default: pdf
+          description: "`pdf` for a plain PDF. `facturx_pdf` embeds the EN 16931 CII\
+            \ XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes\
+            \ can be hybrid, and the document must pass the e-invoicing rules."
           enum:
           - pdf
           - facturx_pdf
@@ -9868,6 +10374,9 @@ components:
           type: string
         delivery:
           default: url
+          description: '`url` answers with JSON carrying a signed `download_url`.
+            `binary` answers with the PDF bytes themselves; it cannot be combined
+            with `async` mode.'
           enum:
           - url
           - binary
@@ -10225,6 +10734,8 @@ components:
       properties:
         template_id:
           default: tpl_modern
+          description: "Which design to print with: a built-in template such as `tpl_modern`\
+            \ or `tpl_classic`, or the `id` of a custom template."
           title: Template Id
           type: string
         template_version:
@@ -10233,6 +10744,7 @@ components:
           type: integer
         page_size:
           default: LETTER
+          description: '`LETTER` or `A4`.'
           title: Page Size
           type: string
         expires_in:
@@ -10261,7 +10773,7 @@ components:
     DocumentRenderRequest:
       example:
         template:
-          id: id
+          id: tpl_modern
           version: 1
         output:
           mode: sync
@@ -10448,6 +10960,9 @@ components:
       properties:
         document_type:
           default: invoice
+          description: "Which kind of document: `invoice`, `credit_note`, `debit_note`,\
+            \ `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.\
+            \ Types differ in title and labels, not in the shape of `data`."
           enum:
           - invoice
           - credit_note
@@ -10560,10 +11075,13 @@ components:
       type: string
     DocumentTemplateRef:
       example:
-        id: id
+        id: tpl_modern
         version: 1
       properties:
         id:
+          description: "Which design to print with: a built-in template such as `tpl_modern`\
+            \ or `tpl_classic`, or the `id` of a custom template."
+          example: tpl_modern
           title: Id
           type: string
         version:
@@ -10842,6 +11360,9 @@ components:
       properties:
         document_type:
           default: invoice
+          description: "Which kind of document: `invoice`, `credit_note`, `debit_note`,\
+            \ `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.\
+            \ Types differ in title and labels, not in the shape of `data`."
           enum:
           - invoice
           - credit_note
@@ -13025,9 +13546,13 @@ components:
         start_date: 2000-01-23
       properties:
         business_profile_id:
+          description: The `id` of the business profile each invoice is issued as
+            (starts `biz_`).
           title: Business Profile Id
           type: string
         customer_id:
+          description: The `id` of the stored customer each invoice bills (starts
+            `cus_`).
           title: Customer Id
           type: string
         frequency:

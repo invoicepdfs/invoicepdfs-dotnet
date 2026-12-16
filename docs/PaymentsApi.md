@@ -38,7 +38,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PaymentsApi(config);
-            var documentId = "documentId_example";  // string | 
+            var documentId = "documentId_example";  // string | The document's `id`, as returned when it was created or listed.
             var paymentCreateRequest = new PaymentCreateRequest(); // PaymentCreateRequest | 
 
             try
@@ -82,7 +82,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **documentId** | **string** |  |  |
+| **documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **paymentCreateRequest** | [**PaymentCreateRequest**](PaymentCreateRequest.md) |  |  |
 
 ### Return type
@@ -135,7 +135,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PaymentsApi(config);
-            var paymentId = "paymentId_example";  // string | 
+            var paymentId = "paymentId_example";  // string | The payment's `id`, as returned when it was recorded.
 
             try
             {
@@ -178,7 +178,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **paymentId** | **string** |  |  |
+| **paymentId** | **string** | The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. |  |
 
 ### Return type
 
@@ -230,7 +230,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PaymentsApi(config);
-            var paymentId = "paymentId_example";  // string | 
+            var paymentId = "paymentId_example";  // string | The payment's `id`, as returned when it was recorded.
 
             try
             {
@@ -273,7 +273,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **paymentId** | **string** |  |  |
+| **paymentId** | **string** | The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. |  |
 
 ### Return type
 
@@ -325,9 +325,9 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PaymentsApi(config);
-            var documentId = "documentId_example";  // string | 
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var documentId = "documentId_example";  // string | The document's `id`, as returned when it was created or listed.
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -370,9 +370,9 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **documentId** | **string** |  |  |
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 
@@ -424,7 +424,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PaymentsApi(config);
-            var paymentId = "paymentId_example";  // string | 
+            var paymentId = "paymentId_example";  // string | The payment's `id`, as returned when it was recorded.
             var paymentPatchRequest = new PaymentPatchRequest(); // PaymentPatchRequest | 
 
             try
@@ -468,7 +468,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **paymentId** | **string** |  |  |
+| **paymentId** | **string** | The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. |  |
 | **paymentPatchRequest** | [**PaymentPatchRequest**](PaymentPatchRequest.md) |  |  |
 
 ### Return type

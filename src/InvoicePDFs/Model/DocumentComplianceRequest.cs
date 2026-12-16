@@ -32,8 +32,9 @@ namespace InvoicePDFs.Model
     public partial class DocumentComplianceRequest : IValidatableObject
     {
         /// <summary>
-        /// Defines DocumentType
+        /// Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.
         /// </summary>
+        /// <value>Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum DocumentTypeEnum
         {
@@ -88,8 +89,9 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// Gets or Sets DocumentType
+        /// Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.
         /// </summary>
+        /// <value>Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.</value>
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public DocumentTypeEnum? DocumentType { get; set; }
         /// <summary>
@@ -100,9 +102,9 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentComplianceRequest" /> class.
         /// </summary>
-        /// <param name="documentType">documentType (default to DocumentTypeEnum.Invoice).</param>
+        /// <param name="documentType">Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;. (default to DocumentTypeEnum.Invoice).</param>
         /// <param name="data">data (required).</param>
-        /// <param name="profile">Which ruleset to hold the document to. Rulesets differ: a document valid under one can be rejected by another, so there is no default. (required).</param>
+        /// <param name="profile">Which ruleset to hold the document to, one of: &#x60;factur_x_en16931&#x60; (Factur-X / ZUGFeRD (EN 16931 profile)); &#x60;peppol_bis_billing_3&#x60; (Peppol BIS Billing 3.0); &#x60;xrechnung_ubl&#x60; (XRechnung 3.0 (UBL)); &#x60;xrechnung_cii&#x60; (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it. (required).</param>
         public DocumentComplianceRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, DocumentInvoiceDataInput data = default(DocumentInvoiceDataInput), string profile = default(string))
         {
             // to ensure "data" is required (not null)
@@ -127,9 +129,9 @@ namespace InvoicePDFs.Model
         public DocumentInvoiceDataInput Data { get; set; }
 
         /// <summary>
-        /// Which ruleset to hold the document to. Rulesets differ: a document valid under one can be rejected by another, so there is no default.
+        /// Which ruleset to hold the document to, one of: &#x60;factur_x_en16931&#x60; (Factur-X / ZUGFeRD (EN 16931 profile)); &#x60;peppol_bis_billing_3&#x60; (Peppol BIS Billing 3.0); &#x60;xrechnung_ubl&#x60; (XRechnung 3.0 (UBL)); &#x60;xrechnung_cii&#x60; (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it.
         /// </summary>
-        /// <value>Which ruleset to hold the document to. Rulesets differ: a document valid under one can be rejected by another, so there is no default.</value>
+        /// <value>Which ruleset to hold the document to, one of: &#x60;factur_x_en16931&#x60; (Factur-X / ZUGFeRD (EN 16931 profile)); &#x60;peppol_bis_billing_3&#x60; (Peppol BIS Billing 3.0); &#x60;xrechnung_ubl&#x60; (XRechnung 3.0 (UBL)); &#x60;xrechnung_cii&#x60; (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it.</value>
         /// <example>peppol_bis_billing_3</example>
         [DataMember(Name = "profile", IsRequired = true, EmitDefaultValue = true)]
         public string Profile { get; set; }

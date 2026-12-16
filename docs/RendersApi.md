@@ -35,7 +35,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RendersApi(config);
-            var renderId = "renderId_example";  // string | 
+            var renderId = "renderId_example";  // string | The render's `id`, as returned when the render was requested.
             var token = "token_example";  // string? | The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional) 
 
             try
@@ -79,7 +79,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **renderId** | **string** |  |  |
+| **renderId** | **string** | The render&#39;s &#x60;id&#x60;, as returned when the render was requested. |  |
 | **token** | **string?** | The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. | [optional]  |
 
 ### Return type
@@ -110,7 +110,7 @@ catch (ApiException e)
 
 Get Render
 
-One render: its status, its totals, and how to download it.  `download_url` and `expires_at` are `null` until the render is `completed`, and a `failed` render carries a `failure` explaining why. Poll this after an asynchronous render.
+Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The `id` is the one returned when the render was requested. Poll every second or two until `status` is `completed` or `failed`.  Returns `data`, the render: `status`, `document_type`, `template_id`, `format`, the `calculation` it printed, and — once `completed` — a signed `download_url` that needs no API key, valid until `expires_at`. Both are `null` before then, and a `failed` render carries a `failure` saying why. An unknown id is a 404.
 
 ### Example
 ```csharp
@@ -132,7 +132,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RendersApi(config);
-            var renderId = "renderId_example";  // string | 
+            var renderId = "renderId_example";  // string | The render's `id`, as returned when the render was requested.
 
             try
             {
@@ -175,7 +175,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **renderId** | **string** |  |  |
+| **renderId** | **string** | The render&#39;s &#x60;id&#x60;, as returned when the render was requested. |  |
 
 ### Return type
 

@@ -39,7 +39,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BatchesApi(config);
-            var batchId = "batchId_example";  // string | 
+            var batchId = "batchId_example";  // string | The batch's `id`, as returned when the batch was submitted.
 
             try
             {
@@ -82,7 +82,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **batchId** | **string** |  |  |
+| **batchId** | **string** | The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. |  |
 
 ### Return type
 
@@ -229,7 +229,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BatchesApi(config);
-            var batchId = "batchId_example";  // string | 
+            var batchId = "batchId_example";  // string | The batch's `id`, as returned when the batch was submitted.
 
             try
             {
@@ -272,7 +272,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **batchId** | **string** |  |  |
+| **batchId** | **string** | The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. |  |
 
 ### Return type
 
@@ -324,7 +324,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BatchesApi(config);
-            var batchId = "batchId_example";  // string | 
+            var batchId = "batchId_example";  // string | The batch's `id`, as returned when the batch was submitted.
 
             try
             {
@@ -367,7 +367,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **batchId** | **string** |  |  |
+| **batchId** | **string** | The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. |  |
 
 ### Return type
 
@@ -419,9 +419,9 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BatchesApi(config);
-            var batchId = "batchId_example";  // string | 
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var batchId = "batchId_example";  // string | The batch's `id`, as returned when the batch was submitted.
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -464,9 +464,9 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **batchId** | **string** |  |  |
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **batchId** | **string** | The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. |  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 
@@ -518,8 +518,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BatchesApi(config);
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -562,8 +562,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 

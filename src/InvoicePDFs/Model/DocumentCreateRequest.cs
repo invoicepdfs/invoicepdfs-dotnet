@@ -32,8 +32,9 @@ namespace InvoicePDFs.Model
     public partial class DocumentCreateRequest : IValidatableObject
     {
         /// <summary>
-        /// Defines DocumentType
+        /// Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.
         /// </summary>
+        /// <value>Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum DocumentTypeEnum
         {
@@ -88,8 +89,9 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// Gets or Sets DocumentType
+        /// Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.
         /// </summary>
+        /// <value>Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.</value>
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public DocumentTypeEnum? DocumentType { get; set; }
         /// <summary>
@@ -100,26 +102,26 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCreateRequest" /> class.
         /// </summary>
-        /// <param name="documentType">documentType (default to DocumentTypeEnum.Invoice).</param>
-        /// <param name="number">number (required).</param>
-        /// <param name="issueDate">issueDate (required).</param>
+        /// <param name="documentType">Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data. (default to DocumentTypeEnum.Invoice).</param>
+        /// <param name="number">The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409. (required).</param>
+        /// <param name="issueDate">The date the document is issued, &#x60;YYYY-MM-DD&#x60;. (required).</param>
         /// <param name="dueDate">dueDate.</param>
-        /// <param name="currency">currency (required).</param>
+        /// <param name="currency">Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. (required).</param>
         /// <param name="locale">locale.</param>
-        /// <param name="businessProfileId">businessProfileId (required).</param>
-        /// <param name="customerId">customerId (required).</param>
+        /// <param name="businessProfileId">The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404. (required).</param>
+        /// <param name="customerId">The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404. (required).</param>
         /// <param name="sourceDocumentId">sourceDocumentId.</param>
         /// <param name="reason">reason.</param>
         /// <param name="shipTo">shipTo.</param>
         /// <param name="buyerReference">buyerReference.</param>
         /// <param name="taxScheme">taxScheme.</param>
         /// <param name="deliveryDate">deliveryDate.</param>
-        /// <param name="lineItems">lineItems (required).</param>
-        /// <param name="discounts">discounts.</param>
+        /// <param name="lineItems">What is being billed, one entry per line: &#x60;name&#x60;, &#x60;quantity&#x60; and &#x60;unit_price&#x60; as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these. (required).</param>
+        /// <param name="discounts">Discounts on the whole document, each &#x60;percentage&#x60; or a &#x60;fixed&#x60; amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead..</param>
         /// <param name="shipping">shipping.</param>
-        /// <param name="notes">notes.</param>
-        /// <param name="terms">terms.</param>
-        /// <param name="customFields">customFields.</param>
+        /// <param name="notes">Free-text notes printed on the document, such as a thank-you..</param>
+        /// <param name="terms">Terms printed on the document, such as payment terms..</param>
+        /// <param name="customFields">Extra labelled values printed on the document, such as a PO number..</param>
         /// <param name="payment">payment.</param>
         /// <param name="branding">branding.</param>
         /// <param name="brandingProfileId">brandingProfileId.</param>
@@ -181,15 +183,17 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Number
+        /// The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409.
         /// </summary>
+        /// <value>The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409.</value>
         /// <example>INV-2026-001</example>
         [DataMember(Name = "number", IsRequired = true, EmitDefaultValue = true)]
         public string Number { get; set; }
 
         /// <summary>
-        /// Gets or Sets IssueDate
+        /// The date the document is issued, &#x60;YYYY-MM-DD&#x60;.
         /// </summary>
+        /// <value>The date the document is issued, &#x60;YYYY-MM-DD&#x60;.</value>
         /// <example>Mon Jul 20 00:00:00 UTC 2026</example>
         [DataMember(Name = "issue_date", IsRequired = true, EmitDefaultValue = true)]
         public DateOnly IssueDate { get; set; }
@@ -201,8 +205,9 @@ namespace InvoicePDFs.Model
         public DateOnly DueDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets Currency
+        /// Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency.
         /// </summary>
+        /// <value>Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency.</value>
         /// <example>USD</example>
         [DataMember(Name = "currency", IsRequired = true, EmitDefaultValue = true)]
         public string Currency { get; set; }
@@ -214,15 +219,17 @@ namespace InvoicePDFs.Model
         public string Locale { get; set; }
 
         /// <summary>
-        /// Gets or Sets BusinessProfileId
+        /// The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404.
         /// </summary>
-        /// <example>bp_01ABC</example>
+        /// <value>The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404.</value>
+        /// <example>biz_01ABC</example>
         [DataMember(Name = "business_profile_id", IsRequired = true, EmitDefaultValue = true)]
         public string BusinessProfileId { get; set; }
 
         /// <summary>
-        /// Gets or Sets CustomerId
+        /// The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.
         /// </summary>
+        /// <value>The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.</value>
         /// <example>cus_01XYZ</example>
         [DataMember(Name = "customer_id", IsRequired = true, EmitDefaultValue = true)]
         public string CustomerId { get; set; }
@@ -264,14 +271,16 @@ namespace InvoicePDFs.Model
         public DateOnly DeliveryDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets LineItems
+        /// What is being billed, one entry per line: &#x60;name&#x60;, &#x60;quantity&#x60; and &#x60;unit_price&#x60; as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these.
         /// </summary>
+        /// <value>What is being billed, one entry per line: &#x60;name&#x60;, &#x60;quantity&#x60; and &#x60;unit_price&#x60; as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these.</value>
         [DataMember(Name = "line_items", IsRequired = true, EmitDefaultValue = true)]
         public List<StandardLineItemInput> LineItems { get; set; }
 
         /// <summary>
-        /// Gets or Sets Discounts
+        /// Discounts on the whole document, each &#x60;percentage&#x60; or a &#x60;fixed&#x60; amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead.
         /// </summary>
+        /// <value>Discounts on the whole document, each &#x60;percentage&#x60; or a &#x60;fixed&#x60; amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead.</value>
         [DataMember(Name = "discounts", EmitDefaultValue = false)]
         public List<LineItemDiscountInput> Discounts { get; set; }
 
@@ -282,20 +291,23 @@ namespace InvoicePDFs.Model
         public InvoiceShippingInput Shipping { get; set; }
 
         /// <summary>
-        /// Gets or Sets Notes
+        /// Free-text notes printed on the document, such as a thank-you.
         /// </summary>
+        /// <value>Free-text notes printed on the document, such as a thank-you.</value>
         [DataMember(Name = "notes", EmitDefaultValue = false)]
         public List<InvoiceNoteInput> Notes { get; set; }
 
         /// <summary>
-        /// Gets or Sets Terms
+        /// Terms printed on the document, such as payment terms.
         /// </summary>
+        /// <value>Terms printed on the document, such as payment terms.</value>
         [DataMember(Name = "terms", EmitDefaultValue = false)]
         public List<InvoiceTermInput> Terms { get; set; }
 
         /// <summary>
-        /// Gets or Sets CustomFields
+        /// Extra labelled values printed on the document, such as a PO number.
         /// </summary>
+        /// <value>Extra labelled values printed on the document, such as a PO number.</value>
         [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
         public List<InvoiceCustomFieldInput> CustomFields { get; set; }
 

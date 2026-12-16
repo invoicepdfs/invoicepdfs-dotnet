@@ -136,7 +136,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BrandingProfilesApi(config);
-            var profileId = "profileId_example";  // string | 
+            var profileId = "profileId_example";  // string | The branding profile's `id`, as returned when it was created or listed.
 
             try
             {
@@ -179,7 +179,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **profileId** | **string** |  |  |
+| **profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -231,7 +231,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BrandingProfilesApi(config);
-            var profileId = "profileId_example";  // string | 
+            var profileId = "profileId_example";  // string | The branding profile's `id`, as returned when it was created or listed.
 
             try
             {
@@ -274,7 +274,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **profileId** | **string** |  |  |
+| **profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -326,7 +326,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BrandingProfilesApi(config);
-            var profileId = "profileId_example";  // string | 
+            var profileId = "profileId_example";  // string | The branding profile's `id`, as returned when it was created or listed.
 
             try
             {
@@ -369,7 +369,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **profileId** | **string** |  |  |
+| **profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -510,7 +510,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BrandingProfilesApi(config);
-            var profileId = "profileId_example";  // string | 
+            var profileId = "profileId_example";  // string | The branding profile's `id`, as returned when it was created or listed.
 
             try
             {
@@ -553,7 +553,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **profileId** | **string** |  |  |
+| **profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -605,7 +605,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BrandingProfilesApi(config);
-            var profileId = "profileId_example";  // string | 
+            var profileId = "profileId_example";  // string | The branding profile's `id`, as returned when it was created or listed.
             var brandingProfilePatchRequest = new BrandingProfilePatchRequest(); // BrandingProfilePatchRequest | 
 
             try
@@ -649,7 +649,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **profileId** | **string** |  |  |
+| **profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **brandingProfilePatchRequest** | [**BrandingProfilePatchRequest**](BrandingProfilePatchRequest.md) |  |  |
 
 ### Return type
@@ -702,7 +702,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new BrandingProfilesApi(config);
-            var profileId = "profileId_example";  // string | 
+            var profileId = "profileId_example";  // string | The branding profile's `id`, as returned when it was created or listed.
             var file = new System.IO.MemoryStream(System.IO.File.ReadAllBytes("/path/to/file.txt"));  // System.IO.Stream | 
 
             try
@@ -746,7 +746,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **profileId** | **string** |  |  |
+| **profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **file** | **System.IO.Stream****System.IO.Stream** |  |  |
 
 ### Return type

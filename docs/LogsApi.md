@@ -34,8 +34,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new LogsApi(config);
-            var status = "\"\"";  // string? |  (optional)  (default to "")
-            var limit = 100;  // int? |  (optional)  (default to 100)
+            var status = "\"\"";  // string? | `success` for requests answered below 400, `error` for 400 and above. Omit it for both. (optional)  (default to "")
+            var limit = 100;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 100)
 
             try
             {
@@ -78,8 +78,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **status** | **string?** |  | [optional] [default to &quot;&quot;] |
-| **limit** | **int?** |  | [optional] [default to 100] |
+| **status** | **string?** | &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. | [optional] [default to &quot;&quot;] |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 100] |
 
 ### Return type
 

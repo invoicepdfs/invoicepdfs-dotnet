@@ -40,7 +40,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new NumberingSequencesApi(config);
-            var sequenceId = "sequenceId_example";  // string | 
+            var sequenceId = "sequenceId_example";  // string | The numbering sequence's `id`, as returned when it was created or listed.
 
             try
             {
@@ -83,7 +83,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **sequenceId** | **string** |  |  |
+| **sequenceId** | **string** | The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -230,7 +230,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new NumberingSequencesApi(config);
-            var sequenceId = "sequenceId_example";  // string | 
+            var sequenceId = "sequenceId_example";  // string | The numbering sequence's `id`, as returned when it was created or listed.
 
             try
             {
@@ -273,7 +273,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **sequenceId** | **string** |  |  |
+| **sequenceId** | **string** | The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -325,7 +325,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new NumberingSequencesApi(config);
-            var sequenceId = "sequenceId_example";  // string | 
+            var sequenceId = "sequenceId_example";  // string | The numbering sequence's `id`, as returned when it was created or listed.
 
             try
             {
@@ -368,7 +368,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **sequenceId** | **string** |  |  |
+| **sequenceId** | **string** | The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -420,8 +420,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new NumberingSequencesApi(config);
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -464,8 +464,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 
@@ -517,7 +517,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new NumberingSequencesApi(config);
-            var sequenceId = "sequenceId_example";  // string | 
+            var sequenceId = "sequenceId_example";  // string | The numbering sequence's `id`, as returned when it was created or listed.
 
             try
             {
@@ -560,7 +560,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **sequenceId** | **string** |  |  |
+| **sequenceId** | **string** | The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -612,7 +612,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new NumberingSequencesApi(config);
-            var sequenceId = "sequenceId_example";  // string | 
+            var sequenceId = "sequenceId_example";  // string | The numbering sequence's `id`, as returned when it was created or listed.
             var numberingSequencePatchRequest = new NumberingSequencePatchRequest(); // NumberingSequencePatchRequest | 
 
             try
@@ -656,7 +656,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **sequenceId** | **string** |  |  |
+| **sequenceId** | **string** | The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **numberingSequencePatchRequest** | [**NumberingSequencePatchRequest**](NumberingSequencePatchRequest.md) |  |  |
 
 ### Return type

@@ -37,7 +37,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ImportsApi(config);
-            var importId = "importId_example";  // string | 
+            var importId = "importId_example";  // string | The import's `id`, as returned when the file was uploaded.
 
             try
             {
@@ -80,7 +80,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **importId** | **string** |  |  |
+| **importId** | **string** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. |  |
 
 ### Return type
 
@@ -132,7 +132,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ImportsApi(config);
-            var importId = "importId_example";  // string | 
+            var importId = "importId_example";  // string | The import's `id`, as returned when the file was uploaded.
 
             try
             {
@@ -175,7 +175,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **importId** | **string** |  |  |
+| **importId** | **string** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. |  |
 
 ### Return type
 
@@ -322,7 +322,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new ImportsApi(config);
-            var importId = "importId_example";  // string | 
+            var importId = "importId_example";  // string | The import's `id`, as returned when the file was uploaded.
 
             try
             {
@@ -365,7 +365,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **importId** | **string** |  |  |
+| **importId** | **string** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. |  |
 
 ### Return type
 

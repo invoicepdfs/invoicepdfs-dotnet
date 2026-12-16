@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ImportResponse</returns>
         ImportResponse CancelImport(string importId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ImportResponse</returns>
         ApiResponse<ImportResponse> CancelImportWithHttpInfo(string importId, int operationIndex = 0);
@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ImportResponse</returns>
         ImportResponse ConfirmImport(string importId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ImportResponse</returns>
         ApiResponse<ImportResponse> ConfirmImportWithHttpInfo(string importId, int operationIndex = 0);
@@ -102,7 +102,7 @@ namespace InvoicePDFs.Api
         /// An import&#39;s status and how many rows it holds.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ImportResponse</returns>
         ImportResponse GetImport(string importId, int operationIndex = 0);
@@ -114,7 +114,7 @@ namespace InvoicePDFs.Api
         /// An import&#39;s status and how many rows it holds.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ImportResponse</returns>
         ApiResponse<ImportResponse> GetImportWithHttpInfo(string importId, int operationIndex = 0);
@@ -134,7 +134,7 @@ namespace InvoicePDFs.Api
         /// Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportResponse</returns>
@@ -147,7 +147,7 @@ namespace InvoicePDFs.Api
         /// Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportResponse)</returns>
@@ -159,7 +159,7 @@ namespace InvoicePDFs.Api
         /// Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportResponse</returns>
@@ -172,7 +172,7 @@ namespace InvoicePDFs.Api
         /// Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportResponse)</returns>
@@ -209,7 +209,7 @@ namespace InvoicePDFs.Api
         /// An import&#39;s status and how many rows it holds.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportResponse</returns>
@@ -222,7 +222,7 @@ namespace InvoicePDFs.Api
         /// An import&#39;s status and how many rows it holds.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportResponse)</returns>
@@ -351,7 +351,7 @@ namespace InvoicePDFs.Api
         /// Cancel Import Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ImportResponse</returns>
         public ImportResponse CancelImport(string importId, int operationIndex = 0)
@@ -364,7 +364,7 @@ namespace InvoicePDFs.Api
         /// Cancel Import Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ImportResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ImportResponse> CancelImportWithHttpInfo(string importId, int operationIndex = 0)
@@ -427,7 +427,7 @@ namespace InvoicePDFs.Api
         /// Cancel Import Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportResponse</returns>
@@ -441,7 +441,7 @@ namespace InvoicePDFs.Api
         /// Cancel Import Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportResponse)</returns>
@@ -507,7 +507,7 @@ namespace InvoicePDFs.Api
         /// Confirm Import Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ImportResponse</returns>
         public ImportResponse ConfirmImport(string importId, int operationIndex = 0)
@@ -520,7 +520,7 @@ namespace InvoicePDFs.Api
         /// Confirm Import Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ImportResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ImportResponse> ConfirmImportWithHttpInfo(string importId, int operationIndex = 0)
@@ -583,7 +583,7 @@ namespace InvoicePDFs.Api
         /// Confirm Import Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportResponse</returns>
@@ -597,7 +597,7 @@ namespace InvoicePDFs.Api
         /// Confirm Import Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportResponse)</returns>
@@ -821,7 +821,7 @@ namespace InvoicePDFs.Api
         /// Get Import An import&#39;s status and how many rows it holds.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ImportResponse</returns>
         public ImportResponse GetImport(string importId, int operationIndex = 0)
@@ -834,7 +834,7 @@ namespace InvoicePDFs.Api
         /// Get Import An import&#39;s status and how many rows it holds.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ImportResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ImportResponse> GetImportWithHttpInfo(string importId, int operationIndex = 0)
@@ -897,7 +897,7 @@ namespace InvoicePDFs.Api
         /// Get Import An import&#39;s status and how many rows it holds.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportResponse</returns>
@@ -911,7 +911,7 @@ namespace InvoicePDFs.Api
         /// Get Import An import&#39;s status and how many rows it holds.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="importId"></param>
+        /// <param name="importId">The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportResponse)</returns>

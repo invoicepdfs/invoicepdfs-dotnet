@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteBrandingLogo(string profileId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteBrandingLogoWithHttpInfo(string profileId, int operationIndex = 0);
@@ -79,7 +79,7 @@ namespace InvoicePDFs.Api
         /// Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteBrandingProfile(string profileId, int operationIndex = 0);
@@ -91,7 +91,7 @@ namespace InvoicePDFs.Api
         /// Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteBrandingProfileWithHttpInfo(string profileId, int operationIndex = 0);
@@ -102,7 +102,7 @@ namespace InvoicePDFs.Api
         /// One branding profile.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
         BrandingProfileResponse GetBrandingProfile(string profileId, int operationIndex = 0);
@@ -114,7 +114,7 @@ namespace InvoicePDFs.Api
         /// One branding profile.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
         ApiResponse<BrandingProfileResponse> GetBrandingProfileWithHttpInfo(string profileId, int operationIndex = 0);
@@ -146,7 +146,7 @@ namespace InvoicePDFs.Api
         /// Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
         BrandingProfileResponse SetDefaultBrandingProfile(string profileId, int operationIndex = 0);
@@ -158,7 +158,7 @@ namespace InvoicePDFs.Api
         /// Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
         ApiResponse<BrandingProfileResponse> SetDefaultBrandingProfileWithHttpInfo(string profileId, int operationIndex = 0);
@@ -169,7 +169,7 @@ namespace InvoicePDFs.Api
         /// Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
@@ -182,7 +182,7 @@ namespace InvoicePDFs.Api
         /// Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
@@ -194,7 +194,7 @@ namespace InvoicePDFs.Api
         /// Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
@@ -207,7 +207,7 @@ namespace InvoicePDFs.Api
         /// Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
@@ -253,7 +253,7 @@ namespace InvoicePDFs.Api
         /// Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -266,7 +266,7 @@ namespace InvoicePDFs.Api
         /// Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -278,7 +278,7 @@ namespace InvoicePDFs.Api
         /// Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -291,7 +291,7 @@ namespace InvoicePDFs.Api
         /// Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -303,7 +303,7 @@ namespace InvoicePDFs.Api
         /// One branding profile.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BrandingProfileResponse</returns>
@@ -316,7 +316,7 @@ namespace InvoicePDFs.Api
         /// One branding profile.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BrandingProfileResponse)</returns>
@@ -351,7 +351,7 @@ namespace InvoicePDFs.Api
         /// Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BrandingProfileResponse</returns>
@@ -364,7 +364,7 @@ namespace InvoicePDFs.Api
         /// Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BrandingProfileResponse)</returns>
@@ -376,7 +376,7 @@ namespace InvoicePDFs.Api
         /// Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -390,7 +390,7 @@ namespace InvoicePDFs.Api
         /// Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -403,7 +403,7 @@ namespace InvoicePDFs.Api
         /// Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -417,7 +417,7 @@ namespace InvoicePDFs.Api
         /// Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -705,7 +705,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Logo Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteBrandingLogo(string profileId, int operationIndex = 0)
@@ -718,7 +718,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Logo Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteBrandingLogoWithHttpInfo(string profileId, int operationIndex = 0)
@@ -781,7 +781,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Logo Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -795,7 +795,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Logo Remove this profile&#39;s logo, leaving its colours and text intact.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -861,7 +861,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Profile Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteBrandingProfile(string profileId, int operationIndex = 0)
@@ -874,7 +874,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Profile Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteBrandingProfileWithHttpInfo(string profileId, int operationIndex = 0)
@@ -937,7 +937,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Profile Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -951,7 +951,7 @@ namespace InvoicePDFs.Api
         /// Delete Branding Profile Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -1017,7 +1017,7 @@ namespace InvoicePDFs.Api
         /// Get Branding Profile One branding profile.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
         public BrandingProfileResponse GetBrandingProfile(string profileId, int operationIndex = 0)
@@ -1030,7 +1030,7 @@ namespace InvoicePDFs.Api
         /// Get Branding Profile One branding profile.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
         public InvoicePDFs.Client.ApiResponse<BrandingProfileResponse> GetBrandingProfileWithHttpInfo(string profileId, int operationIndex = 0)
@@ -1093,7 +1093,7 @@ namespace InvoicePDFs.Api
         /// Get Branding Profile One branding profile.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BrandingProfileResponse</returns>
@@ -1107,7 +1107,7 @@ namespace InvoicePDFs.Api
         /// Get Branding Profile One branding profile.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BrandingProfileResponse)</returns>
@@ -1311,7 +1311,7 @@ namespace InvoicePDFs.Api
         /// Set Default Branding Profile Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
         public BrandingProfileResponse SetDefaultBrandingProfile(string profileId, int operationIndex = 0)
@@ -1324,7 +1324,7 @@ namespace InvoicePDFs.Api
         /// Set Default Branding Profile Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
         public InvoicePDFs.Client.ApiResponse<BrandingProfileResponse> SetDefaultBrandingProfileWithHttpInfo(string profileId, int operationIndex = 0)
@@ -1387,7 +1387,7 @@ namespace InvoicePDFs.Api
         /// Set Default Branding Profile Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BrandingProfileResponse</returns>
@@ -1401,7 +1401,7 @@ namespace InvoicePDFs.Api
         /// Set Default Branding Profile Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BrandingProfileResponse)</returns>
@@ -1467,7 +1467,7 @@ namespace InvoicePDFs.Api
         /// Update Branding Profile Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
@@ -1481,7 +1481,7 @@ namespace InvoicePDFs.Api
         /// Update Branding Profile Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
@@ -1553,7 +1553,7 @@ namespace InvoicePDFs.Api
         /// Update Branding Profile Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1568,7 +1568,7 @@ namespace InvoicePDFs.Api
         /// Update Branding Profile Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="brandingProfilePatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1643,7 +1643,7 @@ namespace InvoicePDFs.Api
         /// Upload Branding Logo Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BrandingProfileResponse</returns>
@@ -1657,7 +1657,7 @@ namespace InvoicePDFs.Api
         /// Upload Branding Logo Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BrandingProfileResponse</returns>
@@ -1729,7 +1729,7 @@ namespace InvoicePDFs.Api
         /// Upload Branding Logo Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1744,7 +1744,7 @@ namespace InvoicePDFs.Api
         /// Upload Branding Logo Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="profileId"></param>
+        /// <param name="profileId">The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="file"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

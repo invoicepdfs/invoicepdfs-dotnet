@@ -33,8 +33,8 @@ namespace InvoicePDFs.Api
         /// Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiRequestLogsListResponse</returns>
         ApiRequestLogsListResponse ListLogs(string? status = default(string?), int? limit = default(int?), int operationIndex = 0);
@@ -46,8 +46,8 @@ namespace InvoicePDFs.Api
         /// Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiRequestLogsListResponse</returns>
         ApiResponse<ApiRequestLogsListResponse> ListLogsWithHttpInfo(string? status = default(string?), int? limit = default(int?), int operationIndex = 0);
@@ -67,8 +67,8 @@ namespace InvoicePDFs.Api
         /// Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiRequestLogsListResponse</returns>
@@ -81,8 +81,8 @@ namespace InvoicePDFs.Api
         /// Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiRequestLogsListResponse)</returns>
@@ -211,8 +211,8 @@ namespace InvoicePDFs.Api
         /// List Logs Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiRequestLogsListResponse</returns>
         public ApiRequestLogsListResponse ListLogs(string? status = default(string?), int? limit = default(int?), int operationIndex = 0)
@@ -225,8 +225,8 @@ namespace InvoicePDFs.Api
         /// List Logs Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiRequestLogsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<ApiRequestLogsListResponse> ListLogsWithHttpInfo(string? status = default(string?), int? limit = default(int?), int operationIndex = 0)
@@ -290,8 +290,8 @@ namespace InvoicePDFs.Api
         /// List Logs Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiRequestLogsListResponse</returns>
@@ -305,8 +305,8 @@ namespace InvoicePDFs.Api
         /// List Logs Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="status"> (optional, default to &quot;&quot;)</param>
-        /// <param name="limit"> (optional, default to 100)</param>
+        /// <param name="status">&#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 100)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiRequestLogsListResponse)</returns>

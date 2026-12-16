@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveryResponse</returns>
         DeliveryResponse GetDelivery(string deliveryId, int operationIndex = 0);
@@ -45,7 +45,7 @@ namespace InvoicePDFs.Api
         /// One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveryResponse</returns>
         ApiResponse<DeliveryResponse> GetDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0);
@@ -56,7 +56,7 @@ namespace InvoicePDFs.Api
         /// Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveryResponse</returns>
         DeliveryResponse RetryDelivery(string deliveryId, int operationIndex = 0);
@@ -68,7 +68,7 @@ namespace InvoicePDFs.Api
         /// Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveryResponse</returns>
         ApiResponse<DeliveryResponse> RetryDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0);
@@ -88,7 +88,7 @@ namespace InvoicePDFs.Api
         /// One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DeliveryResponse</returns>
@@ -101,7 +101,7 @@ namespace InvoicePDFs.Api
         /// One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DeliveryResponse)</returns>
@@ -113,7 +113,7 @@ namespace InvoicePDFs.Api
         /// Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DeliveryResponse</returns>
@@ -126,7 +126,7 @@ namespace InvoicePDFs.Api
         /// Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DeliveryResponse)</returns>
@@ -255,7 +255,7 @@ namespace InvoicePDFs.Api
         /// Get Delivery One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveryResponse</returns>
         public DeliveryResponse GetDelivery(string deliveryId, int operationIndex = 0)
@@ -268,7 +268,7 @@ namespace InvoicePDFs.Api
         /// Get Delivery One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveryResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DeliveryResponse> GetDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0)
@@ -331,7 +331,7 @@ namespace InvoicePDFs.Api
         /// Get Delivery One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DeliveryResponse</returns>
@@ -345,7 +345,7 @@ namespace InvoicePDFs.Api
         /// Get Delivery One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DeliveryResponse)</returns>
@@ -411,7 +411,7 @@ namespace InvoicePDFs.Api
         /// Retry Delivery Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>DeliveryResponse</returns>
         public DeliveryResponse RetryDelivery(string deliveryId, int operationIndex = 0)
@@ -424,7 +424,7 @@ namespace InvoicePDFs.Api
         /// Retry Delivery Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of DeliveryResponse</returns>
         public InvoicePDFs.Client.ApiResponse<DeliveryResponse> RetryDeliveryWithHttpInfo(string deliveryId, int operationIndex = 0)
@@ -487,7 +487,7 @@ namespace InvoicePDFs.Api
         /// Retry Delivery Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DeliveryResponse</returns>
@@ -501,7 +501,7 @@ namespace InvoicePDFs.Api
         /// Retry Delivery Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="deliveryId"></param>
+        /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DeliveryResponse)</returns>

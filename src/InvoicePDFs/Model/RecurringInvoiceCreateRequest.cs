@@ -39,8 +39,8 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RecurringInvoiceCreateRequest" /> class.
         /// </summary>
-        /// <param name="businessProfileId">businessProfileId (required).</param>
-        /// <param name="customerId">customerId (required).</param>
+        /// <param name="businessProfileId">The &#x60;id&#x60; of the business profile each invoice is issued as (starts &#x60;biz_&#x60;). (required).</param>
+        /// <param name="customerId">The &#x60;id&#x60; of the stored customer each invoice bills (starts &#x60;cus_&#x60;). (required).</param>
         /// <param name="frequency">daily, weekly, monthly, quarterly, or yearly (required).</param>
         /// <param name="interval">Every N periods (default to 1).</param>
         /// <param name="startDate">Date of the first invoice (required).</param>
@@ -89,14 +89,16 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets BusinessProfileId
+        /// The &#x60;id&#x60; of the business profile each invoice is issued as (starts &#x60;biz_&#x60;).
         /// </summary>
+        /// <value>The &#x60;id&#x60; of the business profile each invoice is issued as (starts &#x60;biz_&#x60;).</value>
         [DataMember(Name = "business_profile_id", IsRequired = true, EmitDefaultValue = true)]
         public string BusinessProfileId { get; set; }
 
         /// <summary>
-        /// Gets or Sets CustomerId
+        /// The &#x60;id&#x60; of the stored customer each invoice bills (starts &#x60;cus_&#x60;).
         /// </summary>
+        /// <value>The &#x60;id&#x60; of the stored customer each invoice bills (starts &#x60;cus_&#x60;).</value>
         [DataMember(Name = "customer_id", IsRequired = true, EmitDefaultValue = true)]
         public string CustomerId { get; set; }
 

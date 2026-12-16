@@ -41,7 +41,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var recurringId = "recurringId_example";  // string | 
+            var recurringId = "recurringId_example";  // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
             try
             {
@@ -84,7 +84,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **recurringId** | **string** |  |  |
+| **recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -114,7 +114,7 @@ catch (ApiException e)
 
 Create Recurring Invoice
 
-Set up a schedule that issues invoices on its own.  Starts `active`, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with `list_generated_invoices`.
+Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `recurring_transition`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
 ### Example
 ```csharp
@@ -231,7 +231,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var recurringId = "recurringId_example";  // string | 
+            var recurringId = "recurringId_example";  // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
             try
             {
@@ -274,7 +274,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **recurringId** | **string** |  |  |
+| **recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -304,7 +304,7 @@ catch (ApiException e)
 
 List Generated Invoices
 
-The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to `list_recurring_invoices`, which lists the schedules themselves.
+List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
 
 ### Example
 ```csharp
@@ -326,9 +326,9 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var recurringId = "recurringId_example";  // string | 
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var recurringId = "recurringId_example";  // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -371,9 +371,9 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **recurringId** | **string** |  |  |
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 
@@ -403,7 +403,7 @@ catch (ApiException e)
 
 List Recurring Invoices
 
-The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use `list_generated_invoices`. Narrow with `status`.
+List the recurring schedules on this account, newest first.  Use it to find a schedule's `id`, or to see which are `active`, `paused`, `cancelled` or `completed` (filter with `status`). These are the schedules, not the invoices they produce; for those, use `list_generated_invoices`.  Returns `data`, a page of schedules — each with its `frequency`, `next_occurrence_date`, `occurrences_created` and status — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
 ### Example
 ```csharp
@@ -425,9 +425,9 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
-            var status = "status_example";  // string? |  (optional) 
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
+            var status = "status_example";  // string? | Only schedules in this state: `active`, `paused`, `cancelled` or `completed`. (optional) 
 
             try
             {
@@ -470,9 +470,9 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
-| **status** | **string?** |  | [optional]  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
+| **status** | **string?** | Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. | [optional]  |
 
 ### Return type
 
@@ -524,7 +524,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var recurringId = "recurringId_example";  // string | 
+            var recurringId = "recurringId_example";  // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
             try
             {
@@ -567,7 +567,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **recurringId** | **string** |  |  |
+| **recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -619,7 +619,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var recurringId = "recurringId_example";  // string | 
+            var recurringId = "recurringId_example";  // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
             try
             {
@@ -662,7 +662,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **recurringId** | **string** |  |  |
+| **recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -714,7 +714,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new RecurringInvoicesApi(config);
-            var recurringId = "recurringId_example";  // string | 
+            var recurringId = "recurringId_example";  // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
             var recurringInvoicePatchRequest = new RecurringInvoicePatchRequest(); // RecurringInvoicePatchRequest | 
 
             try
@@ -758,7 +758,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **recurringId** | **string** |  |  |
+| **recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 | **recurringInvoicePatchRequest** | [**RecurringInvoicePatchRequest**](RecurringInvoicePatchRequest.md) |  |  |
 
 ### Return type

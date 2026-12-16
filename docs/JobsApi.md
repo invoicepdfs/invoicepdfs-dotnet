@@ -37,7 +37,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new JobsApi(config);
-            var jobId = "jobId_example";  // string | 
+            var jobId = "jobId_example";  // string | The job's `id`, as returned when the job was started.
 
             try
             {
@@ -80,7 +80,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **jobId** | **string** |  |  |
+| **jobId** | **string** | The job&#39;s &#x60;id&#x60;, as returned when the job was started. |  |
 
 ### Return type
 
@@ -132,7 +132,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new JobsApi(config);
-            var jobId = "jobId_example";  // string | 
+            var jobId = "jobId_example";  // string | The job's `id`, as returned when the job was started.
 
             try
             {
@@ -175,7 +175,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **jobId** | **string** |  |  |
+| **jobId** | **string** | The job&#39;s &#x60;id&#x60;, as returned when the job was started. |  |
 
 ### Return type
 
@@ -227,8 +227,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new JobsApi(config);
-            var limit = 50;  // int? |  (optional)  (default to 50)
-            var cursor = "cursor_example";  // string? |  (optional) 
+            var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
 
             try
             {
@@ -271,8 +271,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** |  | [optional] [default to 50] |
-| **cursor** | **string?** |  | [optional]  |
+| **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
 
 ### Return type
 
@@ -324,7 +324,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new JobsApi(config);
-            var jobId = "jobId_example";  // string | 
+            var jobId = "jobId_example";  // string | The job's `id`, as returned when the job was started.
 
             try
             {
@@ -367,7 +367,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **jobId** | **string** |  |  |
+| **jobId** | **string** | The job&#39;s &#x60;id&#x60;, as returned when the job was started. |  |
 
 ### Return type
 

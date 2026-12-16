@@ -33,9 +33,9 @@ namespace InvoicePDFs.Api
         /// Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceMembersListResponse</returns>
         WorkspaceMembersListResponse AddWorkspaceMember(string workspaceId, WorkspaceMemberCreateRequest workspaceMemberCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -47,9 +47,9 @@ namespace InvoicePDFs.Api
         /// Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceMembersListResponse</returns>
         ApiResponse<WorkspaceMembersListResponse> AddWorkspaceMemberWithHttpInfo(string workspaceId, WorkspaceMemberCreateRequest workspaceMemberCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -61,7 +61,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceResponse</returns>
         WorkspaceResponse CreateWorkspace(WorkspaceCreateRequest workspaceCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -74,7 +74,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceResponse</returns>
         ApiResponse<WorkspaceResponse> CreateWorkspaceWithHttpInfo(WorkspaceCreateRequest workspaceCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -85,7 +85,7 @@ namespace InvoicePDFs.Api
         /// Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeleteWorkspace(string workspaceId, int operationIndex = 0);
@@ -97,7 +97,7 @@ namespace InvoicePDFs.Api
         /// Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeleteWorkspaceWithHttpInfo(string workspaceId, int operationIndex = 0);
@@ -108,7 +108,7 @@ namespace InvoicePDFs.Api
         /// One workspace by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceResponse</returns>
         WorkspaceResponse GetWorkspace(string workspaceId, int operationIndex = 0);
@@ -120,7 +120,7 @@ namespace InvoicePDFs.Api
         /// One workspace by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceResponse</returns>
         ApiResponse<WorkspaceResponse> GetWorkspaceWithHttpInfo(string workspaceId, int operationIndex = 0);
@@ -131,7 +131,7 @@ namespace InvoicePDFs.Api
         /// Everyone on a workspace, with their role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceMembersListResponse</returns>
         WorkspaceMembersListResponse ListWorkspaceMembers(string workspaceId, int operationIndex = 0);
@@ -143,7 +143,7 @@ namespace InvoicePDFs.Api
         /// Everyone on a workspace, with their role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceMembersListResponse</returns>
         ApiResponse<WorkspaceMembersListResponse> ListWorkspaceMembersWithHttpInfo(string workspaceId, int operationIndex = 0);
@@ -154,8 +154,8 @@ namespace InvoicePDFs.Api
         /// Workspaces this account owns, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspacesListResponse</returns>
         WorkspacesListResponse ListWorkspaces(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -167,8 +167,8 @@ namespace InvoicePDFs.Api
         /// Workspaces this account owns, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspacesListResponse</returns>
         ApiResponse<WorkspacesListResponse> ListWorkspacesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -179,8 +179,8 @@ namespace InvoicePDFs.Api
         /// Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse RemoveWorkspaceMember(string workspaceId, string memberId, int operationIndex = 0);
@@ -192,8 +192,8 @@ namespace InvoicePDFs.Api
         /// Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> RemoveWorkspaceMemberWithHttpInfo(string workspaceId, string memberId, int operationIndex = 0);
@@ -204,9 +204,9 @@ namespace InvoicePDFs.Api
         /// Rename a workspace.  Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceResponse</returns>
         WorkspaceResponse UpdateWorkspace(string workspaceId, WorkspacePatchRequest workspacePatchRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -218,9 +218,9 @@ namespace InvoicePDFs.Api
         /// Rename a workspace.  Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceResponse</returns>
         ApiResponse<WorkspaceResponse> UpdateWorkspaceWithHttpInfo(string workspaceId, WorkspacePatchRequest workspacePatchRequest, string? idempotencyKey = default(string?), int operationIndex = 0);
@@ -231,8 +231,8 @@ namespace InvoicePDFs.Api
         /// Change a member&#39;s role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceMemberOut</returns>
@@ -245,8 +245,8 @@ namespace InvoicePDFs.Api
         /// Change a member&#39;s role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceMemberOut</returns>
@@ -267,9 +267,9 @@ namespace InvoicePDFs.Api
         /// Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceMembersListResponse</returns>
@@ -282,9 +282,9 @@ namespace InvoicePDFs.Api
         /// Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceMembersListResponse)</returns>
@@ -297,7 +297,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceResponse</returns>
@@ -311,7 +311,7 @@ namespace InvoicePDFs.Api
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceResponse)</returns>
@@ -323,7 +323,7 @@ namespace InvoicePDFs.Api
         /// Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -336,7 +336,7 @@ namespace InvoicePDFs.Api
         /// Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -348,7 +348,7 @@ namespace InvoicePDFs.Api
         /// One workspace by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceResponse</returns>
@@ -361,7 +361,7 @@ namespace InvoicePDFs.Api
         /// One workspace by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceResponse)</returns>
@@ -373,7 +373,7 @@ namespace InvoicePDFs.Api
         /// Everyone on a workspace, with their role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceMembersListResponse</returns>
@@ -386,7 +386,7 @@ namespace InvoicePDFs.Api
         /// Everyone on a workspace, with their role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceMembersListResponse)</returns>
@@ -398,8 +398,8 @@ namespace InvoicePDFs.Api
         /// Workspaces this account owns, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspacesListResponse</returns>
@@ -412,8 +412,8 @@ namespace InvoicePDFs.Api
         /// Workspaces this account owns, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspacesListResponse)</returns>
@@ -425,8 +425,8 @@ namespace InvoicePDFs.Api
         /// Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -439,8 +439,8 @@ namespace InvoicePDFs.Api
         /// Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -452,9 +452,9 @@ namespace InvoicePDFs.Api
         /// Rename a workspace.  Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceResponse</returns>
@@ -467,9 +467,9 @@ namespace InvoicePDFs.Api
         /// Rename a workspace.  Only the fields you send are changed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceResponse)</returns>
@@ -481,8 +481,8 @@ namespace InvoicePDFs.Api
         /// Change a member&#39;s role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -496,8 +496,8 @@ namespace InvoicePDFs.Api
         /// Change a member&#39;s role.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -627,9 +627,9 @@ namespace InvoicePDFs.Api
         /// Add Workspace Member Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceMembersListResponse</returns>
         public WorkspaceMembersListResponse AddWorkspaceMember(string workspaceId, WorkspaceMemberCreateRequest workspaceMemberCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -642,9 +642,9 @@ namespace InvoicePDFs.Api
         /// Add Workspace Member Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceMembersListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WorkspaceMembersListResponse> AddWorkspaceMemberWithHttpInfo(string workspaceId, WorkspaceMemberCreateRequest workspaceMemberCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -719,9 +719,9 @@ namespace InvoicePDFs.Api
         /// Add Workspace Member Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceMembersListResponse</returns>
@@ -735,9 +735,9 @@ namespace InvoicePDFs.Api
         /// Add Workspace Member Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspaceMemberCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceMembersListResponse)</returns>
@@ -816,7 +816,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceResponse</returns>
         public WorkspaceResponse CreateWorkspace(WorkspaceCreateRequest workspaceCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -830,7 +830,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WorkspaceResponse> CreateWorkspaceWithHttpInfo(WorkspaceCreateRequest workspaceCreateRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -899,7 +899,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceResponse</returns>
@@ -914,7 +914,7 @@ namespace InvoicePDFs.Api
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="workspaceCreateRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceResponse)</returns>
@@ -985,7 +985,7 @@ namespace InvoicePDFs.Api
         /// Delete Workspace Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeleteWorkspace(string workspaceId, int operationIndex = 0)
@@ -998,7 +998,7 @@ namespace InvoicePDFs.Api
         /// Delete Workspace Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeleteWorkspaceWithHttpInfo(string workspaceId, int operationIndex = 0)
@@ -1061,7 +1061,7 @@ namespace InvoicePDFs.Api
         /// Delete Workspace Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -1075,7 +1075,7 @@ namespace InvoicePDFs.Api
         /// Delete Workspace Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -1141,7 +1141,7 @@ namespace InvoicePDFs.Api
         /// Get Workspace One workspace by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceResponse</returns>
         public WorkspaceResponse GetWorkspace(string workspaceId, int operationIndex = 0)
@@ -1154,7 +1154,7 @@ namespace InvoicePDFs.Api
         /// Get Workspace One workspace by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WorkspaceResponse> GetWorkspaceWithHttpInfo(string workspaceId, int operationIndex = 0)
@@ -1217,7 +1217,7 @@ namespace InvoicePDFs.Api
         /// Get Workspace One workspace by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceResponse</returns>
@@ -1231,7 +1231,7 @@ namespace InvoicePDFs.Api
         /// Get Workspace One workspace by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceResponse)</returns>
@@ -1297,7 +1297,7 @@ namespace InvoicePDFs.Api
         /// List Workspace Members Everyone on a workspace, with their role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceMembersListResponse</returns>
         public WorkspaceMembersListResponse ListWorkspaceMembers(string workspaceId, int operationIndex = 0)
@@ -1310,7 +1310,7 @@ namespace InvoicePDFs.Api
         /// List Workspace Members Everyone on a workspace, with their role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceMembersListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WorkspaceMembersListResponse> ListWorkspaceMembersWithHttpInfo(string workspaceId, int operationIndex = 0)
@@ -1373,7 +1373,7 @@ namespace InvoicePDFs.Api
         /// List Workspace Members Everyone on a workspace, with their role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceMembersListResponse</returns>
@@ -1387,7 +1387,7 @@ namespace InvoicePDFs.Api
         /// List Workspace Members Everyone on a workspace, with their role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceMembersListResponse)</returns>
@@ -1453,8 +1453,8 @@ namespace InvoicePDFs.Api
         /// List Workspaces Workspaces this account owns, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspacesListResponse</returns>
         public WorkspacesListResponse ListWorkspaces(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1467,8 +1467,8 @@ namespace InvoicePDFs.Api
         /// List Workspaces Workspaces this account owns, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspacesListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WorkspacesListResponse> ListWorkspacesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -1532,8 +1532,8 @@ namespace InvoicePDFs.Api
         /// List Workspaces Workspaces this account owns, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspacesListResponse</returns>
@@ -1547,8 +1547,8 @@ namespace InvoicePDFs.Api
         /// List Workspaces Workspaces this account owns, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspacesListResponse)</returns>
@@ -1615,8 +1615,8 @@ namespace InvoicePDFs.Api
         /// Remove Workspace Member Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse RemoveWorkspaceMember(string workspaceId, string memberId, int operationIndex = 0)
@@ -1629,8 +1629,8 @@ namespace InvoicePDFs.Api
         /// Remove Workspace Member Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> RemoveWorkspaceMemberWithHttpInfo(string workspaceId, string memberId, int operationIndex = 0)
@@ -1700,8 +1700,8 @@ namespace InvoicePDFs.Api
         /// Remove Workspace Member Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -1715,8 +1715,8 @@ namespace InvoicePDFs.Api
         /// Remove Workspace Member Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -1789,9 +1789,9 @@ namespace InvoicePDFs.Api
         /// Update Workspace Rename a workspace.  Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceResponse</returns>
         public WorkspaceResponse UpdateWorkspace(string workspaceId, WorkspacePatchRequest workspacePatchRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1804,9 +1804,9 @@ namespace InvoicePDFs.Api
         /// Update Workspace Rename a workspace.  Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceResponse</returns>
         public InvoicePDFs.Client.ApiResponse<WorkspaceResponse> UpdateWorkspaceWithHttpInfo(string workspaceId, WorkspacePatchRequest workspacePatchRequest, string? idempotencyKey = default(string?), int operationIndex = 0)
@@ -1881,9 +1881,9 @@ namespace InvoicePDFs.Api
         /// Update Workspace Rename a workspace.  Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkspaceResponse</returns>
@@ -1897,9 +1897,9 @@ namespace InvoicePDFs.Api
         /// Update Workspace Rename a workspace.  Only the fields you send are changed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="workspacePatchRequest"></param>
-        /// <param name="idempotencyKey"> (optional)</param>
+        /// <param name="idempotencyKey">Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkspaceResponse)</returns>
@@ -1977,8 +1977,8 @@ namespace InvoicePDFs.Api
         /// Update Workspace Member Change a member&#39;s role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>WorkspaceMemberOut</returns>
@@ -1992,8 +1992,8 @@ namespace InvoicePDFs.Api
         /// Update Workspace Member Change a member&#39;s role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of WorkspaceMemberOut</returns>
@@ -2072,8 +2072,8 @@ namespace InvoicePDFs.Api
         /// Update Workspace Member Change a member&#39;s role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2088,8 +2088,8 @@ namespace InvoicePDFs.Api
         /// Update Workspace Member Change a member&#39;s role.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="workspaceId"></param>
-        /// <param name="memberId"></param>
+        /// <param name="workspaceId">The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="memberId">The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.</param>
         /// <param name="workspaceMemberPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

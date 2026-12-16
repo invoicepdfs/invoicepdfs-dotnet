@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CustomerCreate" /> class.
         /// </summary>
-        /// <param name="name">name (required).</param>
+        /// <param name="name">The customer&#39;s name as it prints on documents: a person or a company. (required).</param>
         /// <param name="contactName">contactName.</param>
         /// <param name="email">email.</param>
         /// <param name="phone">phone.</param>
@@ -67,8 +67,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// The customer&#39;s name as it prints on documents: a person or a company.
         /// </summary>
+        /// <value>The customer&#39;s name as it prints on documents: a person or a company.</value>
         /// <example>Jane Smith</example>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }

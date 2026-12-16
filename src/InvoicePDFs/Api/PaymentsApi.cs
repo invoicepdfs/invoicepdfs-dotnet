@@ -33,7 +33,7 @@ namespace InvoicePDFs.Api
         /// Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentResponse</returns>
@@ -46,7 +46,7 @@ namespace InvoicePDFs.Api
         /// Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentResponse</returns>
@@ -58,7 +58,7 @@ namespace InvoicePDFs.Api
         /// Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         SimpleBoolResponse DeletePayment(string paymentId, int operationIndex = 0);
@@ -70,7 +70,7 @@ namespace InvoicePDFs.Api
         /// Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         ApiResponse<SimpleBoolResponse> DeletePaymentWithHttpInfo(string paymentId, int operationIndex = 0);
@@ -81,7 +81,7 @@ namespace InvoicePDFs.Api
         /// One recorded payment by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentResponse</returns>
         PaymentResponse GetPayment(string paymentId, int operationIndex = 0);
@@ -93,7 +93,7 @@ namespace InvoicePDFs.Api
         /// One recorded payment by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentResponse</returns>
         ApiResponse<PaymentResponse> GetPaymentWithHttpInfo(string paymentId, int operationIndex = 0);
@@ -104,9 +104,9 @@ namespace InvoicePDFs.Api
         /// Payments recorded against one document, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentsListResponse</returns>
         PaymentsListResponse ListDocumentPayments(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -118,9 +118,9 @@ namespace InvoicePDFs.Api
         /// Payments recorded against one document, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentsListResponse</returns>
         ApiResponse<PaymentsListResponse> ListDocumentPaymentsWithHttpInfo(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
@@ -131,7 +131,7 @@ namespace InvoicePDFs.Api
         /// Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentResponse</returns>
@@ -144,7 +144,7 @@ namespace InvoicePDFs.Api
         /// Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentResponse</returns>
@@ -165,7 +165,7 @@ namespace InvoicePDFs.Api
         /// Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -179,7 +179,7 @@ namespace InvoicePDFs.Api
         /// Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -192,7 +192,7 @@ namespace InvoicePDFs.Api
         /// Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -205,7 +205,7 @@ namespace InvoicePDFs.Api
         /// Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -217,7 +217,7 @@ namespace InvoicePDFs.Api
         /// One recorded payment by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaymentResponse</returns>
@@ -230,7 +230,7 @@ namespace InvoicePDFs.Api
         /// One recorded payment by id.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaymentResponse)</returns>
@@ -242,9 +242,9 @@ namespace InvoicePDFs.Api
         /// Payments recorded against one document, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaymentsListResponse</returns>
@@ -257,9 +257,9 @@ namespace InvoicePDFs.Api
         /// Payments recorded against one document, newest first.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaymentsListResponse)</returns>
@@ -271,7 +271,7 @@ namespace InvoicePDFs.Api
         /// Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -285,7 +285,7 @@ namespace InvoicePDFs.Api
         /// Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -415,7 +415,7 @@ namespace InvoicePDFs.Api
         /// Create Document Payment Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentResponse</returns>
@@ -429,7 +429,7 @@ namespace InvoicePDFs.Api
         /// Create Document Payment Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentResponse</returns>
@@ -501,7 +501,7 @@ namespace InvoicePDFs.Api
         /// Create Document Payment Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -516,7 +516,7 @@ namespace InvoicePDFs.Api
         /// Create Document Payment Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
         /// <param name="paymentCreateRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -591,7 +591,7 @@ namespace InvoicePDFs.Api
         /// Delete Payment Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SimpleBoolResponse</returns>
         public SimpleBoolResponse DeletePayment(string paymentId, int operationIndex = 0)
@@ -604,7 +604,7 @@ namespace InvoicePDFs.Api
         /// Delete Payment Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SimpleBoolResponse</returns>
         public InvoicePDFs.Client.ApiResponse<SimpleBoolResponse> DeletePaymentWithHttpInfo(string paymentId, int operationIndex = 0)
@@ -667,7 +667,7 @@ namespace InvoicePDFs.Api
         /// Delete Payment Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SimpleBoolResponse</returns>
@@ -681,7 +681,7 @@ namespace InvoicePDFs.Api
         /// Delete Payment Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SimpleBoolResponse)</returns>
@@ -747,7 +747,7 @@ namespace InvoicePDFs.Api
         /// Get Payment One recorded payment by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentResponse</returns>
         public PaymentResponse GetPayment(string paymentId, int operationIndex = 0)
@@ -760,7 +760,7 @@ namespace InvoicePDFs.Api
         /// Get Payment One recorded payment by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentResponse</returns>
         public InvoicePDFs.Client.ApiResponse<PaymentResponse> GetPaymentWithHttpInfo(string paymentId, int operationIndex = 0)
@@ -823,7 +823,7 @@ namespace InvoicePDFs.Api
         /// Get Payment One recorded payment by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaymentResponse</returns>
@@ -837,7 +837,7 @@ namespace InvoicePDFs.Api
         /// Get Payment One recorded payment by id.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaymentResponse)</returns>
@@ -903,9 +903,9 @@ namespace InvoicePDFs.Api
         /// List Document Payments Payments recorded against one document, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentsListResponse</returns>
         public PaymentsListResponse ListDocumentPayments(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -918,9 +918,9 @@ namespace InvoicePDFs.Api
         /// List Document Payments Payments recorded against one document, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentsListResponse</returns>
         public InvoicePDFs.Client.ApiResponse<PaymentsListResponse> ListDocumentPaymentsWithHttpInfo(string documentId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
@@ -991,9 +991,9 @@ namespace InvoicePDFs.Api
         /// List Document Payments Payments recorded against one document, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaymentsListResponse</returns>
@@ -1007,9 +1007,9 @@ namespace InvoicePDFs.Api
         /// List Document Payments Payments recorded against one document, newest first.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="documentId"></param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="cursor"> (optional)</param>
+        /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
+        /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
+        /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaymentsListResponse)</returns>
@@ -1083,7 +1083,7 @@ namespace InvoicePDFs.Api
         /// Update Payment Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>PaymentResponse</returns>
@@ -1097,7 +1097,7 @@ namespace InvoicePDFs.Api
         /// Update Payment Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of PaymentResponse</returns>
@@ -1169,7 +1169,7 @@ namespace InvoicePDFs.Api
         /// Update Payment Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1184,7 +1184,7 @@ namespace InvoicePDFs.Api
         /// Update Payment Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="paymentId"></param>
+        /// <param name="paymentId">The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.</param>
         /// <param name="paymentPatchRequest"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
