@@ -5312,7 +5312,7 @@ paths:
       summary: List Workspaces
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
     post:
       description: |-
         Create a workspace, owned by this account.
@@ -5359,7 +5359,7 @@ paths:
       summary: Create Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
   /api/v1/workspaces/{workspace_id}:
     delete:
       description: |-
@@ -5396,7 +5396,7 @@ paths:
       summary: Delete Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
     get:
       description: One workspace by id.
       operationId: get_workspace
@@ -5428,7 +5428,7 @@ paths:
       summary: Get Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
     patch:
       description: |-
         Rename a workspace.
@@ -5481,7 +5481,7 @@ paths:
       summary: Update Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
   /api/v1/workspaces/{workspace_id}/members:
     get:
       description: "Everyone on a workspace, with their role."
@@ -5514,7 +5514,7 @@ paths:
       summary: List Workspace Members
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
     post:
       description: |-
         Add someone to a workspace by email address.
@@ -5568,7 +5568,7 @@ paths:
       summary: Add Workspace Member
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
   /api/v1/workspaces/{workspace_id}/members/{member_id}:
     delete:
       description: |-
@@ -5613,7 +5613,7 @@ paths:
       summary: Remove Workspace Member
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
     patch:
       description: Change a member's role.
       operationId: update_workspace_member
@@ -5660,7 +5660,7 @@ paths:
       summary: Update Workspace Member
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
   /api/v1/webhook-endpoints:
     get:
       description: "Every webhook endpoint registered on the account, newest first."
@@ -6089,7 +6089,7 @@ paths:
       summary: Get Subscription
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
   /api/v1/billing/plans:
     get:
       description: Purchasable plans — the ones wired to a Stripe price.
@@ -6106,7 +6106,7 @@ paths:
       summary: List Plans
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
   /api/v1/billing/overage:
     patch:
       description: |-
@@ -6140,7 +6140,7 @@ paths:
       summary: Update Overage Settings
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
   /api/v1/billing/checkout-session:
     post:
       description: Create a Stripe Checkout session for a subscription.
@@ -6169,7 +6169,7 @@ paths:
       summary: Create Checkout Session
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
   /api/v1/billing/portal-session:
     post:
       description: Create a Stripe Customer Portal session for self-service management.
@@ -6186,7 +6186,7 @@ paths:
       summary: Create Portal Session
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
   /api/v1/audit-events:
     get:
       description: |-
@@ -15766,6 +15766,8 @@ components:
       type: http
 x-internal-tags:
 - auth
+- billing
 - jobs
 - logs
+- workspaces
 
