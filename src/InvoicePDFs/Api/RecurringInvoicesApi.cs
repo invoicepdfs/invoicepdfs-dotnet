@@ -106,8 +106,8 @@ namespace InvoicePDFs.Api
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>InvoicesListResponse</returns>
-        InvoicesListResponse ListGeneratedInvoices(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
+        /// <returns>DocumentsListResponse</returns>
+        DocumentsListResponse ListGeneratedInvoices(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
 
         /// <summary>
         /// List Generated Invoices
@@ -120,8 +120,8 @@ namespace InvoicePDFs.Api
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>ApiResponse of InvoicesListResponse</returns>
-        ApiResponse<InvoicesListResponse> ListGeneratedInvoicesWithHttpInfo(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
+        /// <returns>ApiResponse of DocumentsListResponse</returns>
+        ApiResponse<DocumentsListResponse> ListGeneratedInvoicesWithHttpInfo(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
         /// <summary>
         /// List Recurring Invoices
         /// </summary>
@@ -316,8 +316,8 @@ namespace InvoicePDFs.Api
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of InvoicesListResponse</returns>
-        System.Threading.Tasks.Task<InvoicesListResponse> ListGeneratedInvoicesAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <returns>Task of DocumentsListResponse</returns>
+        System.Threading.Tasks.Task<DocumentsListResponse> ListGeneratedInvoicesAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
         /// List Generated Invoices
@@ -331,8 +331,8 @@ namespace InvoicePDFs.Api
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (InvoicesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicesListResponse>> ListGeneratedInvoicesWithHttpInfoAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <returns>Task of ApiResponse (DocumentsListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DocumentsListResponse>> ListGeneratedInvoicesWithHttpInfoAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// List Recurring Invoices
         /// </summary>
@@ -1037,10 +1037,10 @@ namespace InvoicePDFs.Api
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>InvoicesListResponse</returns>
-        public InvoicesListResponse ListGeneratedInvoices(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
+        /// <returns>DocumentsListResponse</returns>
+        public DocumentsListResponse ListGeneratedInvoices(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
         {
-            InvoicePDFs.Client.ApiResponse<InvoicesListResponse> localVarResponse = ListGeneratedInvoicesWithHttpInfo(recurringId, limit, cursor);
+            InvoicePDFs.Client.ApiResponse<DocumentsListResponse> localVarResponse = ListGeneratedInvoicesWithHttpInfo(recurringId, limit, cursor);
             return localVarResponse.Data;
         }
 
@@ -1052,8 +1052,8 @@ namespace InvoicePDFs.Api
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>ApiResponse of InvoicesListResponse</returns>
-        public InvoicePDFs.Client.ApiResponse<InvoicesListResponse> ListGeneratedInvoicesWithHttpInfo(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
+        /// <returns>ApiResponse of DocumentsListResponse</returns>
+        public InvoicePDFs.Client.ApiResponse<DocumentsListResponse> ListGeneratedInvoicesWithHttpInfo(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
         {
             // verify the required parameter 'recurringId' is set
             if (recurringId == null)
@@ -1104,7 +1104,7 @@ namespace InvoicePDFs.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get<InvoicesListResponse>("/api/v1/recurring-invoices/{recurring_id}/invoices", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get<DocumentsListResponse>("/api/v1/recurring-invoices/{recurring_id}/invoices", localVarRequestOptions, this.Configuration);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListGeneratedInvoices", localVarResponse);
@@ -1126,10 +1126,10 @@ namespace InvoicePDFs.Api
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of InvoicesListResponse</returns>
-        public async System.Threading.Tasks.Task<InvoicesListResponse> ListGeneratedInvoicesAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        /// <returns>Task of DocumentsListResponse</returns>
+        public async System.Threading.Tasks.Task<DocumentsListResponse> ListGeneratedInvoicesAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            InvoicePDFs.Client.ApiResponse<InvoicesListResponse> localVarResponse = await ListGeneratedInvoicesWithHttpInfoAsync(recurringId, limit, cursor, operationIndex, cancellationToken).ConfigureAwait(false);
+            InvoicePDFs.Client.ApiResponse<DocumentsListResponse> localVarResponse = await ListGeneratedInvoicesWithHttpInfoAsync(recurringId, limit, cursor, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1142,8 +1142,8 @@ namespace InvoicePDFs.Api
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (InvoicesListResponse)</returns>
-        public async System.Threading.Tasks.Task<InvoicePDFs.Client.ApiResponse<InvoicesListResponse>> ListGeneratedInvoicesWithHttpInfoAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        /// <returns>Task of ApiResponse (DocumentsListResponse)</returns>
+        public async System.Threading.Tasks.Task<InvoicePDFs.Client.ApiResponse<DocumentsListResponse>> ListGeneratedInvoicesWithHttpInfoAsync(string recurringId, int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
             // verify the required parameter 'recurringId' is set
             if (recurringId == null)
@@ -1195,7 +1195,7 @@ namespace InvoicePDFs.Api
             }
 
             // make the HTTP request
-            var localVarResponse = await this.AsynchronousClient.GetAsync<InvoicesListResponse>("/api/v1/recurring-invoices/{recurring_id}/invoices", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<DocumentsListResponse>("/api/v1/recurring-invoices/{recurring_id}/invoices", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

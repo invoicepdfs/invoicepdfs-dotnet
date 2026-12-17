@@ -300,7 +300,7 @@ catch (ApiException e)
 
 <a id="listgeneratedinvoices"></a>
 # **ListGeneratedInvoices**
-> InvoicesListResponse ListGeneratedInvoices (string recurringId, int? limit = null, string? cursor = null)
+> DocumentsListResponse ListGeneratedInvoices (string recurringId, int? limit = null, string? cursor = null)
 
 List Generated Invoices
 
@@ -333,7 +333,7 @@ namespace Example
             try
             {
                 // List Generated Invoices
-                InvoicesListResponse result = apiInstance.ListGeneratedInvoices(recurringId, limit, cursor);
+                DocumentsListResponse result = apiInstance.ListGeneratedInvoices(recurringId, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -354,7 +354,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List Generated Invoices
-    ApiResponse<InvoicesListResponse> response = apiInstance.ListGeneratedInvoicesWithHttpInfo(recurringId, limit, cursor);
+    ApiResponse<DocumentsListResponse> response = apiInstance.ListGeneratedInvoicesWithHttpInfo(recurringId, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -377,7 +377,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InvoicesListResponse**](InvoicesListResponse.md)
+[**DocumentsListResponse**](DocumentsListResponse.md)
 
 ### Authorization
 

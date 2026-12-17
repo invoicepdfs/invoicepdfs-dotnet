@@ -101,7 +101,7 @@ namespace InvoicePDFs.Test.Api
             //int? limit = null;
             //string? cursor = null;
             //var response = instance.ListGeneratedInvoices(recurringId, limit, cursor);
-            //Assert.IsType<InvoicesListResponse>(response);
+            //Assert.IsType<DocumentsListResponse>(response);
         }
 
         /// <summary>
