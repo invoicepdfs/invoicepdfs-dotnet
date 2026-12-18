@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DeliverySendRequest" /> class.
         /// </summary>
-        /// <param name="to">Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. (required).</param>
+        /// <param name="to">Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. &#x60;to&#x60;, &#x60;cc&#x60; and &#x60;bcc&#x60; together hold at most 10 addresses. (required).</param>
         /// <param name="cc">Addresses to copy..</param>
         /// <param name="bcc">Addresses to copy unseen..</param>
         /// <param name="subject">subject.</param>
@@ -61,9 +61,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here.
+        /// Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. &#x60;to&#x60;, &#x60;cc&#x60; and &#x60;bcc&#x60; together hold at most 10 addresses.
         /// </summary>
-        /// <value>Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here.</value>
+        /// <value>Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. &#x60;to&#x60;, &#x60;cc&#x60; and &#x60;bcc&#x60; together hold at most 10 addresses.</value>
         /// <example>[&quot;client@example.com&quot;]</example>
         [DataMember(Name = "to", IsRequired = true, EmitDefaultValue = true)]
         public List<string> To { get; set; }
@@ -137,6 +137,18 @@ namespace InvoicePDFs.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Subject (string) maxLength
+            if (this.Subject != null && this.Subject.Length > 200)
+            {
+                yield return new ValidationResult("Invalid value for Subject, length must be less than 200.", new [] { "Subject" });
+            }
+
+            // Message (string) maxLength
+            if (this.Message != null && this.Message.Length > 5000)
+            {
+                yield return new ValidationResult("Invalid value for Message, length must be less than 5000.", new [] { "Message" });
+            }
+
             yield break;
         }
     }

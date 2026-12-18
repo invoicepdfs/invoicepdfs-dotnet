@@ -9032,11 +9032,13 @@ components:
       properties:
         to:
           description: "Recipient email addresses. Not taken from the customer record,\
-            \ so pass the customer's email here."
+            \ so pass the customer's email here. `to`, `cc` and `bcc` together hold\
+            \ at most 10 addresses."
           example:
           - client@example.com
           items:
             type: string
+          minItems: 1
           title: To
           type: array
         cc:
@@ -9054,9 +9056,11 @@ components:
           title: Bcc
           type: array
         subject:
+          maxLength: 200
           nullable: true
           type: string
         message:
+          maxLength: 5000
           nullable: true
           type: string
         attach_pdf:
