@@ -370,7 +370,7 @@ namespace InvoicePDFs.Api
         /// Restore Document
         /// </summary>
         /// <remarks>
-        /// Bring an archived document back to &#x60;finalized&#x60;.
+        /// Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -382,7 +382,7 @@ namespace InvoicePDFs.Api
         /// Restore Document
         /// </summary>
         /// <remarks>
-        /// Bring an archived document back to &#x60;finalized&#x60;.
+        /// Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -866,7 +866,7 @@ namespace InvoicePDFs.Api
         /// Restore Document
         /// </summary>
         /// <remarks>
-        /// Bring an archived document back to &#x60;finalized&#x60;.
+        /// Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -879,7 +879,7 @@ namespace InvoicePDFs.Api
         /// Restore Document
         /// </summary>
         /// <remarks>
-        /// Bring an archived document back to &#x60;finalized&#x60;.
+        /// Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -3414,7 +3414,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
+        /// Restore Document Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -3427,7 +3427,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
+        /// Restore Document Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -3490,7 +3490,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
+        /// Restore Document Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -3504,7 +3504,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Restore Document Bring an archived document back to &#x60;finalized&#x60;.
+        /// Restore Document Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
