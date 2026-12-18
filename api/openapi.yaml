@@ -1856,7 +1856,7 @@ paths:
         Render a stored document to a PDF, and return a link to download it.
 
         Use it for a document that lives here (created with `create_document`); to
-        render one you hold yourself, without storing it, use `render_document`. A
+        render one you hold yourself, without saving it here, use `render_document`. A
         render is also what `send_document` attaches. Each call produces a new PDF
         and counts one render against the monthly quota; at the limit it is refused
         with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD
@@ -2029,7 +2029,7 @@ paths:
   /api/v1/documents/validate:
     post:
       description: |-
-        Check that a document body is well-formed, without pricing, storing or rendering it.
+        Check that a document body is well-formed, without pricing, saving or rendering it.
 
         Use it to test a payload before `render_document` — it is the cheapest of
         the three stateless operations and costs no render. It checks structure and
@@ -2068,11 +2068,12 @@ paths:
   /api/v1/documents/calculate:
     post:
       description: |-
-        Compute a document's totals without storing or rendering it.
+        Compute a document's totals without saving or rendering it.
 
         Use it to show or check a figure before committing to a document — a
         checkout total, or a sanity check of tax and discounts. It costs no render
-        and stores nothing. Takes the same body as `render_document`, minus the
+        and creates no document. Like every API call, the request and response are kept in
+        your account's API log. Takes the same body as `render_document`, minus the
         template and output options.
 
         Returns `data.calculation`: `subtotal`, `discount_total`,
@@ -2108,7 +2109,7 @@ paths:
   /api/v1/documents/render:
     post:
       description: |-
-        Render a document supplied inline to a PDF, storing nothing but the PDF.
+        Render a document supplied inline to a PDF, without saving the document.
 
         Use it when you hold the document yourself: pass the whole document — seller,
         buyer, line items — in `data` and the design in `template`, with no
@@ -2176,12 +2177,13 @@ paths:
   /api/v1/documents/validate-compliance:
     post:
       description: |-
-        Check a document against an e-invoicing ruleset, without rendering or storing it.
+        Check a document against an e-invoicing ruleset, without rendering it or saving a document.
 
         Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and
         before `render_document` with `format: facturx_pdf`, which refuses a
-        document that fails. It costs no render and stores nothing, so check every
-        document. Takes the same body as `render_document_xml`, which produces the
+        document that fails. It costs no render and creates no document, so check
+        every document. Like every API call, the request and response are kept in
+        your account's API log. Takes the same body as `render_document_xml`, which produces the
         XML once this passes. For structure only, `validate_document` is cheaper.
 
         Two tiers run. The mandatory-field check names a field of the request to
@@ -2223,7 +2225,7 @@ paths:
   /api/v1/documents/xml:
     post:
       description: |-
-        Produce the e-invoicing XML for a document supplied inline, storing nothing.
+        Produce the e-invoicing XML for a document supplied inline, without saving a document.
 
         Use it to get the file to send through a Peppol access point or to a
         German public buyer. Takes the same body as `validate_compliance`, and the
@@ -15086,6 +15088,7 @@ components:
         - invoice.paid
       properties:
         url:
+          description: A public https:// URL. Private and local addresses are refused.
           example: https://example.com/webhooks
           title: Url
           type: string

@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WebhookEndpointCreateRequest" /> class.
         /// </summary>
-        /// <param name="url">url (required).</param>
+        /// <param name="url">A public https:// URL. Private and local addresses are refused. (required).</param>
         /// <param name="description">description.</param>
         /// <param name="events">events (required).</param>
         public WebhookEndpointCreateRequest(string url = default(string), string description = default(string), List<string> events = default(List<string>))
@@ -60,8 +60,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Url
+        /// A public https:// URL. Private and local addresses are refused.
         /// </summary>
+        /// <value>A public https:// URL. Private and local addresses are refused.</value>
         /// <example>https://example.com/webhooks</example>
         [DataMember(Name = "url", IsRequired = true, EmitDefaultValue = true)]
         public string Url { get; set; }
