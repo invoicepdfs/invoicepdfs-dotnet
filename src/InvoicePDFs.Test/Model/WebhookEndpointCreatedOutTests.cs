@@ -125,5 +125,23 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'Secret'
         }
+
+        /// <summary>
+        /// Test the property 'SecretDelivery'
+        /// </summary>
+        [Fact]
+        public void SecretDeliveryTest()
+        {
+            // TODO unit test for the property 'SecretDelivery'
+        }
+
+        /// <summary>
+        /// Test the property 'SecretNote'
+        /// </summary>
+        [Fact]
+        public void SecretNoteTest()
+        {
+            // TODO unit test for the property 'SecretNote'
+        }
     }
 }

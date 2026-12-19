@@ -86,7 +86,8 @@ namespace InvoicePDFs.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string batchId = null;
-            //var response = instance.DownloadBatch(batchId);
+            //string? token = null;
+            //var response = instance.DownloadBatch(batchId, token);
             //Assert.IsType<System.IO.Stream>(response);
         }
 

@@ -40,7 +40,7 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="WebhookSecretResponse" /> class.
         /// </summary>
         /// <param name="data">data (required).</param>
-        public WebhookSecretResponse(Dictionary<string, Object> data = default(Dictionary<string, Object>))
+        public WebhookSecretResponse(WebhookSecretOut data = default(WebhookSecretOut))
         {
             // to ensure "data" is required (not null)
             if (data == null)
@@ -54,7 +54,7 @@ namespace InvoicePDFs.Model
         /// Gets or Sets Data
         /// </summary>
         [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
-        public Dictionary<string, Object> Data { get; set; }
+        public WebhookSecretOut Data { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

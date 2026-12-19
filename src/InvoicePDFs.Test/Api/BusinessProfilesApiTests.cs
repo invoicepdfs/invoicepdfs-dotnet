@@ -100,7 +100,8 @@ namespace InvoicePDFs.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //int? limit = null;
             //string? cursor = null;
-            //var response = instance.ListBusinessProfiles(limit, cursor);
+            //string? search = null;
+            //var response = instance.ListBusinessProfiles(limit, cursor, search);
             //Assert.IsType<BusinessProfilesListResponse>(response);
         }
 

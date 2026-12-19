@@ -32,8 +32,9 @@ namespace InvoicePDFs.Model
     public partial class NumberingSequenceCreateRequest : IValidatableObject
     {
         /// <summary>
-        /// Defines DocumentType
+        /// The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type.
         /// </summary>
+        /// <value>The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum DocumentTypeEnum
         {
@@ -47,13 +48,50 @@ namespace InvoicePDFs.Model
             /// Enum CreditNote for value: credit_note
             /// </summary>
             [EnumMember(Value = "credit_note")]
-            CreditNote = 2
+            CreditNote = 2,
+
+            /// <summary>
+            /// Enum DebitNote for value: debit_note
+            /// </summary>
+            [EnumMember(Value = "debit_note")]
+            DebitNote = 3,
+
+            /// <summary>
+            /// Enum Quote for value: quote
+            /// </summary>
+            [EnumMember(Value = "quote")]
+            Quote = 4,
+
+            /// <summary>
+            /// Enum Receipt for value: receipt
+            /// </summary>
+            [EnumMember(Value = "receipt")]
+            Receipt = 5,
+
+            /// <summary>
+            /// Enum Proforma for value: proforma
+            /// </summary>
+            [EnumMember(Value = "proforma")]
+            Proforma = 6,
+
+            /// <summary>
+            /// Enum PurchaseOrder for value: purchase_order
+            /// </summary>
+            [EnumMember(Value = "purchase_order")]
+            PurchaseOrder = 7,
+
+            /// <summary>
+            /// Enum DeliveryNote for value: delivery_note
+            /// </summary>
+            [EnumMember(Value = "delivery_note")]
+            DeliveryNote = 8
         }
 
 
         /// <summary>
-        /// Gets or Sets DocumentType
+        /// The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type.
         /// </summary>
+        /// <value>The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type.</value>
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public DocumentTypeEnum? DocumentType { get; set; }
         /// <summary>
@@ -96,7 +134,7 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="NumberingSequenceCreateRequest" /> class.
         /// </summary>
         /// <param name="name">name (required).</param>
-        /// <param name="documentType">documentType (default to DocumentTypeEnum.Invoice).</param>
+        /// <param name="documentType">The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type. (default to DocumentTypeEnum.Invoice).</param>
         /// <param name="prefix">prefix (default to &quot;INV-&quot;).</param>
         /// <param name="datePattern">datePattern (default to &quot;{YYYY}-&quot;).</param>
         /// <param name="padding">padding (default to 5).</param>

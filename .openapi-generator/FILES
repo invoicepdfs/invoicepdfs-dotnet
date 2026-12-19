@@ -260,6 +260,7 @@ docs/WebhookEndpointOut.md
 docs/WebhookEndpointPatchRequest.md
 docs/WebhookEndpointResponse.md
 docs/WebhookEndpointsListResponse.md
+docs/WebhookSecretOut.md
 docs/WebhookSecretResponse.md
 docs/WebhooksApi.md
 docs/WorkspaceCreateRequest.md
@@ -534,6 +535,7 @@ src/InvoicePDFs.Test/Model/WebhookEndpointOutTests.cs
 src/InvoicePDFs.Test/Model/WebhookEndpointPatchRequestTests.cs
 src/InvoicePDFs.Test/Model/WebhookEndpointResponseTests.cs
 src/InvoicePDFs.Test/Model/WebhookEndpointsListResponseTests.cs
+src/InvoicePDFs.Test/Model/WebhookSecretOutTests.cs
 src/InvoicePDFs.Test/Model/WebhookSecretResponseTests.cs
 src/InvoicePDFs.Test/Model/WorkspaceCreateRequestTests.cs
 src/InvoicePDFs.Test/Model/WorkspaceMemberCreateRequestTests.cs
@@ -822,6 +824,7 @@ src/InvoicePDFs/Model/WebhookEndpointOut.cs
 src/InvoicePDFs/Model/WebhookEndpointPatchRequest.cs
 src/InvoicePDFs/Model/WebhookEndpointResponse.cs
 src/InvoicePDFs/Model/WebhookEndpointsListResponse.cs
+src/InvoicePDFs/Model/WebhookSecretOut.cs
 src/InvoicePDFs/Model/WebhookSecretResponse.cs
 src/InvoicePDFs/Model/WorkspaceCreateRequest.cs
 src/InvoicePDFs/Model/WorkspaceMemberCreateRequest.cs

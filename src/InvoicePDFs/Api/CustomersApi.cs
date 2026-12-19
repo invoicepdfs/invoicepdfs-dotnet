@@ -101,27 +101,29 @@ namespace InvoicePDFs.Api
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomersListResponse</returns>
-        CustomersListResponse ListCustomers(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
+        CustomersListResponse ListCustomers(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0);
 
         /// <summary>
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomersListResponse</returns>
-        ApiResponse<CustomersListResponse> ListCustomersWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
+        ApiResponse<CustomersListResponse> ListCustomersWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0);
         /// <summary>
         /// Update Customer
         /// </summary>
@@ -239,29 +241,31 @@ namespace InvoicePDFs.Api
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomersListResponse</returns>
-        System.Threading.Tasks.Task<CustomersListResponse> ListCustomersAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<CustomersListResponse> ListCustomersAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
         /// List Customers
         /// </summary>
         /// <remarks>
-        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomersListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CustomersListResponse>> ListCustomersWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<CustomersListResponse>> ListCustomersWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Update Customer
         /// </summary>
@@ -894,28 +898,30 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>CustomersListResponse</returns>
-        public CustomersListResponse ListCustomers(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
+        public CustomersListResponse ListCustomers(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0)
         {
-            InvoicePDFs.Client.ApiResponse<CustomersListResponse> localVarResponse = ListCustomersWithHttpInfo(limit, cursor);
+            InvoicePDFs.Client.ApiResponse<CustomersListResponse> localVarResponse = ListCustomersWithHttpInfo(limit, cursor, search);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of CustomersListResponse</returns>
-        public InvoicePDFs.Client.ApiResponse<CustomersListResponse> ListCustomersWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
+        public InvoicePDFs.Client.ApiResponse<CustomersListResponse> ListCustomersWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0)
         {
             InvoicePDFs.Client.RequestOptions localVarRequestOptions = new InvoicePDFs.Client.RequestOptions();
 
@@ -946,6 +952,10 @@ namespace InvoicePDFs.Api
             if (cursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
 
             localVarRequestOptions.Operation = "CustomersApi.ListCustomers";
@@ -973,30 +983,32 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CustomersListResponse</returns>
-        public async System.Threading.Tasks.Task<CustomersListResponse> ListCustomersAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<CustomersListResponse> ListCustomersAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            InvoicePDFs.Client.ApiResponse<CustomersListResponse> localVarResponse = await ListCustomersWithHttpInfoAsync(limit, cursor, operationIndex, cancellationToken).ConfigureAwait(false);
+            InvoicePDFs.Client.ApiResponse<CustomersListResponse> localVarResponse = await ListCustomersWithHttpInfoAsync(limit, cursor, search, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Customers List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CustomersListResponse)</returns>
-        public async System.Threading.Tasks.Task<InvoicePDFs.Client.ApiResponse<CustomersListResponse>> ListCustomersWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<InvoicePDFs.Client.ApiResponse<CustomersListResponse>> ListCustomersWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
 
             InvoicePDFs.Client.RequestOptions localVarRequestOptions = new InvoicePDFs.Client.RequestOptions();
@@ -1028,6 +1040,10 @@ namespace InvoicePDFs.Api
             if (cursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
 
             localVarRequestOptions.Operation = "CustomersApi.ListCustomers";

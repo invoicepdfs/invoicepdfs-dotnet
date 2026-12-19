@@ -297,7 +297,7 @@ catch (ApiException e)
 
 <a id="listtaxrates"></a>
 # **ListTaxRates**
-> TaxRatesListResponse ListTaxRates (int? limit = null, string? cursor = null)
+> TaxRatesListResponse ListTaxRates (int? limit = null, string? cursor = null, string? search = null)
 
 List Tax Rates
 
@@ -325,11 +325,12 @@ namespace Example
             var apiInstance = new TaxRatesApi(config);
             var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
             var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
+            var search = "search_example";  // string? | Only tax rates whose name or jurisdiction contains this text, ignoring case — `vat` finds `UK VAT 20%`. Omit it to list every rate. (optional) 
 
             try
             {
                 // List Tax Rates
-                TaxRatesListResponse result = apiInstance.ListTaxRates(limit, cursor);
+                TaxRatesListResponse result = apiInstance.ListTaxRates(limit, cursor, search);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -350,7 +351,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List Tax Rates
-    ApiResponse<TaxRatesListResponse> response = apiInstance.ListTaxRatesWithHttpInfo(limit, cursor);
+    ApiResponse<TaxRatesListResponse> response = apiInstance.ListTaxRatesWithHttpInfo(limit, cursor, search);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -369,6 +370,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
 | **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
+| **search** | **string?** | Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. | [optional]  |
 
 ### Return type
 

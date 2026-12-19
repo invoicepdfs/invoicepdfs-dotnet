@@ -101,27 +101,29 @@ namespace InvoicePDFs.Api
         /// List Business Profiles
         /// </summary>
         /// <remarks>
-        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BusinessProfilesListResponse</returns>
-        BusinessProfilesListResponse ListBusinessProfiles(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
+        BusinessProfilesListResponse ListBusinessProfiles(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0);
 
         /// <summary>
         /// List Business Profiles
         /// </summary>
         /// <remarks>
-        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BusinessProfilesListResponse</returns>
-        ApiResponse<BusinessProfilesListResponse> ListBusinessProfilesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0);
+        ApiResponse<BusinessProfilesListResponse> ListBusinessProfilesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0);
         /// <summary>
         /// Update Business Profile
         /// </summary>
@@ -239,29 +241,31 @@ namespace InvoicePDFs.Api
         /// List Business Profiles
         /// </summary>
         /// <remarks>
-        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BusinessProfilesListResponse</returns>
-        System.Threading.Tasks.Task<BusinessProfilesListResponse> ListBusinessProfilesAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<BusinessProfilesListResponse> ListBusinessProfilesAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
         /// List Business Profiles
         /// </summary>
         /// <remarks>
-        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BusinessProfilesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BusinessProfilesListResponse>> ListBusinessProfilesWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<BusinessProfilesListResponse>> ListBusinessProfilesWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Update Business Profile
         /// </summary>
@@ -894,28 +898,30 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>BusinessProfilesListResponse</returns>
-        public BusinessProfilesListResponse ListBusinessProfiles(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
+        public BusinessProfilesListResponse ListBusinessProfiles(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0)
         {
-            InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse> localVarResponse = ListBusinessProfilesWithHttpInfo(limit, cursor);
+            InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse> localVarResponse = ListBusinessProfilesWithHttpInfo(limit, cursor, search);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of BusinessProfilesListResponse</returns>
-        public InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse> ListBusinessProfilesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0)
+        public InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse> ListBusinessProfilesWithHttpInfo(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0)
         {
             InvoicePDFs.Client.RequestOptions localVarRequestOptions = new InvoicePDFs.Client.RequestOptions();
 
@@ -946,6 +952,10 @@ namespace InvoicePDFs.Api
             if (cursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
 
             localVarRequestOptions.Operation = "BusinessProfilesApi.ListBusinessProfiles";
@@ -973,30 +983,32 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BusinessProfilesListResponse</returns>
-        public async System.Threading.Tasks.Task<BusinessProfilesListResponse> ListBusinessProfilesAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<BusinessProfilesListResponse> ListBusinessProfilesAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse> localVarResponse = await ListBusinessProfilesWithHttpInfoAsync(limit, cursor, operationIndex, cancellationToken).ConfigureAwait(false);
+            InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse> localVarResponse = await ListBusinessProfilesWithHttpInfoAsync(limit, cursor, search, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+        /// List Business Profiles List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many items to return in this page. Fewer come back on the last page. (optional, default to 50)</param>
         /// <param name="cursor">Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)</param>
+        /// <param name="search">Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BusinessProfilesListResponse)</returns>
-        public async System.Threading.Tasks.Task<InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse>> ListBusinessProfilesWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<InvoicePDFs.Client.ApiResponse<BusinessProfilesListResponse>> ListBusinessProfilesWithHttpInfoAsync(int? limit = default(int?), string? cursor = default(string?), string? search = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
 
             InvoicePDFs.Client.RequestOptions localVarRequestOptions = new InvoicePDFs.Client.RequestOptions();
@@ -1028,6 +1040,10 @@ namespace InvoicePDFs.Api
             if (cursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(InvoicePDFs.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
 
             localVarRequestOptions.Operation = "BusinessProfilesApi.ListBusinessProfiles";

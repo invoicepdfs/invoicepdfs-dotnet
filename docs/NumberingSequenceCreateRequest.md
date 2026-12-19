@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**DocumentType** | **string** |  | [optional] [default to DocumentTypeEnum.Invoice]
+**DocumentType** | **string** | The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type. | [optional] [default to DocumentTypeEnum.Invoice]
 **Prefix** | **string** |  | [optional] [default to "INV-"]
 **DatePattern** | **string** |  | [optional] [default to "{YYYY}-"]
 **Padding** | **int** |  | [optional] [default to 5]

@@ -300,11 +300,11 @@ catch (ApiException e)
 
 <a id="listcustomers"></a>
 # **ListCustomers**
-> CustomersListResponse ListCustomers (int? limit = null, string? cursor = null)
+> CustomersListResponse ListCustomers (int? limit = null, string? cursor = null, string? search = null)
 
 List Customers
 
-List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass `search` with their name or email rather than paging through them all. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
 ### Example
 ```csharp
@@ -328,11 +328,12 @@ namespace Example
             var apiInstance = new CustomersApi(config);
             var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
             var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
+            var search = "search_example";  // string? | Only customers whose name, contact name, email or tax id contains this text, ignoring case — `acme` finds `Acme Corp` and `billing@acme.com`. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional) 
 
             try
             {
                 // List Customers
-                CustomersListResponse result = apiInstance.ListCustomers(limit, cursor);
+                CustomersListResponse result = apiInstance.ListCustomers(limit, cursor, search);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -353,7 +354,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List Customers
-    ApiResponse<CustomersListResponse> response = apiInstance.ListCustomersWithHttpInfo(limit, cursor);
+    ApiResponse<CustomersListResponse> response = apiInstance.ListCustomersWithHttpInfo(limit, cursor, search);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -372,6 +373,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
 | **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
+| **search** | **string?** | Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. | [optional]  |
 
 ### Return type
 

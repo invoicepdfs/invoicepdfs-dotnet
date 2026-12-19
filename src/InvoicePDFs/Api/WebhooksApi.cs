@@ -30,7 +30,7 @@ namespace InvoicePDFs.Api
         /// Create Webhook Endpoint
         /// </summary>
         /// <remarks>
-        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -42,7 +42,7 @@ namespace InvoicePDFs.Api
         /// Create Webhook Endpoint
         /// </summary>
         /// <remarks>
-        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -195,7 +195,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret
         /// </summary>
         /// <remarks>
-        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -207,7 +207,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret
         /// </summary>
         /// <remarks>
-        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -275,7 +275,7 @@ namespace InvoicePDFs.Api
         /// Create Webhook Endpoint
         /// </summary>
         /// <remarks>
-        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -288,7 +288,7 @@ namespace InvoicePDFs.Api
         /// Create Webhook Endpoint
         /// </summary>
         /// <remarks>
-        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -454,7 +454,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret
         /// </summary>
         /// <remarks>
-        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -467,7 +467,7 @@ namespace InvoicePDFs.Api
         /// Rotate Webhook Secret
         /// </summary>
         /// <remarks>
-        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -648,7 +648,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -661,7 +661,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -725,7 +725,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -739,7 +739,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+        /// Create Webhook Endpoint Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookEndpointCreateRequest"></param>
@@ -1754,7 +1754,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -1767,7 +1767,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -1830,7 +1830,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -1844,7 +1844,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+        /// Rotate Webhook Secret Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="endpointId">The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>

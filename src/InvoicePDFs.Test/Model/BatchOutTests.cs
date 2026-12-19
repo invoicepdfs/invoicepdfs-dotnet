@@ -152,5 +152,23 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'CompletedAt'
         }
+
+        /// <summary>
+        /// Test the property 'DownloadUrl'
+        /// </summary>
+        [Fact]
+        public void DownloadUrlTest()
+        {
+            // TODO unit test for the property 'DownloadUrl'
+        }
+
+        /// <summary>
+        /// Test the property 'ExpiresAt'
+        /// </summary>
+        [Fact]
+        public void ExpiresAtTest()
+        {
+            // TODO unit test for the property 'ExpiresAt'
+        }
     }
 }

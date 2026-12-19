@@ -18,7 +18,7 @@ All URIs are relative to *http://localhost*
 
 Consume Sequence Number
 
-Consume and return the next number, incrementing the counter.
+Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
 
 ### Example
 ```csharp

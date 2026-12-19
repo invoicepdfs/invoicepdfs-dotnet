@@ -30,7 +30,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number
         /// </summary>
         /// <remarks>
-        /// Consume and return the next number, incrementing the counter.
+        /// Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -42,7 +42,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number
         /// </summary>
         /// <remarks>
-        /// Consume and return the next number, incrementing the counter.
+        /// Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -204,7 +204,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number
         /// </summary>
         /// <remarks>
-        /// Consume and return the next number, incrementing the counter.
+        /// Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -217,7 +217,7 @@ namespace InvoicePDFs.Api
         /// Consume Sequence Number
         /// </summary>
         /// <remarks>
-        /// Consume and return the next number, incrementing the counter.
+        /// Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -500,7 +500,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Consume Sequence Number Consume and return the next number, incrementing the counter.
+        /// Consume Sequence Number Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -513,7 +513,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Consume Sequence Number Consume and return the next number, incrementing the counter.
+        /// Consume Sequence Number Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -576,7 +576,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Consume Sequence Number Consume and return the next number, incrementing the counter.
+        /// Consume Sequence Number Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -590,7 +590,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Consume Sequence Number Consume and return the next number, incrementing the counter.
+        /// Consume Sequence Number Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sequenceId">The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>

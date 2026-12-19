@@ -32,6 +32,39 @@ namespace InvoicePDFs.Model
     public partial class WebhookEndpointCreatedOut : IValidatableObject
     {
         /// <summary>
+        /// Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key.
+        /// </summary>
+        /// <value>Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum SecretDeliveryEnum
+        {
+            /// <summary>
+            /// Enum Response for value: response
+            /// </summary>
+            [EnumMember(Value = "response")]
+            Response = 1,
+
+            /// <summary>
+            /// Enum Dashboard for value: dashboard
+            /// </summary>
+            [EnumMember(Value = "dashboard")]
+            Dashboard = 2,
+
+            /// <summary>
+            /// Enum ApiKey for value: api_key
+            /// </summary>
+            [EnumMember(Value = "api_key")]
+            ApiKey = 3
+        }
+
+
+        /// <summary>
+        /// Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key.
+        /// </summary>
+        /// <value>Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key.</value>
+        [DataMember(Name = "secret_delivery", EmitDefaultValue = false)]
+        public SecretDeliveryEnum? SecretDelivery { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="WebhookEndpointCreatedOut" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -47,7 +80,9 @@ namespace InvoicePDFs.Model
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="secret">secret (required).</param>
-        public WebhookEndpointCreatedOut(string id = default(string), string url = default(string), string description = default(string), List<string> events = default(List<string>), bool isActive = default(bool), string createdAt = default(string), string updatedAt = default(string), string secret = default(string))
+        /// <param name="secretDelivery">Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key. (default to SecretDeliveryEnum.Response).</param>
+        /// <param name="secretNote">secretNote.</param>
+        public WebhookEndpointCreatedOut(string id = default(string), string url = default(string), string description = default(string), List<string> events = default(List<string>), bool isActive = default(bool), string createdAt = default(string), string updatedAt = default(string), string secret = default(string), SecretDeliveryEnum? secretDelivery = SecretDeliveryEnum.Response, string secretNote = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -87,6 +122,8 @@ namespace InvoicePDFs.Model
             }
             this.Secret = secret;
             this.Description = description;
+            this.SecretDelivery = secretDelivery;
+            this.SecretNote = secretNote;
         }
 
         /// <summary>
@@ -138,6 +175,12 @@ namespace InvoicePDFs.Model
         public string Secret { get; set; }
 
         /// <summary>
+        /// Gets or Sets SecretNote
+        /// </summary>
+        [DataMember(Name = "secret_note", EmitDefaultValue = true)]
+        public string SecretNote { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -153,6 +196,8 @@ namespace InvoicePDFs.Model
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  Secret: ").Append(Secret).Append("\n");
+            sb.Append("  SecretDelivery: ").Append(SecretDelivery).Append("\n");
+            sb.Append("  SecretNote: ").Append(SecretNote).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

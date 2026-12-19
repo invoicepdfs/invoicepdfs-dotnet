@@ -300,11 +300,11 @@ catch (ApiException e)
 
 <a id="listbusinessprofiles"></a>
 # **ListBusinessProfiles**
-> BusinessProfilesListResponse ListBusinessProfiles (int? limit = null, string? cursor = null)
+> BusinessProfilesListResponse ListBusinessProfiles (int? limit = null, string? cursor = null, string? search = null)
 
 List Business Profiles
 
-List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty, and `search` by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
 ### Example
 ```csharp
@@ -328,11 +328,12 @@ namespace Example
             var apiInstance = new BusinessProfilesApi(config);
             var limit = 50;  // int? | How many items to return in this page. Fewer come back on the last page. (optional)  (default to 50)
             var cursor = "cursor_example";  // string? | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional) 
+            var search = "search_example";  // string? | Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional) 
 
             try
             {
                 // List Business Profiles
-                BusinessProfilesListResponse result = apiInstance.ListBusinessProfiles(limit, cursor);
+                BusinessProfilesListResponse result = apiInstance.ListBusinessProfiles(limit, cursor, search);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -353,7 +354,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List Business Profiles
-    ApiResponse<BusinessProfilesListResponse> response = apiInstance.ListBusinessProfilesWithHttpInfo(limit, cursor);
+    ApiResponse<BusinessProfilesListResponse> response = apiInstance.ListBusinessProfilesWithHttpInfo(limit, cursor, search);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -372,6 +373,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **limit** | **int?** | How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
 | **cursor** | **string?** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional]  |
+| **search** | **string?** | Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. | [optional]  |
 
 ### Return type
 

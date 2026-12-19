@@ -103,7 +103,7 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="DocumentCreateRequest" /> class.
         /// </summary>
         /// <param name="documentType">Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data. (default to DocumentTypeEnum.Invoice).</param>
-        /// <param name="number">The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409. (required).</param>
+        /// <param name="number">number.</param>
         /// <param name="issueDate">The date the document is issued, &#x60;YYYY-MM-DD&#x60;. (required).</param>
         /// <param name="dueDate">dueDate.</param>
         /// <param name="currency">Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. (required).</param>
@@ -127,12 +127,6 @@ namespace InvoicePDFs.Model
         /// <param name="brandingProfileId">brandingProfileId.</param>
         public DocumentCreateRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, string number = default(string), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), string sourceDocumentId = default(string), string reason = default(string), PostalAddress shipTo = default(PostalAddress), string buyerReference = default(string), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), List<StandardLineItemInput> lineItems = default(List<StandardLineItemInput>), List<LineItemDiscountInput> discounts = default(List<LineItemDiscountInput>), InvoiceShippingInput shipping = default(InvoiceShippingInput), List<InvoiceNoteInput> notes = default(List<InvoiceNoteInput>), List<InvoiceTermInput> terms = default(List<InvoiceTermInput>), List<InvoiceCustomFieldInput> customFields = default(List<InvoiceCustomFieldInput>), InvoicePaymentInput payment = default(InvoicePaymentInput), InvoiceBrandingInput branding = default(InvoiceBrandingInput), string brandingProfileId = default(string))
         {
-            // to ensure "number" is required (not null)
-            if (number == null)
-            {
-                throw new ArgumentNullException("number is a required property for DocumentCreateRequest and cannot be null");
-            }
-            this.Number = number;
             // to ensure "issueDate" is required (not null)
             if (issueDate == null)
             {
@@ -164,6 +158,7 @@ namespace InvoicePDFs.Model
             }
             this.LineItems = lineItems;
             this.DocumentType = documentType;
+            this.Number = number;
             this.DueDate = dueDate;
             this.Locale = locale;
             this.SourceDocumentId = sourceDocumentId;
@@ -183,11 +178,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409.
+        /// Gets or Sets Number
         /// </summary>
-        /// <value>The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409.</value>
-        /// <example>INV-2026-001</example>
-        [DataMember(Name = "number", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "number", EmitDefaultValue = true)]
         public string Number { get; set; }
 
         /// <summary>

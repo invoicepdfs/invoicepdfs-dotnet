@@ -56,7 +56,9 @@ namespace InvoicePDFs.Model
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="completedAt">completedAt.</param>
-        public BatchOut(string id = default(string), BatchStatus status = default(BatchStatus), string operation = default(string), string templateId = default(string), int? templateVersion = default(int?), int totalItems = default(int), int completedItems = default(int), int failedItems = default(int), string createdAt = default(string), string updatedAt = default(string), string completedAt = default(string))
+        /// <param name="downloadUrl">downloadUrl.</param>
+        /// <param name="expiresAt">expiresAt.</param>
+        public BatchOut(string id = default(string), BatchStatus status = default(BatchStatus), string operation = default(string), string templateId = default(string), int? templateVersion = default(int?), int totalItems = default(int), int completedItems = default(int), int failedItems = default(int), string createdAt = default(string), string updatedAt = default(string), string completedAt = default(string), string downloadUrl = default(string), string expiresAt = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -94,6 +96,8 @@ namespace InvoicePDFs.Model
             this.UpdatedAt = updatedAt;
             this.TemplateVersion = templateVersion;
             this.CompletedAt = completedAt;
+            this.DownloadUrl = downloadUrl;
+            this.ExpiresAt = expiresAt;
         }
 
         /// <summary>
@@ -157,6 +161,18 @@ namespace InvoicePDFs.Model
         public string CompletedAt { get; set; }
 
         /// <summary>
+        /// Gets or Sets DownloadUrl
+        /// </summary>
+        [DataMember(Name = "download_url", EmitDefaultValue = true)]
+        public string DownloadUrl { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExpiresAt
+        /// </summary>
+        [DataMember(Name = "expires_at", EmitDefaultValue = true)]
+        public string ExpiresAt { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -175,6 +191,8 @@ namespace InvoicePDFs.Model
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  CompletedAt: ").Append(CompletedAt).Append("\n");
+            sb.Append("  DownloadUrl: ").Append(DownloadUrl).Append("\n");
+            sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
