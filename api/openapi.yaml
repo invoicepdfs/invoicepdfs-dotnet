@@ -1922,13 +1922,13 @@ paths:
       description: |-
         Email a finalized document to its recipients, with its PDF attached.
 
-        Use it once a document is finalized and rendered: the sequence is create,
-        finalize (`finalize_document`), render (`create_document_render`), send.
-        To do all of that in one call, use `issue_document`. A `draft`, `void` or
-        `archived` document is refused with 409. With `attach_pdf` true (the default)
-        the most recent render at the time of this call is attached, and with no
-        render yet the call is refused with 409 `No render exists for this
-        document`; send `attach_pdf: false` to email without one. Recipients are
+        Use it once a document is finalized. To finalize and send in one call, use
+        `issue_document`. A `draft`, `void` or `archived` document is refused with
+        409. With `attach_pdf` true (the default) the final PDF is attached: the
+        newest render made since the document was finalized, or, when there is
+        none (only a draft preview, or no render at all), a fresh one made now,
+        which counts one render against the monthly quota. A draft preview is
+        never emailed. Send `attach_pdf: false` to email without a PDF. Recipients are
         the `to` addresses you pass, not looked up from the customer. This emails
         a real person and cannot be recalled.
 
