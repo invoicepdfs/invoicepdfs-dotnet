@@ -95,6 +95,7 @@ docs/CustomersApi.md
 docs/CustomersListResponse.md
 docs/DeliveriesApi.md
 docs/DeliveriesListResponse.md
+docs/DeliveryEmail.md
 docs/DeliveryOut.md
 docs/DeliveryResponse.md
 docs/DeliverySendRequest.md
@@ -109,6 +110,11 @@ docs/DocumentCreateRequest.md
 docs/DocumentCustomFieldInput.md
 docs/DocumentDiscountInput.md
 docs/DocumentInvoiceDataInput.md
+docs/DocumentIssueOut.md
+docs/DocumentIssuePayee.md
+docs/DocumentIssueRequest.md
+docs/DocumentIssueResponse.md
+docs/DocumentIssueStep.md
 docs/DocumentLineItemInput.md
 docs/DocumentLineItemTaxInput.md
 docs/DocumentOut.md
@@ -380,6 +386,7 @@ src/InvoicePDFs.Test/Model/CustomerPatchTests.cs
 src/InvoicePDFs.Test/Model/CustomerResponseTests.cs
 src/InvoicePDFs.Test/Model/CustomersListResponseTests.cs
 src/InvoicePDFs.Test/Model/DeliveriesListResponseTests.cs
+src/InvoicePDFs.Test/Model/DeliveryEmailTests.cs
 src/InvoicePDFs.Test/Model/DeliveryOutTests.cs
 src/InvoicePDFs.Test/Model/DeliveryResponseTests.cs
 src/InvoicePDFs.Test/Model/DeliverySendRequestTests.cs
@@ -393,6 +400,11 @@ src/InvoicePDFs.Test/Model/DocumentCreateRequestTests.cs
 src/InvoicePDFs.Test/Model/DocumentCustomFieldInputTests.cs
 src/InvoicePDFs.Test/Model/DocumentDiscountInputTests.cs
 src/InvoicePDFs.Test/Model/DocumentInvoiceDataInputTests.cs
+src/InvoicePDFs.Test/Model/DocumentIssueOutTests.cs
+src/InvoicePDFs.Test/Model/DocumentIssuePayeeTests.cs
+src/InvoicePDFs.Test/Model/DocumentIssueRequestTests.cs
+src/InvoicePDFs.Test/Model/DocumentIssueResponseTests.cs
+src/InvoicePDFs.Test/Model/DocumentIssueStepTests.cs
 src/InvoicePDFs.Test/Model/DocumentLineItemInputTests.cs
 src/InvoicePDFs.Test/Model/DocumentLineItemTaxInputTests.cs
 src/InvoicePDFs.Test/Model/DocumentOutTests.cs
@@ -662,6 +674,7 @@ src/InvoicePDFs/Model/CustomerPatch.cs
 src/InvoicePDFs/Model/CustomerResponse.cs
 src/InvoicePDFs/Model/CustomersListResponse.cs
 src/InvoicePDFs/Model/DeliveriesListResponse.cs
+src/InvoicePDFs/Model/DeliveryEmail.cs
 src/InvoicePDFs/Model/DeliveryOut.cs
 src/InvoicePDFs/Model/DeliveryResponse.cs
 src/InvoicePDFs/Model/DeliverySendRequest.cs
@@ -675,6 +688,11 @@ src/InvoicePDFs/Model/DocumentCreateRequest.cs
 src/InvoicePDFs/Model/DocumentCustomFieldInput.cs
 src/InvoicePDFs/Model/DocumentDiscountInput.cs
 src/InvoicePDFs/Model/DocumentInvoiceDataInput.cs
+src/InvoicePDFs/Model/DocumentIssueOut.cs
+src/InvoicePDFs/Model/DocumentIssuePayee.cs
+src/InvoicePDFs/Model/DocumentIssueRequest.cs
+src/InvoicePDFs/Model/DocumentIssueResponse.cs
+src/InvoicePDFs/Model/DocumentIssueStep.cs
 src/InvoicePDFs/Model/DocumentLineItemInput.cs
 src/InvoicePDFs/Model/DocumentLineItemTaxInput.cs
 src/InvoicePDFs/Model/DocumentOut.cs

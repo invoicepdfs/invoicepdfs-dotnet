@@ -92,7 +92,7 @@ paths:
       summary: Get Current User
       tags:
       - auth
-      x-visibility: internal
+      x-visibility: public
     patch:
       description: Update the authenticated account's name or email.
       operationId: update_current_user
@@ -1924,11 +1924,13 @@ paths:
 
         Use it once a document is finalized and rendered: the sequence is create,
         finalize (`finalize_document`), render (`create_document_render`), send.
-        A `draft` is refused with 409. With `attach_pdf` true (the default) the most
-        recent render is attached, and with no render yet the call is refused with
-        409 `No render exists for this document`; send `attach_pdf: false` to email
-        without one. Recipients are the `to` addresses you pass, not looked up from
-        the customer. This emails a real person and cannot be recalled.
+        To do all of that in one call, use `issue_document`. A `draft`, `void` or
+        `archived` document is refused with 409. With `attach_pdf` true (the default)
+        the most recent render at the time of this call is attached, and with no
+        render yet the call is refused with 409 `No render exists for this
+        document`; send `attach_pdf: false` to email without one. Recipients are
+        the `to` addresses you pass, not looked up from the customer. This emails
+        a real person and cannot be recalled.
 
         Returns 202 with `data`, the delivery in `queued`: the mail goes out in the
         background and is retried on a transient failure. Check the outcome later
@@ -1966,6 +1968,84 @@ paths:
       security:
       - HTTPBearer: []
       summary: Send Document
+      tags:
+      - documents
+      x-visibility: public
+  /api/v1/documents/{document_id}/issue:
+    post:
+      description: |-
+        Finalize, render and email a document in one call, and mark it sent.
+
+        The one-step way to issue an invoice; the separate steps are
+        `finalize_document`, `create_document_render`, `send_document` and
+        `mark_sent`. Takes a `draft` or `finalized` document. `email` is
+        required: pass the recipients (`to`, optional `cc`, `bcc`, `subject`,
+        `message`) to email it, or `null` to finalize and render only. Recipients
+        are not looked up from the customer. Emailing reaches a real person and
+        cannot be recalled.
+
+        All of it happens or none of it does: if the render fails (a Factur-X that
+        breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF
+        is rendered every time and counts one render against the monthly quota, and
+        the email attaches exactly that PDF. Document types with no sent state
+        (credit note, quote, receipt, purchase order, delivery note) are emailed
+        but not marked sent; `steps` says what was done and what was skipped.
+
+        Refused with 409 for a document already sent (use `send_document` to email
+        it again), already emailed, paid, void or archived, one whose number is a
+        copy's placeholder (`-COPY`), or one another request is issuing right now.
+        Send an `Idempotency-Key` to retry safely: the same key replays the first
+        answer rather than emailing twice.
+
+        Returns `data`: the `document` as it now stands, the `render` with its
+        signed `download_url`, the queued `delivery` (or null), `emailed`, the
+        `payee` the PDF tells the customer to pay, and `steps`. Read `payee` and
+        the recipients back to whoever asked for this before relying on it.
+      operationId: issue_document
+      parameters:
+      - description: "The document's `id`, as returned when it was created or listed."
+        explode: false
+        in: path
+        name: document_id
+        required: true
+        schema:
+          title: Document Id
+          type: string
+        style: simple
+      - description: "Any unique string you choose, such as a UUID. Retrying with\
+          \ the same key and the same body within 24 hours returns the first response\
+          \ instead of doing the work again; the same key with a different body is\
+          \ refused with 409. Omit it to send without that protection."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentIssueRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentIssueResponse'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+          description: Validation Error
+      security:
+      - HTTPBearer: []
+      summary: Issue Document
       tags:
       - documents
       x-visibility: public
@@ -4342,7 +4422,7 @@ paths:
       summary: List Logs
       tags:
       - logs
-      x-visibility: internal
+      x-visibility: public
   /api/v1/numbering-sequences:
     get:
       description: |-
@@ -4856,7 +4936,7 @@ paths:
       summary: List Jobs
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
   /api/v1/jobs/{job_id}:
     get:
       description: One job's status and progress.
@@ -4889,10 +4969,14 @@ paths:
       summary: Get Job
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
   /api/v1/jobs/{job_id}/cancel:
     post:
-      description: Stop a job that has not finished.
+      description: |-
+        Stop a job that has not finished, and the work it tracks.
+
+        For a batch job this cancels the batch: items not yet started are cancelled,
+        and an item already rendering completes. `409` once the job has finished.
       operationId: cancel_job
       parameters:
       - description: "The job's `id`, as returned when the job was started."
@@ -4922,13 +5006,21 @@ paths:
       summary: Cancel Job
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
   /api/v1/jobs/{job_id}/retry:
     post:
       description: |-
-        Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.
+        Run again the items of a batch job that did not complete.
 
-        `409` from any other status.
+        Items that completed keep their render and are not charged again; failed and
+        cancelled items return to the queue, and the job to `queued`. Works on a
+        `failed`, `cancelled` or `completed` job with failed items, and is admitted
+        against the monthly quota like a new batch of that size (`429` if it does
+        not fit).
+
+        `409` while the batch is still queued or running, while a cancelled batch is
+        still finishing its current item, when every item completed, or for a job
+        with no batch behind it (an import), which has nothing of its own to rerun.
       operationId: retry_job
       parameters:
       - description: "The job's `id`, as returned when the job was started."
@@ -4958,7 +5050,7 @@ paths:
       summary: Retry Job
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
   /api/v1/imports:
     post:
       description: |-
@@ -8923,6 +9015,55 @@ components:
       - data
       title: DeliveriesListResponse
       type: object
+    DeliveryEmail:
+      description: |-
+        Who an email goes to and what it says. `send_document` and
+        `issue_document` both take it, so both are held to the same limits.
+      example:
+        cc: []
+        bcc: []
+        subject: subject
+        to:
+        - client@example.com
+        message: message
+      properties:
+        to:
+          description: "Recipient email addresses. Not taken from the customer record,\
+            \ so pass the customer's email here. `to`, `cc` and `bcc` together hold\
+            \ at most 10 addresses."
+          example:
+          - client@example.com
+          items:
+            type: string
+          minItems: 1
+          title: To
+          type: array
+        cc:
+          description: Addresses to copy.
+          example: []
+          items:
+            type: string
+          title: Cc
+          type: array
+        bcc:
+          description: Addresses to copy unseen.
+          example: []
+          items:
+            type: string
+          title: Bcc
+          type: array
+        subject:
+          maxLength: 200
+          nullable: true
+          type: string
+        message:
+          maxLength: 5000
+          nullable: true
+          type: string
+      required:
+      - to
+      title: DeliveryEmail
+      type: object
     DeliveryOut:
       example:
         cc:
@@ -10144,6 +10285,391 @@ components:
       - line_items
       - seller
       title: DocumentInvoiceDataInput
+      type: object
+    DocumentIssueOut:
+      example:
+        payee:
+          account_number: account_number
+          payment_url: payment_url
+          account_name: account_name
+          iban: iban
+          bank_name: bank_name
+          routing_number: routing_number
+          swift: swift
+        delivery:
+          cc:
+          - cc
+          - cc
+          sent_at: sent_at
+          bcc:
+          - bcc
+          - bcc
+          subject: subject
+          invoice_id: invoice_id
+          attach_pdf: true
+          created_at: created_at
+          id: id
+          to:
+          - to
+          - to
+          message: message
+          status: queued
+        emailed: true
+        document:
+          finalized_at: finalized_at
+          reason: reason
+          data:
+            key: ""
+          due_date: 2000-01-23
+          created_at: created_at
+          totals:
+            document_discount_total:
+              amount: amount
+              currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
+            discount_total:
+              amount: amount
+              currency: currency
+            total:
+              amount: amount
+              currency: currency
+            tax_total:
+              amount: amount
+              currency: currency
+            shipping_total:
+              amount: amount
+              currency: currency
+            totals_drift:
+              amount: amount
+              currency: currency
+            subtotal:
+              amount: amount
+              currency: currency
+            recomputed_total:
+              amount: amount
+              currency: currency
+          locale: locale
+          business_profile_id: business_profile_id
+          number: number
+          issue_date: 2000-01-23
+          updated_at: updated_at
+          currency: currency
+          id: id
+          customer_id: customer_id
+          source_document_id: source_document_id
+          document_type: invoice
+          status: draft
+        render:
+          calculation:
+            document_discount_total:
+              amount: amount
+              currency: currency
+            discount_total:
+              amount: amount
+              currency: currency
+            total:
+              amount: amount
+              currency: currency
+            tax_total:
+              amount: amount
+              currency: currency
+            shipping_total:
+              amount: amount
+              currency: currency
+            subtotal:
+              amount: amount
+              currency: currency
+          template_version: 0
+          expires_at: expires_at
+          compliance:
+            advisories:
+            - severity: fatal
+              path: "lines[1].unit_code"
+              ruleset: semantic
+              rule: BT-130
+              message: A coded unit is required.
+            - severity: fatal
+              path: "lines[1].unit_code"
+              ruleset: semantic
+              rule: BT-130
+              message: A coded unit is required.
+            fully_checked: true
+            ruleset_version: en16931-1.3.16
+            profile: factur_x_en16931
+          failure:
+            code: compliance_failed
+            details:
+              key: ""
+            message: message
+          format: pdf
+          download_url: download_url
+          created_at: created_at
+          template_id: template_id
+          id: id
+          status: queued
+          document_type: invoice
+        steps:
+        - reason: reason
+          step: finalize
+          outcome: done
+        - reason: reason
+          step: finalize
+          outcome: done
+      properties:
+        document:
+          $ref: '#/components/schemas/DocumentOut'
+        render:
+          $ref: '#/components/schemas/RenderOut'
+        delivery:
+          $ref: '#/components/schemas/DeliveryOut'
+        emailed:
+          description: True only when an email was queued by this call.
+          title: Emailed
+          type: boolean
+        payee:
+          $ref: '#/components/schemas/DocumentIssuePayee'
+        steps:
+          items:
+            $ref: '#/components/schemas/DocumentIssueStep'
+          title: Steps
+          type: array
+      required:
+      - document
+      - emailed
+      - render
+      - steps
+      title: DocumentIssueOut
+      type: object
+    DocumentIssuePayee:
+      description: |-
+        The account the PDF tells the customer to pay: the document's own payment
+        account if it states one, otherwise the business profile's.
+      example:
+        account_number: account_number
+        payment_url: payment_url
+        account_name: account_name
+        iban: iban
+        bank_name: bank_name
+        routing_number: routing_number
+        swift: swift
+      properties:
+        account_name:
+          nullable: true
+          type: string
+        bank_name:
+          nullable: true
+          type: string
+        iban:
+          nullable: true
+          type: string
+        account_number:
+          nullable: true
+          type: string
+        routing_number:
+          nullable: true
+          type: string
+        swift:
+          nullable: true
+          type: string
+        payment_url:
+          nullable: true
+          type: string
+      title: DocumentIssuePayee
+      type: object
+    DocumentIssueRequest:
+      description: "Finalize, render and (if `email` is given) email a document, in\
+        \ one call."
+      example:
+        render:
+          template_version: 1
+          format: pdf
+          template_id: tpl_modern
+          expires_in: 364564
+          page_size: LETTER
+        email:
+          cc: []
+          bcc: []
+          subject: subject
+          to:
+          - client@example.com
+          message: message
+      properties:
+        email:
+          $ref: '#/components/schemas/DeliveryEmail'
+        render:
+          $ref: '#/components/schemas/DocumentRenderOptions'
+      required:
+      - email
+      title: DocumentIssueRequest
+      type: object
+    DocumentIssueResponse:
+      example:
+        data:
+          payee:
+            account_number: account_number
+            payment_url: payment_url
+            account_name: account_name
+            iban: iban
+            bank_name: bank_name
+            routing_number: routing_number
+            swift: swift
+          delivery:
+            cc:
+            - cc
+            - cc
+            sent_at: sent_at
+            bcc:
+            - bcc
+            - bcc
+            subject: subject
+            invoice_id: invoice_id
+            attach_pdf: true
+            created_at: created_at
+            id: id
+            to:
+            - to
+            - to
+            message: message
+            status: queued
+          emailed: true
+          document:
+            finalized_at: finalized_at
+            reason: reason
+            data:
+              key: ""
+            due_date: 2000-01-23
+            created_at: created_at
+            totals:
+              document_discount_total:
+                amount: amount
+                currency: currency
+              gross_subtotal:
+                amount: amount
+                currency: currency
+              discount_total:
+                amount: amount
+                currency: currency
+              total:
+                amount: amount
+                currency: currency
+              tax_total:
+                amount: amount
+                currency: currency
+              shipping_total:
+                amount: amount
+                currency: currency
+              totals_drift:
+                amount: amount
+                currency: currency
+              subtotal:
+                amount: amount
+                currency: currency
+              recomputed_total:
+                amount: amount
+                currency: currency
+            locale: locale
+            business_profile_id: business_profile_id
+            number: number
+            issue_date: 2000-01-23
+            updated_at: updated_at
+            currency: currency
+            id: id
+            customer_id: customer_id
+            source_document_id: source_document_id
+            document_type: invoice
+            status: draft
+          render:
+            calculation:
+              document_discount_total:
+                amount: amount
+                currency: currency
+              discount_total:
+                amount: amount
+                currency: currency
+              total:
+                amount: amount
+                currency: currency
+              tax_total:
+                amount: amount
+                currency: currency
+              shipping_total:
+                amount: amount
+                currency: currency
+              subtotal:
+                amount: amount
+                currency: currency
+            template_version: 0
+            expires_at: expires_at
+            compliance:
+              advisories:
+              - severity: fatal
+                path: "lines[1].unit_code"
+                ruleset: semantic
+                rule: BT-130
+                message: A coded unit is required.
+              - severity: fatal
+                path: "lines[1].unit_code"
+                ruleset: semantic
+                rule: BT-130
+                message: A coded unit is required.
+              fully_checked: true
+              ruleset_version: en16931-1.3.16
+              profile: factur_x_en16931
+            failure:
+              code: compliance_failed
+              details:
+                key: ""
+              message: message
+            format: pdf
+            download_url: download_url
+            created_at: created_at
+            template_id: template_id
+            id: id
+            status: queued
+            document_type: invoice
+          steps:
+          - reason: reason
+            step: finalize
+            outcome: done
+          - reason: reason
+            step: finalize
+            outcome: done
+      properties:
+        data:
+          $ref: '#/components/schemas/DocumentIssueOut'
+      required:
+      - data
+      title: DocumentIssueResponse
+      type: object
+    DocumentIssueStep:
+      example:
+        reason: reason
+        step: finalize
+        outcome: done
+      properties:
+        step:
+          enum:
+          - finalize
+          - render
+          - email
+          - mark_sent
+          title: Step
+          type: string
+        outcome:
+          enum:
+          - done
+          - skipped
+          title: Outcome
+          type: string
+        reason:
+          nullable: true
+          type: string
+      required:
+      - outcome
+      - step
+      title: DocumentIssueStep
       type: object
     DocumentLineItemInput:
       example:
@@ -15558,7 +16084,5 @@ components:
 x-internal-tags:
 - auth
 - billing
-- jobs
-- logs
 - workspaces
 

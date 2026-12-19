@@ -12,6 +12,7 @@ All URIs are relative to *http://localhost*
 | [**DuplicateDocument**](DocumentsApi.md#duplicatedocument) | **POST** /api/v1/documents/{document_id}/duplicate | Duplicate Document |
 | [**FinalizeDocument**](DocumentsApi.md#finalizedocument) | **POST** /api/v1/documents/{document_id}/finalize | Finalize Document |
 | [**GetDocument**](DocumentsApi.md#getdocument) | **GET** /api/v1/documents/{document_id} | Get Document |
+| [**IssueDocument**](DocumentsApi.md#issuedocument) | **POST** /api/v1/documents/{document_id}/issue | Issue Document |
 | [**ListDocumentDeliveries**](DocumentsApi.md#listdocumentdeliveries) | **GET** /api/v1/documents/{document_id}/deliveries | List Document Deliveries |
 | [**ListDocuments**](DocumentsApi.md#listdocuments) | **GET** /api/v1/documents | List Documents |
 | [**MarkPaid**](DocumentsApi.md#markpaid) | **POST** /api/v1/documents/{document_id}/mark-paid | Mark Paid |
@@ -791,6 +792,105 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="issuedocument"></a>
+# **IssueDocument**
+> DocumentIssueResponse IssueDocument (string documentId, DocumentIssueRequest documentIssueRequest, string? idempotencyKey = null)
+
+Issue Document
+
+Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are `finalize_document`, `create_document_render`, `send_document` and `mark_sent`. Takes a `draft` or `finalized` document. `email` is required: pass the recipients (`to`, optional `cc`, `bcc`, `subject`, `message`) to email it, or `null` to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; `steps` says what was done and what was skipped.  Refused with 409 for a document already sent (use `send_document` to email it again), already emailed, paid, void or archived, one whose number is a copy's placeholder (`-COPY`), or one another request is issuing right now. Send an `Idempotency-Key` to retry safely: the same key replays the first answer rather than emailing twice.  Returns `data`: the `document` as it now stands, the `render` with its signed `download_url`, the queued `delivery` (or null), `emailed`, the `payee` the PDF tells the customer to pay, and `steps`. Read `payee` and the recipients back to whoever asked for this before relying on it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using InvoicePDFs.Api;
+using InvoicePDFs.Client;
+using InvoicePDFs.Model;
+
+namespace Example
+{
+    public class IssueDocumentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "http://localhost";
+            // Configure Bearer token for authorization: HTTPBearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new DocumentsApi(config);
+            var documentId = "documentId_example";  // string | The document's `id`, as returned when it was created or listed.
+            var documentIssueRequest = new DocumentIssueRequest(); // DocumentIssueRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional) 
+
+            try
+            {
+                // Issue Document
+                DocumentIssueResponse result = apiInstance.IssueDocument(documentId, documentIssueRequest, idempotencyKey);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DocumentsApi.IssueDocument: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the IssueDocumentWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Issue Document
+    ApiResponse<DocumentIssueResponse> response = apiInstance.IssueDocumentWithHttpInfo(documentId, documentIssueRequest, idempotencyKey);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling DocumentsApi.IssueDocumentWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **documentIssueRequest** | [**DocumentIssueRequest**](DocumentIssueRequest.md) |  |  |
+| **idempotencyKey** | **string?** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional]  |
+
+### Return type
+
+[**DocumentIssueResponse**](DocumentIssueResponse.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="listdocumentdeliveries"></a>
 # **ListDocumentDeliveries**
 > DeliveriesListResponse ListDocumentDeliveries (string documentId, int? limit = null, string? cursor = null)
@@ -1475,7 +1575,7 @@ catch (ApiException e)
 
 Send Document
 
-Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
+Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. To do all of that in one call, use `issue_document`. A `draft`, `void` or `archived` document is refused with 409. With `attach_pdf` true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
 
 ### Example
 ```csharp

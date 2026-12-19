@@ -154,6 +154,20 @@ namespace InvoicePDFs.Test.Api
         }
 
         /// <summary>
+        /// Test IssueDocument
+        /// </summary>
+        [Fact]
+        public void IssueDocumentTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string documentId = null;
+            //DocumentIssueRequest documentIssueRequest = null;
+            //string? idempotencyKey = null;
+            //var response = instance.IssueDocument(documentId, documentIssueRequest, idempotencyKey);
+            //Assert.IsType<DocumentIssueResponse>(response);
+        }
+
+        /// <summary>
         /// Test ListDocumentDeliveries
         /// </summary>
         [Fact]
