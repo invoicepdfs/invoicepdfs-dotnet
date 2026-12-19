@@ -114,7 +114,7 @@ catch (ApiException e)
 
 Create Recurring Invoice
 
-Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `recurring_transition`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
+Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `pause_recurring_invoice`, `resume_recurring_invoice` or `cancel_recurring_invoice`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
 ### Example
 ```csharp

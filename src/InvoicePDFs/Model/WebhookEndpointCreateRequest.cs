@@ -41,7 +41,7 @@ namespace InvoicePDFs.Model
         /// </summary>
         /// <param name="url">A public https:// URL. Private and local addresses are refused. (required).</param>
         /// <param name="description">description.</param>
-        /// <param name="events">events (required).</param>
+        /// <param name="events">Event types to deliver here, each matched exactly against an event&#39;s &#x60;type&#x60;, or &#x60;*&#x60; for every event. Names are not checked; the types sent are &#x60;document.created&#x60;, &#x60;document.finalize&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.void&#x60;, &#x60;document.archive&#x60;, &#x60;document.restore&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60; and &#x60;recurring_invoice.invoice_generated&#x60;. (required).</param>
         public WebhookEndpointCreateRequest(string url = default(string), string description = default(string), List<string> events = default(List<string>))
         {
             // to ensure "url" is required (not null)
@@ -74,9 +74,10 @@ namespace InvoicePDFs.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// Gets or Sets Events
+        /// Event types to deliver here, each matched exactly against an event&#39;s &#x60;type&#x60;, or &#x60;*&#x60; for every event. Names are not checked; the types sent are &#x60;document.created&#x60;, &#x60;document.finalize&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.void&#x60;, &#x60;document.archive&#x60;, &#x60;document.restore&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60; and &#x60;recurring_invoice.invoice_generated&#x60;.
         /// </summary>
-        /// <example>[&quot;invoice.created&quot;,&quot;invoice.paid&quot;]</example>
+        /// <value>Event types to deliver here, each matched exactly against an event&#39;s &#x60;type&#x60;, or &#x60;*&#x60; for every event. Names are not checked; the types sent are &#x60;document.created&#x60;, &#x60;document.finalize&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.void&#x60;, &#x60;document.archive&#x60;, &#x60;document.restore&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60; and &#x60;recurring_invoice.invoice_generated&#x60;.</value>
+        /// <example>[&quot;document.created&quot;,&quot;document.paid&quot;]</example>
         [DataMember(Name = "events", IsRequired = true, EmitDefaultValue = true)]
         public List<string> Events { get; set; }
 

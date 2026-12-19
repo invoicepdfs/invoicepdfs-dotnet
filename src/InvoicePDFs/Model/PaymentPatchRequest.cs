@@ -34,8 +34,8 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PaymentPatchRequest" /> class.
         /// </summary>
-        /// <param name="amount">amount.</param>
-        /// <param name="paidAt">paidAt.</param>
+        /// <param name="amount">The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent..</param>
+        /// <param name="paidAt">When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted..</param>
         /// <param name="method">method.</param>
         /// <param name="reference">reference.</param>
         /// <param name="notes">notes.</param>
@@ -49,14 +49,16 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Amount
+        /// The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent.
         /// </summary>
+        /// <value>The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent.</value>
         [DataMember(Name = "amount", EmitDefaultValue = false)]
         public string Amount { get; set; }
 
         /// <summary>
-        /// Gets or Sets PaidAt
+        /// When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
         /// </summary>
+        /// <value>When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.</value>
         [DataMember(Name = "paid_at", EmitDefaultValue = false)]
         public DateTime PaidAt { get; set; }
 

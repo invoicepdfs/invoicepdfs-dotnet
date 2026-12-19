@@ -39,9 +39,9 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TaxRateCreateRequest" /> class.
         /// </summary>
-        /// <param name="name">name (required).</param>
-        /// <param name="rate">rate (required).</param>
-        /// <param name="inclusive">inclusive (default to false).</param>
+        /// <param name="name">The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;. (required).</param>
+        /// <param name="rate">The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead. (required).</param>
+        /// <param name="inclusive">Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself. (default to false).</param>
         /// <param name="jurisdiction">jurisdiction.</param>
         /// <param name="category">category.</param>
         public TaxRateCreateRequest(string name = default(string), string rate = default(string), bool inclusive = false, string jurisdiction = default(string), TaxCategory category = default(TaxCategory))
@@ -64,22 +64,25 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;.
         /// </summary>
+        /// <value>The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;.</value>
         /// <example>California sales tax</example>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or Sets Rate
+        /// The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.
         /// </summary>
+        /// <value>The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.</value>
         /// <example>8.375</example>
         [DataMember(Name = "rate", IsRequired = true, EmitDefaultValue = true)]
         public string Rate { get; set; }
 
         /// <summary>
-        /// Gets or Sets Inclusive
+        /// Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
         /// </summary>
+        /// <value>Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.</value>
         [DataMember(Name = "inclusive", EmitDefaultValue = true)]
         public bool Inclusive { get; set; }
 

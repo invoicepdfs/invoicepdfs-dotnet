@@ -34,12 +34,12 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RecurringInvoicePatchRequest" /> class.
         /// </summary>
-        /// <param name="frequency">frequency.</param>
-        /// <param name="interval">interval.</param>
+        /// <param name="frequency">How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. The occurrence already scheduled is not moved; the new rhythm counts from it..</param>
+        /// <param name="interval">Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Counts from the occurrence already scheduled, which is not moved..</param>
         /// <param name="endDate">endDate.</param>
         /// <param name="maxOccurrences">maxOccurrences.</param>
         /// <param name="numberingSequenceId">numberingSequenceId.</param>
-        /// <param name="autoFinalize">autoFinalize.</param>
+        /// <param name="autoFinalize">true creates each generated invoice as &#x60;finalized&#x60; rather than &#x60;draft&#x60;. Nothing is emailed either way..</param>
         /// <param name="invoiceTemplate">invoiceTemplate.</param>
         public RecurringInvoicePatchRequest(string frequency = default(string), int interval = default(int), DateOnly endDate = default(DateOnly), int? maxOccurrences = default(int?), string numberingSequenceId = default(string), bool autoFinalize = default(bool), InvoiceDraftRequest invoiceTemplate = default(InvoiceDraftRequest))
         {
@@ -53,14 +53,16 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Frequency
+        /// How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. The occurrence already scheduled is not moved; the new rhythm counts from it.
         /// </summary>
+        /// <value>How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. The occurrence already scheduled is not moved; the new rhythm counts from it.</value>
         [DataMember(Name = "frequency", EmitDefaultValue = false)]
         public string Frequency { get; set; }
 
         /// <summary>
-        /// Gets or Sets Interval
+        /// Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Counts from the occurrence already scheduled, which is not moved.
         /// </summary>
+        /// <value>Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Counts from the occurrence already scheduled, which is not moved.</value>
         [DataMember(Name = "interval", EmitDefaultValue = false)]
         public int Interval { get; set; }
 
@@ -83,8 +85,9 @@ namespace InvoicePDFs.Model
         public string NumberingSequenceId { get; set; }
 
         /// <summary>
-        /// Gets or Sets AutoFinalize
+        /// true creates each generated invoice as &#x60;finalized&#x60; rather than &#x60;draft&#x60;. Nothing is emailed either way.
         /// </summary>
+        /// <value>true creates each generated invoice as &#x60;finalized&#x60; rather than &#x60;draft&#x60;. Nothing is emailed either way.</value>
         [DataMember(Name = "auto_finalize", EmitDefaultValue = true)]
         public bool AutoFinalize { get; set; }
 

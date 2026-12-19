@@ -34,11 +34,11 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TaxRatePatchRequest" /> class.
         /// </summary>
-        /// <param name="name">name.</param>
-        /// <param name="rate">rate.</param>
-        /// <param name="inclusive">inclusive.</param>
+        /// <param name="name">The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;..</param>
+        /// <param name="rate">The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead..</param>
+        /// <param name="inclusive">Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself..</param>
         /// <param name="jurisdiction">jurisdiction.</param>
-        /// <param name="isActive">isActive.</param>
+        /// <param name="isActive">false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected..</param>
         /// <param name="category">category.</param>
         public TaxRatePatchRequest(string name = default(string), string rate = default(string), bool inclusive = default(bool), string jurisdiction = default(string), bool isActive = default(bool), TaxCategory category = default(TaxCategory))
         {
@@ -51,20 +51,23 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;.
         /// </summary>
+        /// <value>The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;.</value>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or Sets Rate
+        /// The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.
         /// </summary>
+        /// <value>The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.</value>
         [DataMember(Name = "rate", EmitDefaultValue = false)]
         public string Rate { get; set; }
 
         /// <summary>
-        /// Gets or Sets Inclusive
+        /// Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
         /// </summary>
+        /// <value>Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.</value>
         [DataMember(Name = "inclusive", EmitDefaultValue = true)]
         public bool Inclusive { get; set; }
 
@@ -75,8 +78,9 @@ namespace InvoicePDFs.Model
         public string Jurisdiction { get; set; }
 
         /// <summary>
-        /// Gets or Sets IsActive
+        /// false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.
         /// </summary>
+        /// <value>false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.</value>
         [DataMember(Name = "is_active", EmitDefaultValue = true)]
         public bool IsActive { get; set; }
 

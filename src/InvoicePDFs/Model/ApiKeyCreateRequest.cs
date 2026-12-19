@@ -34,7 +34,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiKeyCreateRequest" /> class.
         /// </summary>
-        /// <param name="name">name (default to &quot;default&quot;).</param>
+        /// <param name="name">A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to &#x60;default&#x60;. (default to &quot;default&quot;).</param>
         public ApiKeyCreateRequest(string name = @"default")
         {
             // use default value if no "name" provided
@@ -42,8 +42,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to &#x60;default&#x60;.
         /// </summary>
+        /// <value>A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to &#x60;default&#x60;.</value>
         /// <example>production</example>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }

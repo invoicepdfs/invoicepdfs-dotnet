@@ -32,8 +32,9 @@ namespace InvoicePDFs.Model
     public partial class NumberingSequencePatchRequest : IValidatableObject
     {
         /// <summary>
-        /// Defines Reset
+        /// When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
         /// </summary>
+        /// <value>When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum ResetEnum
         {
@@ -58,19 +59,20 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// Gets or Sets Reset
+        /// When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
         /// </summary>
+        /// <value>When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.</value>
         [DataMember(Name = "reset", EmitDefaultValue = false)]
         public ResetEnum? Reset { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="NumberingSequencePatchRequest" /> class.
         /// </summary>
-        /// <param name="name">name.</param>
-        /// <param name="prefix">prefix.</param>
-        /// <param name="datePattern">datePattern.</param>
-        /// <param name="padding">padding.</param>
-        /// <param name="nextNumber">nextNumber.</param>
-        /// <param name="reset">reset.</param>
+        /// <param name="name">A label for the sequence, shown when sequences are listed; it is not part of the numbers..</param>
+        /// <param name="prefix">Text at the start of every number, before the date part and counter, such as &#x60;INV-&#x60;..</param>
+        /// <param name="datePattern">Text between the prefix and the counter, in which &#x60;{YYYY}&#x60;, &#x60;{YY}&#x60; and &#x60;{MM}&#x60; (braces optional) become the UTC year or month the number is issued in; empty for no date part..</param>
+        /// <param name="padding">The counter&#39;s minimum number of digits, padded with leading zeros: 5 prints 13 as &#x60;00013&#x60;..</param>
+        /// <param name="nextNumber">The counter the next number uses; moving it backwards can reissue a number already used. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence that has not yet issued a number in the current period still restarts at 1 when it does..</param>
+        /// <param name="reset">When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month..</param>
         public NumberingSequencePatchRequest(string name = default(string), string prefix = default(string), string datePattern = default(string), int padding = default(int), int nextNumber = default(int), ResetEnum? reset = default(ResetEnum?))
         {
             this.Name = name;
@@ -82,32 +84,37 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// A label for the sequence, shown when sequences are listed; it is not part of the numbers.
         /// </summary>
+        /// <value>A label for the sequence, shown when sequences are listed; it is not part of the numbers.</value>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or Sets Prefix
+        /// Text at the start of every number, before the date part and counter, such as &#x60;INV-&#x60;.
         /// </summary>
+        /// <value>Text at the start of every number, before the date part and counter, such as &#x60;INV-&#x60;.</value>
         [DataMember(Name = "prefix", EmitDefaultValue = false)]
         public string Prefix { get; set; }
 
         /// <summary>
-        /// Gets or Sets DatePattern
+        /// Text between the prefix and the counter, in which &#x60;{YYYY}&#x60;, &#x60;{YY}&#x60; and &#x60;{MM}&#x60; (braces optional) become the UTC year or month the number is issued in; empty for no date part.
         /// </summary>
+        /// <value>Text between the prefix and the counter, in which &#x60;{YYYY}&#x60;, &#x60;{YY}&#x60; and &#x60;{MM}&#x60; (braces optional) become the UTC year or month the number is issued in; empty for no date part.</value>
         [DataMember(Name = "date_pattern", EmitDefaultValue = false)]
         public string DatePattern { get; set; }
 
         /// <summary>
-        /// Gets or Sets Padding
+        /// The counter&#39;s minimum number of digits, padded with leading zeros: 5 prints 13 as &#x60;00013&#x60;.
         /// </summary>
+        /// <value>The counter&#39;s minimum number of digits, padded with leading zeros: 5 prints 13 as &#x60;00013&#x60;.</value>
         [DataMember(Name = "padding", EmitDefaultValue = false)]
         public int Padding { get; set; }
 
         /// <summary>
-        /// Gets or Sets NextNumber
+        /// The counter the next number uses; moving it backwards can reissue a number already used. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence that has not yet issued a number in the current period still restarts at 1 when it does.
         /// </summary>
+        /// <value>The counter the next number uses; moving it backwards can reissue a number already used. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence that has not yet issued a number in the current period still restarts at 1 when it does.</value>
         [DataMember(Name = "next_number", EmitDefaultValue = false)]
         public int NextNumber { get; set; }
 

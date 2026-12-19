@@ -32,8 +32,9 @@ namespace InvoicePDFs.Model
     public partial class BatchCreateRequest : IValidatableObject
     {
         /// <summary>
-        /// Defines Operation
+        /// What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.
         /// </summary>
+        /// <value>What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum OperationEnum
         {
@@ -46,8 +47,9 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// Gets or Sets Operation
+        /// What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.
         /// </summary>
+        /// <value>What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.</value>
         [DataMember(Name = "operation", EmitDefaultValue = false)]
         public OperationEnum? Operation { get; set; }
         /// <summary>
@@ -58,9 +60,9 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BatchCreateRequest" /> class.
         /// </summary>
-        /// <param name="operation">operation (default to OperationEnum.Render).</param>
-        /// <param name="items">items (required).</param>
-        /// <param name="templateId">templateId (default to &quot;tpl_modern&quot;).</param>
+        /// <param name="operation">What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item. (default to OperationEnum.Render).</param>
+        /// <param name="items">The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch&#39;s ZIP, named after its &#x60;external_id&#x60;, or its item id when it has none. (required).</param>
+        /// <param name="templateId">The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch. (default to &quot;tpl_modern&quot;).</param>
         /// <param name="templateVersion">templateVersion.</param>
         /// <param name="output">output.</param>
         public BatchCreateRequest(OperationEnum? operation = OperationEnum.Render, List<BatchItemInput> items = default(List<BatchItemInput>), string templateId = @"tpl_modern", int? templateVersion = default(int?), BatchOutputOptions output = default(BatchOutputOptions))
@@ -79,14 +81,16 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Items
+        /// The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch&#39;s ZIP, named after its &#x60;external_id&#x60;, or its item id when it has none.
         /// </summary>
+        /// <value>The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch&#39;s ZIP, named after its &#x60;external_id&#x60;, or its item id when it has none.</value>
         [DataMember(Name = "items", IsRequired = true, EmitDefaultValue = true)]
         public List<BatchItemInput> Items { get; set; }
 
         /// <summary>
-        /// Gets or Sets TemplateId
+        /// The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch.
         /// </summary>
+        /// <value>The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch.</value>
         [DataMember(Name = "template_id", EmitDefaultValue = false)]
         public string TemplateId { get; set; }
 

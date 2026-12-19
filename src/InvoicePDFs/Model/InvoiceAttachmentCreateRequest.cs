@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="InvoiceAttachmentCreateRequest" /> class.
         /// </summary>
-        /// <param name="fileId">fileId (required).</param>
+        /// <param name="fileId">The &#x60;id&#x60; of a file already uploaded to this account (starts &#x60;fil_&#x60;). The attachment is a record kept with the document; the file is not added to its PDF or to emails. (required).</param>
         /// <param name="label">label.</param>
         public InvoiceAttachmentCreateRequest(string fileId = default(string), string label = default(string))
         {
@@ -53,8 +53,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets FileId
+        /// The &#x60;id&#x60; of a file already uploaded to this account (starts &#x60;fil_&#x60;). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
         /// </summary>
+        /// <value>The &#x60;id&#x60; of a file already uploaded to this account (starts &#x60;fil_&#x60;). The attachment is a record kept with the document; the file is not added to its PDF or to emails.</value>
         /// <example>fil_01ABC</example>
         [DataMember(Name = "file_id", IsRequired = true, EmitDefaultValue = true)]
         public string FileId { get; set; }

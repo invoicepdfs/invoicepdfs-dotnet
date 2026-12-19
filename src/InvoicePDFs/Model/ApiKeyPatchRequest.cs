@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiKeyPatchRequest" /> class.
         /// </summary>
-        /// <param name="name">name (required).</param>
+        /// <param name="name">The key&#39;s new label, up to 128 characters. The key itself is unchanged and keeps working. (required).</param>
         public ApiKeyPatchRequest(string name = default(string))
         {
             // to ensure "name" is required (not null)
@@ -51,8 +51,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// The key&#39;s new label, up to 128 characters. The key itself is unchanged and keeps working.
         /// </summary>
+        /// <value>The key&#39;s new label, up to 128 characters. The key itself is unchanged and keeps working.</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 

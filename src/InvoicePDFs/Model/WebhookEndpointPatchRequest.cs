@@ -34,10 +34,10 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WebhookEndpointPatchRequest" /> class.
         /// </summary>
-        /// <param name="url">url.</param>
+        /// <param name="url">A public https:// URL to deliver to. Private and local addresses are refused..</param>
         /// <param name="description">description.</param>
-        /// <param name="events">events.</param>
-        /// <param name="isActive">isActive.</param>
+        /// <param name="events">Event types to deliver here, each matched exactly against an event&#39;s &#x60;type&#x60;, or &#x60;*&#x60; for every event. Names are not checked; the types sent are &#x60;document.created&#x60;, &#x60;document.finalize&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.void&#x60;, &#x60;document.archive&#x60;, &#x60;document.restore&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60; and &#x60;recurring_invoice.invoice_generated&#x60;. Replaces the stored list whole..</param>
+        /// <param name="isActive">false stops new events being delivered here while keeping the endpoint and its history; true resumes..</param>
         public WebhookEndpointPatchRequest(string url = default(string), string description = default(string), List<string> events = default(List<string>), bool isActive = default(bool))
         {
             this.Url = url;
@@ -47,8 +47,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Url
+        /// A public https:// URL to deliver to. Private and local addresses are refused.
         /// </summary>
+        /// <value>A public https:// URL to deliver to. Private and local addresses are refused.</value>
         [DataMember(Name = "url", EmitDefaultValue = false)]
         public string Url { get; set; }
 
@@ -59,14 +60,16 @@ namespace InvoicePDFs.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// Gets or Sets Events
+        /// Event types to deliver here, each matched exactly against an event&#39;s &#x60;type&#x60;, or &#x60;*&#x60; for every event. Names are not checked; the types sent are &#x60;document.created&#x60;, &#x60;document.finalize&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.void&#x60;, &#x60;document.archive&#x60;, &#x60;document.restore&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60; and &#x60;recurring_invoice.invoice_generated&#x60;. Replaces the stored list whole.
         /// </summary>
+        /// <value>Event types to deliver here, each matched exactly against an event&#39;s &#x60;type&#x60;, or &#x60;*&#x60; for every event. Names are not checked; the types sent are &#x60;document.created&#x60;, &#x60;document.finalize&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.void&#x60;, &#x60;document.archive&#x60;, &#x60;document.restore&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60; and &#x60;recurring_invoice.invoice_generated&#x60;. Replaces the stored list whole.</value>
         [DataMember(Name = "events", EmitDefaultValue = false)]
         public List<string> Events { get; set; }
 
         /// <summary>
-        /// Gets or Sets IsActive
+        /// false stops new events being delivered here while keeping the endpoint and its history; true resumes.
         /// </summary>
+        /// <value>false stops new events being delivered here while keeping the endpoint and its history; true resumes.</value>
         [DataMember(Name = "is_active", EmitDefaultValue = true)]
         public bool IsActive { get; set; }
 

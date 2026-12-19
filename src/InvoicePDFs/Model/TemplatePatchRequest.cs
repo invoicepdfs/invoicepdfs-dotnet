@@ -34,7 +34,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TemplatePatchRequest" /> class.
         /// </summary>
-        /// <param name="name">name.</param>
+        /// <param name="name">A name for the template, shown when templates are listed; it is not printed on documents..</param>
         /// <param name="description">description.</param>
         /// <param name="config">config.</param>
         public TemplatePatchRequest(string name = default(string), string description = default(string), TemplateConfig config = default(TemplateConfig))
@@ -45,8 +45,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// A name for the template, shown when templates are listed; it is not printed on documents.
         /// </summary>
+        /// <value>A name for the template, shown when templates are listed; it is not printed on documents.</value>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 

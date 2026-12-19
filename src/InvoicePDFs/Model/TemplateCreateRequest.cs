@@ -39,9 +39,9 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TemplateCreateRequest" /> class.
         /// </summary>
-        /// <param name="name">name (required).</param>
+        /// <param name="name">A name for the template, shown when templates are listed; it is not printed on documents. (required).</param>
         /// <param name="description">description.</param>
-        /// <param name="baseTemplateId">baseTemplateId (default to &quot;tpl_modern&quot;).</param>
+        /// <param name="baseTemplateId">The built-in design this template adjusts: &#x60;tpl_modern&#x60; (the default), &#x60;tpl_classic&#x60;, &#x60;tpl_minimal&#x60;, &#x60;tpl_bold&#x60;, &#x60;tpl_compact&#x60; or &#x60;tpl_refined&#x60;. Any other id is refused, and it cannot be changed later. (default to &quot;tpl_modern&quot;).</param>
         /// <param name="config">config.</param>
         public TemplateCreateRequest(string name = default(string), string description = default(string), string baseTemplateId = @"tpl_modern", TemplateConfig config = default(TemplateConfig))
         {
@@ -58,8 +58,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// A name for the template, shown when templates are listed; it is not printed on documents.
         /// </summary>
+        /// <value>A name for the template, shown when templates are listed; it is not printed on documents.</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
@@ -70,8 +71,9 @@ namespace InvoicePDFs.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// Gets or Sets BaseTemplateId
+        /// The built-in design this template adjusts: &#x60;tpl_modern&#x60; (the default), &#x60;tpl_classic&#x60;, &#x60;tpl_minimal&#x60;, &#x60;tpl_bold&#x60;, &#x60;tpl_compact&#x60; or &#x60;tpl_refined&#x60;. Any other id is refused, and it cannot be changed later.
         /// </summary>
+        /// <value>The built-in design this template adjusts: &#x60;tpl_modern&#x60; (the default), &#x60;tpl_classic&#x60;, &#x60;tpl_minimal&#x60;, &#x60;tpl_bold&#x60;, &#x60;tpl_compact&#x60; or &#x60;tpl_refined&#x60;. Any other id is refused, and it cannot be changed later.</value>
         [DataMember(Name = "base_template_id", EmitDefaultValue = false)]
         public string BaseTemplateId { get; set; }
 
