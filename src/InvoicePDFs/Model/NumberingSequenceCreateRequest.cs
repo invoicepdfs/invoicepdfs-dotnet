@@ -95,9 +95,9 @@ namespace InvoicePDFs.Model
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public DocumentTypeEnum? DocumentType { get; set; }
         /// <summary>
-        /// When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
+        /// When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from.
         /// </summary>
-        /// <value>When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.</value>
+        /// <value>When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum ResetEnum
         {
@@ -122,9 +122,9 @@ namespace InvoicePDFs.Model
 
 
         /// <summary>
-        /// When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
+        /// When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from.
         /// </summary>
-        /// <value>When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.</value>
+        /// <value>When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from.</value>
         [DataMember(Name = "reset", EmitDefaultValue = false)]
         public ResetEnum? Reset { get; set; }
         /// <summary>
@@ -140,8 +140,8 @@ namespace InvoicePDFs.Model
         /// <param name="prefix">Text at the start of every number, before the date part and counter, such as &#x60;INV-&#x60;. (default to &quot;INV-&quot;).</param>
         /// <param name="datePattern">Text between the prefix and the counter, in which &#x60;{YYYY}&#x60;, &#x60;{YY}&#x60; and &#x60;{MM}&#x60; (braces optional) become the UTC year or month the number is issued in; empty for no date part. (default to &quot;{YYYY}-&quot;).</param>
         /// <param name="padding">The counter&#39;s minimum number of digits, padded with leading zeros: 5 prints 13 as &#x60;00013&#x60;. (default to 5).</param>
-        /// <param name="nextNumber">The counter the next number uses. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence restarts at 1 at its first number in each new period, and that includes its very first number, so a start other than 1 holds only with &#x60;reset&#x60; set to &#x60;never&#x60;. (default to 1).</param>
-        /// <param name="reset">When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month. (default to ResetEnum.Yearly).</param>
+        /// <param name="nextNumber">The counter value the next number is built from. The first number a sequence issues uses it as given, whatever &#x60;reset&#x60; is, so a sequence can continue another system&#39;s numbering (&#x60;1001&#x60;). (default to 1).</param>
+        /// <param name="reset">When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from. (default to ResetEnum.Yearly).</param>
         public NumberingSequenceCreateRequest(string name = default(string), DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, string prefix = @"INV-", string datePattern = @"{YYYY}-", int padding = 5, int nextNumber = 1, ResetEnum? reset = ResetEnum.Yearly)
         {
             // to ensure "name" is required (not null)
@@ -193,9 +193,9 @@ namespace InvoicePDFs.Model
         public int Padding { get; set; }
 
         /// <summary>
-        /// The counter the next number uses. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence restarts at 1 at its first number in each new period, and that includes its very first number, so a start other than 1 holds only with &#x60;reset&#x60; set to &#x60;never&#x60;.
+        /// The counter value the next number is built from. The first number a sequence issues uses it as given, whatever &#x60;reset&#x60; is, so a sequence can continue another system&#39;s numbering (&#x60;1001&#x60;).
         /// </summary>
-        /// <value>The counter the next number uses. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence restarts at 1 at its first number in each new period, and that includes its very first number, so a start other than 1 holds only with &#x60;reset&#x60; set to &#x60;never&#x60;.</value>
+        /// <value>The counter value the next number is built from. The first number a sequence issues uses it as given, whatever &#x60;reset&#x60; is, so a sequence can continue another system&#39;s numbering (&#x60;1001&#x60;).</value>
         /// <example>1001</example>
         [DataMember(Name = "next_number", EmitDefaultValue = false)]
         public int NextNumber { get; set; }

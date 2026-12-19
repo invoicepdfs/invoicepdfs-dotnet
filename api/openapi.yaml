@@ -13400,19 +13400,19 @@ components:
           type: integer
         next_number:
           default: 1
-          description: "The counter the next number uses. A `yearly` or `monthly`\
-            \ sequence restarts at 1 at its first number in each new period, and that\
-            \ includes its very first number, so a start other than 1 holds only with\
-            \ `reset` set to `never`."
+          description: "The counter value the next number is built from. The first\
+            \ number a sequence issues uses it as given, whatever `reset` is, so a\
+            \ sequence can continue another system's numbering (`1001`)."
           example: 1001
           minimum: 1
           title: Next Number
           type: integer
         reset:
           default: yearly
-          description: "When the counter restarts at 1: `never`, `yearly` at the first\
-            \ number of each UTC calendar year, or `monthly` at the first number of\
-            \ each UTC month."
+          description: "When the counter returns to 1: `never`, `yearly` or `monthly`.\
+            \ A reset happens on the first number of a new year or month after a number\
+            \ was issued in an earlier one; it never overrides the `next_number` a\
+            \ sequence starts from."
           enum:
           - never
           - yearly
@@ -13512,16 +13512,18 @@ components:
           title: Padding
           type: integer
         next_number:
-          description: The counter the next number uses; moving it backwards can reissue
-            a number already used. A `yearly` or `monthly` sequence that has not yet
-            issued a number in the current period still restarts at 1 when it does.
+          description: "The counter value the next number is built from. The first\
+            \ number a sequence issues uses it as given, whatever `reset` is, so a\
+            \ sequence can continue another system's numbering (`1001`). Moving it\
+            \ backwards can reissue a number already used."
           minimum: 1
           title: Next Number
           type: integer
         reset:
-          description: "When the counter restarts at 1: `never`, `yearly` at the first\
-            \ number of each UTC calendar year, or `monthly` at the first number of\
-            \ each UTC month."
+          description: "When the counter returns to 1: `never`, `yearly` or `monthly`.\
+            \ A reset happens on the first number of a new year or month after a number\
+            \ was issued in an earlier one; it never overrides the `next_number` a\
+            \ sequence starts from."
           enum:
           - never
           - yearly
@@ -15833,13 +15835,15 @@ components:
           nullable: true
           type: string
         events:
-          description: "Event types to deliver here, each matched exactly against\
-            \ an event's `type`, or `*` for every event. Names are not checked; the\
-            \ types sent are `document.created`, `document.finalize`, `document.sent`,\
-            \ `document.paid`, `document.unpaid`, `document.void`, `document.archive`,\
-            \ `document.restore`, `render.queued`, `render.completed`, `render.failed`,\
-            \ `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed`\
-            \ and `recurring_invoice.invoice_generated`."
+          description: "Event types this endpoint receives, or `*` for all of them.\
+            \ Valid names: `document.created`, `document.finalized`, `document.sent`,\
+            \ `document.paid`, `document.unpaid`, `document.voided`, `document.archived`,\
+            \ `document.restored`, `render.queued`, `render.completed`, `render.failed`,\
+            \ `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`,\
+            \ `recurring_invoice.invoice_generated`. An unknown name is refused with\
+            \ 422. Names from before the current list are accepted and stored as their\
+            \ current form (`invoice.paid` becomes `document.paid`, `document.void`\
+            \ becomes `document.voided`)."
           example:
           - document.created
           - document.paid
@@ -16008,14 +16012,15 @@ components:
           nullable: true
           type: string
         events:
-          description: "Event types to deliver here, each matched exactly against\
-            \ an event's `type`, or `*` for every event. Names are not checked; the\
-            \ types sent are `document.created`, `document.finalize`, `document.sent`,\
-            \ `document.paid`, `document.unpaid`, `document.void`, `document.archive`,\
-            \ `document.restore`, `render.queued`, `render.completed`, `render.failed`,\
-            \ `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed`\
-            \ and `recurring_invoice.invoice_generated`. Replaces the stored list\
-            \ whole."
+          description: "Event types this endpoint receives, or `*` for all of them.\
+            \ Valid names: `document.created`, `document.finalized`, `document.sent`,\
+            \ `document.paid`, `document.unpaid`, `document.voided`, `document.archived`,\
+            \ `document.restored`, `render.queued`, `render.completed`, `render.failed`,\
+            \ `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`,\
+            \ `recurring_invoice.invoice_generated`. An unknown name is refused with\
+            \ 422. Names from before the current list are accepted and stored as their\
+            \ current form (`invoice.paid` becomes `document.paid`, `document.void`\
+            \ becomes `document.voided`). Replaces the stored list whole."
           items:
             type: string
           title: Events
