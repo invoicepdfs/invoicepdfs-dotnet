@@ -34,8 +34,8 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PaymentPatchRequest" /> class.
         /// </summary>
-        /// <param name="amount">The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent..</param>
-        /// <param name="paidAt">When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted..</param>
+        /// <param name="amount">The amount received, as a decimal string in major units such as &#x60;53.10&#x60;: greater than zero, with at most two decimal places, the precision every document amount is calculated in. Anything else is refused with 422. Stored with two decimal places (&#x60;53.1&#x60; reads back as &#x60;53.10&#x60;). Its currency is always the invoice&#39;s, so none is sent. Recorded for your reference: the invoice&#39;s status and balance are not changed by it..</param>
+        /// <param name="paidAt">When the payment was received, as an ISO 8601 date-time. A UTC offset is honoured: &#x60;18:30:00+02:00&#x60; is stored and returned as &#x60;16:30:00Z&#x60;. A date-time without an offset is taken as UTC..</param>
         /// <param name="method">method.</param>
         /// <param name="reference">reference.</param>
         /// <param name="notes">notes.</param>
@@ -49,16 +49,16 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent.
+        /// The amount received, as a decimal string in major units such as &#x60;53.10&#x60;: greater than zero, with at most two decimal places, the precision every document amount is calculated in. Anything else is refused with 422. Stored with two decimal places (&#x60;53.1&#x60; reads back as &#x60;53.10&#x60;). Its currency is always the invoice&#39;s, so none is sent. Recorded for your reference: the invoice&#39;s status and balance are not changed by it.
         /// </summary>
-        /// <value>The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent.</value>
+        /// <value>The amount received, as a decimal string in major units such as &#x60;53.10&#x60;: greater than zero, with at most two decimal places, the precision every document amount is calculated in. Anything else is refused with 422. Stored with two decimal places (&#x60;53.1&#x60; reads back as &#x60;53.10&#x60;). Its currency is always the invoice&#39;s, so none is sent. Recorded for your reference: the invoice&#39;s status and balance are not changed by it.</value>
         [DataMember(Name = "amount", EmitDefaultValue = false)]
         public string Amount { get; set; }
 
         /// <summary>
-        /// When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
+        /// When the payment was received, as an ISO 8601 date-time. A UTC offset is honoured: &#x60;18:30:00+02:00&#x60; is stored and returned as &#x60;16:30:00Z&#x60;. A date-time without an offset is taken as UTC.
         /// </summary>
-        /// <value>When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.</value>
+        /// <value>When the payment was received, as an ISO 8601 date-time. A UTC offset is honoured: &#x60;18:30:00+02:00&#x60; is stored and returned as &#x60;16:30:00Z&#x60;. A date-time without an offset is taken as UTC.</value>
         [DataMember(Name = "paid_at", EmitDefaultValue = false)]
         public DateTime PaidAt { get; set; }
 

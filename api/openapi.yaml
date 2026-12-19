@@ -1957,9 +1957,11 @@ paths:
         newest render made since the document was finalized, or, when there is
         none (only a draft preview, or no render at all), a fresh one made now,
         which counts one render against the monthly quota. A draft preview is
-        never emailed. Send `attach_pdf: false` to email without a PDF. Recipients are
-        the `to` addresses you pass, not looked up from the customer. This emails
-        a real person and cannot be recalled.
+        never emailed. Send `attach_pdf: false` to email without a PDF. Files
+        attached to the document (`create_document_attachment`) go with the email
+        either way, after the PDF; more than 20 MB of them is refused with 422.
+        Recipients are the `to` addresses you pass, not looked up from the
+        customer. This emails a real person and cannot be recalled.
 
         Returns 202 with `data`, the delivery in `queued`: the mail goes out in the
         background and is retried on a transient failure. Check the outcome later
@@ -2016,7 +2018,8 @@ paths:
         All of it happens or none of it does: if the render fails (a Factur-X that
         breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF
         is rendered every time and counts one render against the monthly quota, and
-        the email attaches exactly that PDF. Document types with no sent state
+        the email attaches exactly that PDF, followed by any files attached to the
+        document (more than 20 MB of them is refused with 422). Document types with no sent state
         (credit note, quote, receipt, purchase order, delivery note) are emailed
         but not marked sent; `steps` says what was done and what was skipped.
 
@@ -2474,7 +2477,10 @@ paths:
         Attach an already-uploaded file to a document.
 
         Takes the `file_id` from `upload_file` rather than the bytes, so one upload
-        can be attached to several documents.
+        can be attached to several documents. The file goes out with every email
+        the document is sent in (`send_document`, `issue_document`), after its PDF;
+        it is not merged into the PDF. Up to 20 MB of attachments per document can
+        be emailed.
       operationId: create_document_attachment
       parameters:
       - description: "The document's `id`, as returned when it was created or listed."
@@ -3512,6 +3518,12 @@ paths:
         rendered inside this request. Poll `get_batch` for progress, then
         `download_batch` for the results.
 
+        Each item's `data` is the document `render_document` takes as `data`, and
+        every item is checked on submit: if any is not a valid document the whole
+        batch is refused with 422, `details.items` naming each by position, and
+        nothing is queued. `output.combine: true` is refused with 422; a batch is
+        always a ZIP of one PDF per item.
+
         The whole batch is refused if it would exceed the monthly quota, rather than
         rendering part of it.
       operationId: create_batch
@@ -3993,6 +4005,13 @@ paths:
 
         Only the fields you send are changed. Refused with 409 once the schedule is
         cancelled, which is terminal. Invoices already issued are not revisited.
+
+        A new `frequency` or `interval` moves `next_occurrence_date`: it is counted
+        from the last invoice issued, on the new rhythm, and never falls before
+        today. An `end_date` before the scheduled occurrence, or a
+        `max_occurrences` already reached, completes the schedule. A
+        `numbering_sequence_id` must name one of your invoice sequences, or it is
+        a 404 (unknown) or 422 (another document type).
       operationId: update_recurring_invoice
       parameters:
       - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
@@ -4074,7 +4093,10 @@ paths:
         Start a paused schedule issuing again.
 
         Only a `paused` schedule can be resumed; anything else is refused with 409.
-        A cancelled schedule cannot be brought back — create a new one.
+        A cancelled schedule cannot be brought back — create a new one. Resuming
+        clears `status_reason`; if the schedule was paused because its invoice
+        could not be made, fix that first (with `update_recurring_invoice`), or the
+        next attempt pauses it again.
       operationId: resume_recurring_invoice
       parameters:
       - description: "The recurring schedule's `id` (starts `rinv_`), as returned\
@@ -4711,7 +4733,9 @@ paths:
         Consume and return the next number, incrementing the counter.
 
         The sequence row is locked while the number is taken, so concurrent calls
-        each get a different number.
+        each get a different number. A number a document already holds is skipped,
+        as when a document is numbered automatically, so the number returned is
+        free to use.
       operationId: consume_sequence_number
       parameters:
       - description: "The numbering sequence's `id`, as returned when it was created\
@@ -5253,9 +5277,9 @@ paths:
       description: |-
         The currency codes a document may be issued in.
 
-        ISO 4217, with the minor-unit count each one uses — the amounts in this API
-        are integers in the currency's smallest unit, so that figure is what says
-        where the decimal point goes.
+        ISO 4217, with each code's minor-unit count. Amounts in this API are decimal
+        strings in the major unit (`"150.00"`), and totals are calculated to two
+        decimal places whatever the currency, so the count is reference only.
       operationId: list_currencies
       responses:
         "200":
@@ -5424,402 +5448,6 @@ paths:
       tags:
       - reference
       x-visibility: public
-  /api/v1/workspaces:
-    get:
-      description: "Workspaces this account owns, newest first."
-      operationId: list_workspaces
-      parameters:
-      - description: How many items to return in this page. Fewer come back on the
-          last page.
-        explode: true
-        in: query
-        name: limit
-        required: false
-        schema:
-          default: 50
-          maximum: 100
-          minimum: 1
-          title: Limit
-          type: integer
-        style: form
-      - description: "Where the page starts: the `pagination.next_cursor` from the\
-          \ previous page's response. Omit it for the first page; when `pagination.has_more`\
-          \ is false there are no more pages."
-        explode: true
-        in: query
-        name: cursor
-        required: false
-        schema:
-          nullable: true
-          type: string
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspacesListResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: List Workspaces
-      tags:
-      - workspaces
-      x-visibility: internal
-    post:
-      description: |-
-        Create a workspace, owned by this account.
-
-        The creating account is added as its first member with the `owner` role.
-
-        Send an `Idempotency-Key` header to make retrying safe: a repeat with the
-        same key and body returns the original workspace instead of a second one.
-      operationId: create_workspace
-      parameters:
-      - description: "Any unique string you choose, such as a UUID. Retrying with\
-          \ the same key and the same body within 24 hours returns the first response\
-          \ instead of doing the work again; the same key with a different body is\
-          \ refused with 409. Omit it to send without that protection."
-        explode: false
-        in: header
-        name: Idempotency-Key
-        required: false
-        schema:
-          nullable: true
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/WorkspaceCreateRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspaceResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Create Workspace
-      tags:
-      - workspaces
-      x-visibility: internal
-  /api/v1/workspaces/{workspace_id}:
-    delete:
-      description: |-
-        Delete a workspace and its membership list.
-
-        Every member record goes with it. This cannot be undone, and documents are
-        unaffected — they belong to the account, not the workspace.
-      operationId: delete_workspace
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SimpleBoolResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Delete Workspace
-      tags:
-      - workspaces
-      x-visibility: internal
-    get:
-      description: One workspace by id.
-      operationId: get_workspace
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspaceResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Get Workspace
-      tags:
-      - workspaces
-      x-visibility: internal
-    patch:
-      description: |-
-        Rename a workspace.
-
-        Only the fields you send are changed.
-      operationId: update_workspace
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      - description: "Any unique string you choose, such as a UUID. Retrying with\
-          \ the same key and the same body within 24 hours returns the first response\
-          \ instead of doing the work again; the same key with a different body is\
-          \ refused with 409. Omit it to send without that protection."
-        explode: false
-        in: header
-        name: Idempotency-Key
-        required: false
-        schema:
-          nullable: true
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/WorkspacePatchRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspaceResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Update Workspace
-      tags:
-      - workspaces
-      x-visibility: internal
-  /api/v1/workspaces/{workspace_id}/members:
-    get:
-      description: "Everyone on a workspace, with their role."
-      operationId: list_workspace_members
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspaceMembersListResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: List Workspace Members
-      tags:
-      - workspaces
-      x-visibility: internal
-    post:
-      description: |-
-        Add someone to a workspace by email address.
-
-        Refused with 409 if that email is already a member. The address does not
-        have to belong to an existing account.
-      operationId: add_workspace_member
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      - description: "Any unique string you choose, such as a UUID. Retrying with\
-          \ the same key and the same body within 24 hours returns the first response\
-          \ instead of doing the work again; the same key with a different body is\
-          \ refused with 409. Omit it to send without that protection."
-        explode: false
-        in: header
-        name: Idempotency-Key
-        required: false
-        schema:
-          nullable: true
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/WorkspaceMemberCreateRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspaceMembersListResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Add Workspace Member
-      tags:
-      - workspaces
-      x-visibility: internal
-  /api/v1/workspaces/{workspace_id}/members/{member_id}:
-    delete:
-      description: |-
-        Remove someone from a workspace.
-
-        Removes the membership only; nothing they created is affected.
-      operationId: remove_workspace_member
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      - description: "The workspace member's `id`, from the workspace's member list."
-        explode: false
-        in: path
-        name: member_id
-        required: true
-        schema:
-          title: Member Id
-          type: string
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SimpleBoolResponse'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Remove Workspace Member
-      tags:
-      - workspaces
-      x-visibility: internal
-    patch:
-      description: Change a member's role.
-      operationId: update_workspace_member
-      parameters:
-      - description: "The workspace's `id`, as returned when it was created or listed."
-        explode: false
-        in: path
-        name: workspace_id
-        required: true
-        schema:
-          title: Workspace Id
-          type: string
-        style: simple
-      - description: "The workspace member's `id`, from the workspace's member list."
-        explode: false
-        in: path
-        name: member_id
-        required: true
-        schema:
-          title: Member Id
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/WorkspaceMemberPatchRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkspaceMemberOut'
-          description: Successful Response
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-          description: Validation Error
-      security:
-      - HTTPBearer: []
-      summary: Update Workspace Member
-      tags:
-      - workspaces
-      x-visibility: internal
   /api/v1/webhook-endpoints:
     get:
       description: "Every webhook endpoint registered on the account, newest first."
@@ -7168,7 +6796,10 @@ components:
           type: string
         data:
           additionalProperties: true
-          description: Document data payload
+          description: "The whole document inline, the same object `data` is when\
+            \ rendering one document: `invoice_number`, `issue_date`, `currency`,\
+            \ the `seller` and `buyer`, and `line_items`. Checked when the batch is\
+            \ submitted; an invalid item refuses the whole batch with 422."
           title: Data
           type: object
       required:
@@ -7331,6 +6962,9 @@ components:
           type: string
         combine:
           default: false
+          description: "Must be false: combining the PDFs into one file is not supported,\
+            \ and true is refused with 422. Each item is its own PDF in the batch's\
+            \ ZIP."
           title: Combine
           type: boolean
         archive_format:
@@ -9331,8 +8965,9 @@ components:
           type: string
         attach_pdf:
           default: true
-          description: Attach the document's most recent render as a PDF. True needs
-            a render to exist already; false sends the email without one.
+          description: "Attach the document's final PDF: the newest render since it\
+            \ was finalized, or one made now. false sends the email without it. Files\
+            \ attached to the document go with the email either way."
           title: Attach Pdf
           type: boolean
       required:
@@ -12380,9 +12015,11 @@ components:
         label: label
       properties:
         file_id:
-          description: The `id` of a file already uploaded to this account (starts
-            `fil_`). The attachment is a record kept with the document; the file is
-            not added to its PDF or to emails.
+          description: "The `id` of a file already uploaded to this account (starts\
+            \ `fil_`). The file is attached to every email the document is sent in,\
+            \ after the PDF, as it is when the email goes out. It is not added to\
+            \ the PDF itself. A document's attachments may total at most 20 MB, or\
+            \ sending it is refused with 422."
           example: fil_01ABC
           title: File Id
           type: string
@@ -13660,13 +13297,19 @@ components:
       properties:
         amount:
           description: "The amount received, as a decimal string in major units such\
-            \ as `53.10`. Its currency is always the invoice's, so none is sent."
+            \ as `53.10`: greater than zero, with at most two decimal places, the\
+            \ precision every document amount is calculated in. Anything else is refused\
+            \ with 422. Stored with two decimal places (`53.1` reads back as `53.10`).\
+            \ Its currency is always the invoice's, so none is sent. Recorded for\
+            \ your reference: the invoice's status and balance are not changed by\
+            \ it."
           example: "53.10"
           title: Amount
           type: string
         paid_at:
-          description: "When the payment was received, as an ISO 8601 date-time. Send\
-            \ it in UTC: a UTC offset is dropped rather than converted."
+          description: "When the payment was received, as an ISO 8601 date-time. A\
+            \ UTC offset is honoured: `18:30:00+02:00` is stored and returned as `16:30:00Z`.\
+            \ A date-time without an offset is taken as UTC."
           example: 2026-07-17T18:30:00Z
           format: date-time
           title: Paid At
@@ -13744,12 +13387,18 @@ components:
       properties:
         amount:
           description: "The amount received, as a decimal string in major units such\
-            \ as `53.10`. Its currency is always the invoice's, so none is sent."
+            \ as `53.10`: greater than zero, with at most two decimal places, the\
+            \ precision every document amount is calculated in. Anything else is refused\
+            \ with 422. Stored with two decimal places (`53.1` reads back as `53.10`).\
+            \ Its currency is always the invoice's, so none is sent. Recorded for\
+            \ your reference: the invoice's status and balance are not changed by\
+            \ it."
           title: Amount
           type: string
         paid_at:
-          description: "When the payment was received, as an ISO 8601 date-time. Send\
-            \ it in UTC: a UTC offset is dropped rather than converted."
+          description: "When the payment was received, as an ISO 8601 date-time. A\
+            \ UTC offset is honoured: `18:30:00+02:00` is stored and returned as `16:30:00Z`.\
+            \ A date-time without an offset is taken as UTC."
           format: date-time
           title: Paid At
           type: string
@@ -14098,6 +13747,7 @@ components:
         auto_finalize: true
         interval: 0
         id: id
+        status_reason: status_reason
         customer_id: customer_id
         status: active
       properties:
@@ -14106,6 +13756,9 @@ components:
           type: string
         status:
           $ref: '#/components/schemas/RecurringInvoiceStatus'
+        status_reason:
+          nullable: true
+          type: string
         business_profile_id:
           title: Business Profile Id
           type: string
@@ -14296,14 +13949,16 @@ components:
       properties:
         frequency:
           description: "How often an invoice is issued: `daily`, `weekly`, `monthly`,\
-            \ `quarterly` or `yearly`. The occurrence already scheduled is not moved;\
-            \ the new rhythm counts from it."
+            \ `quarterly` or `yearly`. Changing it moves `next_occurrence_date` to\
+            \ the next date on the new rhythm, counted from the last invoice issued\
+            \ and never before today. A schedule that has issued nothing keeps its\
+            \ start date."
           title: Frequency
           type: string
         interval:
           description: "Issue every N periods of the frequency: 2 with `monthly` is\
-            \ every other month. Counts from the occurrence already scheduled, which\
-            \ is not moved."
+            \ every other month. Changing it moves `next_occurrence_date` as a new\
+            \ `frequency` does."
           minimum: 1
           title: Interval
           type: integer
@@ -14342,6 +13997,7 @@ components:
           auto_finalize: true
           interval: 0
           id: id
+          status_reason: status_reason
           customer_id: customer_id
           status: active
       properties:
@@ -14382,6 +14038,7 @@ components:
           auto_finalize: true
           interval: 0
           id: id
+          status_reason: status_reason
           customer_id: customer_id
           status: active
         - end_date: 2000-01-23
@@ -14396,6 +14053,7 @@ components:
           auto_finalize: true
           interval: 0
           id: id
+          status_reason: status_reason
           customer_id: customer_id
           status: active
       properties:
@@ -14945,8 +14603,9 @@ components:
           type: string
         rate:
           description: "The rate as a percent in a decimal string: `20` is 20% and\
-            \ `8.375` is 8.375%, never `0.2`. A line that states its own rate uses\
-            \ that instead."
+            \ `8.375` is 8.375%, never `0.2`. Must be a finite number, zero or more,\
+            \ or it is refused with 422 here, by the same rule a document's calculation\
+            \ applies. A line that states its own rate uses that instead."
           example: "8.375"
           title: Rate
           type: string
@@ -15037,8 +14696,9 @@ components:
           type: string
         rate:
           description: "The rate as a percent in a decimal string: `20` is 20% and\
-            \ `8.375` is 8.375%, never `0.2`. A line that states its own rate uses\
-            \ that instead."
+            \ `8.375` is 8.375%, never `0.2`. Must be a finite number, zero or more,\
+            \ or it is refused with 422 here, by the same rule a document's calculation\
+            \ applies. A line that states its own rate uses that instead."
           title: Rate
           type: string
         inclusive:
@@ -15840,15 +15500,18 @@ components:
             \ `document.paid`, `document.unpaid`, `document.voided`, `document.archived`,\
             \ `document.restored`, `render.queued`, `render.completed`, `render.failed`,\
             \ `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`,\
-            \ `recurring_invoice.invoice_generated`. An unknown name is refused with\
-            \ 422. Names from before the current list are accepted and stored as their\
-            \ current form (`invoice.paid` becomes `document.paid`, `document.void`\
-            \ becomes `document.voided`)."
+            \ `recurring_invoice.invoice_generated`. At least one is required: an\
+            \ empty list, an endpoint that would never receive anything, is refused\
+            \ with 422, as is an unknown name. To stop deliveries for a while, set\
+            \ `is_active` to false. Names from before the current list are accepted\
+            \ and stored as their current form (`invoice.paid` becomes `document.paid`,\
+            \ `document.void` becomes `document.voided`)."
           example:
           - document.created
           - document.paid
           items:
             type: string
+          minItems: 1
           title: Events
           type: array
       required:
@@ -16017,12 +15680,16 @@ components:
             \ `document.paid`, `document.unpaid`, `document.voided`, `document.archived`,\
             \ `document.restored`, `render.queued`, `render.completed`, `render.failed`,\
             \ `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`,\
-            \ `recurring_invoice.invoice_generated`. An unknown name is refused with\
-            \ 422. Names from before the current list are accepted and stored as their\
-            \ current form (`invoice.paid` becomes `document.paid`, `document.void`\
-            \ becomes `document.voided`). Replaces the stored list whole."
+            \ `recurring_invoice.invoice_generated`. At least one is required: an\
+            \ empty list, an endpoint that would never receive anything, is refused\
+            \ with 422, as is an unknown name. To stop deliveries for a while, set\
+            \ `is_active` to false. Names from before the current list are accepted\
+            \ and stored as their current form (`invoice.paid` becomes `document.paid`,\
+            \ `document.void` becomes `document.voided`). Replaces the stored list\
+            \ whole."
           items:
             type: string
+          minItems: 1
           title: Events
           type: array
         is_active:
@@ -16129,183 +15796,6 @@ components:
       - data
       title: WebhookSecretResponse
       type: object
-    WorkspaceCreateRequest:
-      example:
-        name: Engineering Team
-      properties:
-        name:
-          example: Engineering Team
-          maxLength: 256
-          title: Name
-          type: string
-      required:
-      - name
-      title: WorkspaceCreateRequest
-      type: object
-    WorkspaceMemberCreateRequest:
-      example:
-        role: member
-        email: teammate@acme.com
-      properties:
-        email:
-          example: teammate@acme.com
-          title: Email
-          type: string
-        role:
-          default: member
-          enum:
-          - owner
-          - admin
-          - member
-          title: Role
-          type: string
-      required:
-      - email
-      title: WorkspaceMemberCreateRequest
-      type: object
-    WorkspaceMemberOut:
-      example:
-        workspace_id: workspace_id
-        role: role
-        created_at: created_at
-        id: id
-        email: email
-      properties:
-        id:
-          title: Id
-          type: string
-        workspace_id:
-          title: Workspace Id
-          type: string
-        email:
-          title: Email
-          type: string
-        role:
-          title: Role
-          type: string
-        created_at:
-          title: Created At
-          type: string
-      required:
-      - created_at
-      - email
-      - id
-      - role
-      - workspace_id
-      title: WorkspaceMemberOut
-      type: object
-    WorkspaceMemberPatchRequest:
-      example:
-        role: owner
-      properties:
-        role:
-          enum:
-          - owner
-          - admin
-          - member
-          title: Role
-          type: string
-      title: WorkspaceMemberPatchRequest
-      type: object
-    WorkspaceMembersListResponse:
-      example:
-        data:
-        - workspace_id: workspace_id
-          role: role
-          created_at: created_at
-          id: id
-          email: email
-        - workspace_id: workspace_id
-          role: role
-          created_at: created_at
-          id: id
-          email: email
-      properties:
-        data:
-          items:
-            $ref: '#/components/schemas/WorkspaceMemberOut'
-          title: Data
-          type: array
-      required:
-      - data
-      title: WorkspaceMembersListResponse
-      type: object
-    WorkspaceOut:
-      example:
-        updated_at: updated_at
-        name: name
-        created_at: created_at
-        id: id
-      properties:
-        id:
-          title: Id
-          type: string
-        name:
-          title: Name
-          type: string
-        created_at:
-          title: Created At
-          type: string
-        updated_at:
-          title: Updated At
-          type: string
-      required:
-      - created_at
-      - id
-      - name
-      - updated_at
-      title: WorkspaceOut
-      type: object
-    WorkspacePatchRequest:
-      example:
-        name: name
-      properties:
-        name:
-          maxLength: 256
-          title: Name
-          type: string
-      title: WorkspacePatchRequest
-      type: object
-    WorkspaceResponse:
-      example:
-        data:
-          updated_at: updated_at
-          name: name
-          created_at: created_at
-          id: id
-      properties:
-        data:
-          $ref: '#/components/schemas/WorkspaceOut'
-      required:
-      - data
-      title: WorkspaceResponse
-      type: object
-    WorkspacesListResponse:
-      example:
-        pagination:
-          next_cursor: next_cursor
-          has_more: false
-        data:
-        - updated_at: updated_at
-          name: name
-          created_at: created_at
-          id: id
-        - updated_at: updated_at
-          name: name
-          created_at: created_at
-          id: id
-      properties:
-        data:
-          items:
-            $ref: '#/components/schemas/WorkspaceOut'
-          title: Data
-          type: array
-        pagination:
-          $ref: '#/components/schemas/CursorPagination'
-      required:
-      - data
-      title: WorkspacesListResponse
-      type: object
     ApiErrorResponse:
       example:
         error:
@@ -16360,5 +15850,4 @@ x-internal-tags:
 - auth
 - billing
 - imports
-- workspaces
 

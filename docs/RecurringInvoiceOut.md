@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Status** | **RecurringInvoiceStatus** |  | 
+**StatusReason** | **string** |  | [optional] 
 **BusinessProfileId** | **string** |  | 
 **CustomerId** | **string** |  | 
 **Frequency** | **string** |  | 

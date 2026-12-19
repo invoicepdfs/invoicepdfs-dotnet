@@ -53,7 +53,7 @@ namespace InvoicePDFs.Api
         /// Create Batch
         /// </summary>
         /// <remarks>
-        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -65,7 +65,7 @@ namespace InvoicePDFs.Api
         /// Create Batch
         /// </summary>
         /// <remarks>
-        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -210,7 +210,7 @@ namespace InvoicePDFs.Api
         /// Create Batch
         /// </summary>
         /// <remarks>
-        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -223,7 +223,7 @@ namespace InvoicePDFs.Api
         /// Create Batch
         /// </summary>
         /// <remarks>
-        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -616,7 +616,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -629,7 +629,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -693,7 +693,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>
@@ -707,7 +707,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+        /// Create Batch Queue many documents to be rendered at once.  Returns &#x60;202&#x60; — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll &#x60;get_batch&#x60; for progress, then &#x60;download_batch&#x60; for the results.  Each item&#39;s &#x60;data&#x60; is the document &#x60;render_document&#x60; takes as &#x60;data&#x60;, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, &#x60;details.items&#x60; naming each by position, and nothing is queued. &#x60;output.combine: true&#x60; is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchCreateRequest"></param>

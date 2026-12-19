@@ -73,6 +73,15 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'StatusReason'
+        /// </summary>
+        [Fact]
+        public void StatusReasonTest()
+        {
+            // TODO unit test for the property 'StatusReason'
+        }
+
+        /// <summary>
         /// Test the property 'BusinessProfileId'
         /// </summary>
         [Fact]

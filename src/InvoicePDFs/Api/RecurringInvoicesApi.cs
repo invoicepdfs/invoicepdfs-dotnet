@@ -176,7 +176,7 @@ namespace InvoicePDFs.Api
         /// Resume Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -188,7 +188,7 @@ namespace InvoicePDFs.Api
         /// Resume Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -199,7 +199,7 @@ namespace InvoicePDFs.Api
         /// Update Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -212,7 +212,7 @@ namespace InvoicePDFs.Api
         /// Update Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -391,7 +391,7 @@ namespace InvoicePDFs.Api
         /// Resume Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -404,7 +404,7 @@ namespace InvoicePDFs.Api
         /// Resume Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -416,7 +416,7 @@ namespace InvoicePDFs.Api
         /// Update Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -430,7 +430,7 @@ namespace InvoicePDFs.Api
         /// Update Recurring Invoice
         /// </summary>
         /// <remarks>
-        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1540,7 +1540,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1553,7 +1553,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1616,7 +1616,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1630,7 +1630,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+        /// Resume Recurring Invoice Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears &#x60;status_reason&#x60;; if the schedule was paused because its invoice could not be made, fix that first (with &#x60;update_recurring_invoice&#x60;), or the next attempt pauses it again.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1696,7 +1696,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1710,7 +1710,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1782,7 +1782,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>
@@ -1797,7 +1797,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+        /// Update Recurring Invoice Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new &#x60;frequency&#x60; or &#x60;interval&#x60; moves &#x60;next_occurrence_date&#x60;: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An &#x60;end_date&#x60; before the scheduled occurrence, or a &#x60;max_occurrences&#x60; already reached, completes the schedule. A &#x60;numbering_sequence_id&#x60; must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="recurringId">The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.</param>

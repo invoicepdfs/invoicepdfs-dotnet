@@ -44,7 +44,7 @@ namespace InvoicePDFs.Model
         /// <param name="bcc">Addresses to copy unseen..</param>
         /// <param name="subject">subject.</param>
         /// <param name="message">message.</param>
-        /// <param name="attachPdf">Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one. (default to true).</param>
+        /// <param name="attachPdf">Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way. (default to true).</param>
         public DeliverySendRequest(List<string> to = default(List<string>), List<string> cc = default(List<string>), List<string> bcc = default(List<string>), string subject = default(string), string message = default(string), bool attachPdf = true)
         {
             // to ensure "to" is required (not null)
@@ -97,9 +97,9 @@ namespace InvoicePDFs.Model
         public string Message { get; set; }
 
         /// <summary>
-        /// Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one.
+        /// Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way.
         /// </summary>
-        /// <value>Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one.</value>
+        /// <value>Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way.</value>
         [DataMember(Name = "attach_pdf", EmitDefaultValue = true)]
         public bool AttachPdf { get; set; }
 

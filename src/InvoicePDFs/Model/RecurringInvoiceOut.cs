@@ -47,6 +47,7 @@ namespace InvoicePDFs.Model
         /// </summary>
         /// <param name="id">id (required).</param>
         /// <param name="status">status (required).</param>
+        /// <param name="statusReason">statusReason.</param>
         /// <param name="businessProfileId">businessProfileId (required).</param>
         /// <param name="customerId">customerId (required).</param>
         /// <param name="frequency">frequency (required).</param>
@@ -59,7 +60,7 @@ namespace InvoicePDFs.Model
         /// <param name="autoFinalize">autoFinalize (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public RecurringInvoiceOut(string id = default(string), RecurringInvoiceStatus status = default(RecurringInvoiceStatus), string businessProfileId = default(string), string customerId = default(string), string frequency = default(string), int interval = default(int), DateOnly nextOccurrenceDate = default(DateOnly), DateOnly endDate = default(DateOnly), int occurrencesCreated = default(int), int? maxOccurrences = default(int?), string numberingSequenceId = default(string), bool autoFinalize = default(bool), string createdAt = default(string), string updatedAt = default(string))
+        public RecurringInvoiceOut(string id = default(string), RecurringInvoiceStatus status = default(RecurringInvoiceStatus), string statusReason = default(string), string businessProfileId = default(string), string customerId = default(string), string frequency = default(string), int interval = default(int), DateOnly nextOccurrenceDate = default(DateOnly), DateOnly endDate = default(DateOnly), int occurrencesCreated = default(int), int? maxOccurrences = default(int?), string numberingSequenceId = default(string), bool autoFinalize = default(bool), string createdAt = default(string), string updatedAt = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -125,6 +126,7 @@ namespace InvoicePDFs.Model
                 throw new ArgumentNullException("updatedAt is a required property for RecurringInvoiceOut and cannot be null");
             }
             this.UpdatedAt = updatedAt;
+            this.StatusReason = statusReason;
         }
 
         /// <summary>
@@ -132,6 +134,12 @@ namespace InvoicePDFs.Model
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StatusReason
+        /// </summary>
+        [DataMember(Name = "status_reason", EmitDefaultValue = true)]
+        public string StatusReason { get; set; }
 
         /// <summary>
         /// Gets or Sets BusinessProfileId
@@ -215,6 +223,7 @@ namespace InvoicePDFs.Model
             sb.Append("class RecurringInvoiceOut {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  StatusReason: ").Append(StatusReason).Append("\n");
             sb.Append("  BusinessProfileId: ").Append(BusinessProfileId).Append("\n");
             sb.Append("  CustomerId: ").Append(CustomerId).Append("\n");
             sb.Append("  Frequency: ").Append(Frequency).Append("\n");

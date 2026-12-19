@@ -60,7 +60,7 @@ namespace InvoicePDFs.Model
         /// </summary>
         /// <param name="externalId">externalId.</param>
         /// <param name="documentType">documentType (default to DocumentTypeEnum.Invoice).</param>
-        /// <param name="data">Document data payload (required).</param>
+        /// <param name="data">The whole document inline, the same object &#x60;data&#x60; is when rendering one document: &#x60;invoice_number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, the &#x60;seller&#x60; and &#x60;buyer&#x60;, and &#x60;line_items&#x60;. Checked when the batch is submitted; an invalid item refuses the whole batch with 422. (required).</param>
         public BatchItemInput(string externalId = default(string), DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, Dictionary<string, Object> data = default(Dictionary<string, Object>))
         {
             // to ensure "data" is required (not null)
@@ -80,9 +80,9 @@ namespace InvoicePDFs.Model
         public string ExternalId { get; set; }
 
         /// <summary>
-        /// Document data payload
+        /// The whole document inline, the same object &#x60;data&#x60; is when rendering one document: &#x60;invoice_number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, the &#x60;seller&#x60; and &#x60;buyer&#x60;, and &#x60;line_items&#x60;. Checked when the batch is submitted; an invalid item refuses the whole batch with 422.
         /// </summary>
-        /// <value>Document data payload</value>
+        /// <value>The whole document inline, the same object &#x60;data&#x60; is when rendering one document: &#x60;invoice_number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, the &#x60;seller&#x60; and &#x60;buyer&#x60;, and &#x60;line_items&#x60;. Checked when the batch is submitted; an invalid item refuses the whole batch with 422.</value>
         [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, Object> Data { get; set; }
 

@@ -51,7 +51,7 @@ namespace InvoicePDFs.Api
         /// List Currencies
         /// </summary>
         /// <remarks>
-        /// The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -62,7 +62,7 @@ namespace InvoicePDFs.Api
         /// List Currencies
         /// </summary>
         /// <remarks>
-        /// The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -251,7 +251,7 @@ namespace InvoicePDFs.Api
         /// List Currencies
         /// </summary>
         /// <remarks>
-        /// The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -263,7 +263,7 @@ namespace InvoicePDFs.Api
         /// List Currencies
         /// </summary>
         /// <remarks>
-        /// The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -678,7 +678,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -690,7 +690,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -739,7 +739,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -752,7 +752,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+        /// List Currencies The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>

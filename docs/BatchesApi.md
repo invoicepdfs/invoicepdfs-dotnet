@@ -112,7 +112,7 @@ catch (ApiException e)
 
 Create Batch
 
-Queue many documents to be rendered at once.  Returns `202` — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll `get_batch` for progress, then `download_batch` for the results.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
+Queue many documents to be rendered at once.  Returns `202` — the batch is recorded and a worker renders it; nothing is rendered inside this request. Poll `get_batch` for progress, then `download_batch` for the results.  Each item's `data` is the document `render_document` takes as `data`, and every item is checked on submit: if any is not a valid document the whole batch is refused with 422, `details.items` naming each by position, and nothing is queued. `output.combine: true` is refused with 422; a batch is always a ZIP of one PDF per item.  The whole batch is refused if it would exceed the monthly quota, rather than rendering part of it.
 
 ### Example
 ```csharp

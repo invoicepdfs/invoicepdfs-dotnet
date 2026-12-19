@@ -40,7 +40,7 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="TaxRateCreateRequest" /> class.
         /// </summary>
         /// <param name="name">The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;. (required).</param>
-        /// <param name="rate">The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead. (required).</param>
+        /// <param name="rate">The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document&#39;s calculation applies. A line that states its own rate uses that instead. (required).</param>
         /// <param name="inclusive">Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself. (default to false).</param>
         /// <param name="jurisdiction">jurisdiction.</param>
         /// <param name="category">category.</param>
@@ -72,9 +72,9 @@ namespace InvoicePDFs.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.
+        /// The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document&#39;s calculation applies. A line that states its own rate uses that instead.
         /// </summary>
-        /// <value>The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.</value>
+        /// <value>The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document&#39;s calculation applies. A line that states its own rate uses that instead.</value>
         /// <example>8.375</example>
         [DataMember(Name = "rate", IsRequired = true, EmitDefaultValue = true)]
         public string Rate { get; set; }

@@ -30,7 +30,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment
         /// </summary>
         /// <remarks>
-        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -43,7 +43,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment
         /// </summary>
         /// <remarks>
-        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -112,7 +112,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment
         /// </summary>
         /// <remarks>
-        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -126,7 +126,7 @@ namespace InvoicePDFs.Api
         /// Create Document Attachment
         /// </summary>
         /// <remarks>
-        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -308,7 +308,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -322,7 +322,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -394,7 +394,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>
@@ -409,7 +409,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+        /// Create Document Attachment Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="documentId">The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.</param>

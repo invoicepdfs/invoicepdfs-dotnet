@@ -73,7 +73,7 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="BatchOutputOptions" /> class.
         /// </summary>
         /// <param name="format">format (default to FormatEnum.Pdf).</param>
-        /// <param name="combine">combine (default to false).</param>
+        /// <param name="combine">Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch&#39;s ZIP. (default to false).</param>
         /// <param name="archiveFormat">archiveFormat (default to ArchiveFormatEnum.Zip).</param>
         public BatchOutputOptions(FormatEnum? format = FormatEnum.Pdf, bool combine = false, ArchiveFormatEnum? archiveFormat = ArchiveFormatEnum.Zip)
         {
@@ -83,8 +83,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Gets or Sets Combine
+        /// Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch&#39;s ZIP.
         /// </summary>
+        /// <value>Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch&#39;s ZIP.</value>
         [DataMember(Name = "combine", EmitDefaultValue = true)]
         public bool Combine { get; set; }
 

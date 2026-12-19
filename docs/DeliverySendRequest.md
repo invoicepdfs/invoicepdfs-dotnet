@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Bcc** | **List&lt;string&gt;** | Addresses to copy unseen. | [optional] 
 **Subject** | **string** |  | [optional] 
 **Message** | **string** |  | [optional] 
-**AttachPdf** | **bool** | Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one. | [optional] [default to true]
+**AttachPdf** | **bool** | Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way. | [optional] [default to true]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
