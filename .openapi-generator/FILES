@@ -140,11 +140,6 @@ docs/FileResponse.md
 docs/FilesApi.md
 docs/HealthApi.md
 docs/HealthResponse.md
-docs/ImportCreateRequest.md
-docs/ImportOut.md
-docs/ImportResponse.md
-docs/ImportStatus.md
-docs/ImportsApi.md
 docs/InvoiceAttachmentCreateRequest.md
 docs/InvoiceAttachmentOut.md
 docs/InvoiceAttachmentResponse.md
@@ -278,7 +273,6 @@ src/InvoicePDFs.Test/Api/DocumentAttachmentsApiTests.cs
 src/InvoicePDFs.Test/Api/DocumentsApiTests.cs
 src/InvoicePDFs.Test/Api/FilesApiTests.cs
 src/InvoicePDFs.Test/Api/HealthApiTests.cs
-src/InvoicePDFs.Test/Api/ImportsApiTests.cs
 src/InvoicePDFs.Test/Api/JobsApiTests.cs
 src/InvoicePDFs.Test/Api/LogsApiTests.cs
 src/InvoicePDFs.Test/Api/NumberingSequencesApiTests.cs
@@ -417,10 +411,6 @@ src/InvoicePDFs.Test/Model/ElectronicAddressTests.cs
 src/InvoicePDFs.Test/Model/FileOutTests.cs
 src/InvoicePDFs.Test/Model/FileResponseTests.cs
 src/InvoicePDFs.Test/Model/HealthResponseTests.cs
-src/InvoicePDFs.Test/Model/ImportCreateRequestTests.cs
-src/InvoicePDFs.Test/Model/ImportOutTests.cs
-src/InvoicePDFs.Test/Model/ImportResponseTests.cs
-src/InvoicePDFs.Test/Model/ImportStatusTests.cs
 src/InvoicePDFs.Test/Model/InvoiceAttachmentCreateRequestTests.cs
 src/InvoicePDFs.Test/Model/InvoiceAttachmentOutTests.cs
 src/InvoicePDFs.Test/Model/InvoiceAttachmentResponseTests.cs
@@ -540,7 +530,6 @@ src/InvoicePDFs/Api/DocumentAttachmentsApi.cs
 src/InvoicePDFs/Api/DocumentsApi.cs
 src/InvoicePDFs/Api/FilesApi.cs
 src/InvoicePDFs/Api/HealthApi.cs
-src/InvoicePDFs/Api/ImportsApi.cs
 src/InvoicePDFs/Api/JobsApi.cs
 src/InvoicePDFs/Api/LogsApi.cs
 src/InvoicePDFs/Api/NumberingSequencesApi.cs
@@ -696,10 +685,6 @@ src/InvoicePDFs/Model/ElectronicAddress.cs
 src/InvoicePDFs/Model/FileOut.cs
 src/InvoicePDFs/Model/FileResponse.cs
 src/InvoicePDFs/Model/HealthResponse.cs
-src/InvoicePDFs/Model/ImportCreateRequest.cs
-src/InvoicePDFs/Model/ImportOut.cs
-src/InvoicePDFs/Model/ImportResponse.cs
-src/InvoicePDFs/Model/ImportStatus.cs
 src/InvoicePDFs/Model/InvoiceAttachmentCreateRequest.cs
 src/InvoicePDFs/Model/InvoiceAttachmentOut.cs
 src/InvoicePDFs/Model/InvoiceAttachmentResponse.cs
