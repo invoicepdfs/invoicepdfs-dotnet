@@ -81,10 +81,16 @@ namespace InvoicePDFs.Model
             Done = 1,
 
             /// <summary>
+            /// Enum Pending for value: pending
+            /// </summary>
+            [EnumMember(Value = "pending")]
+            Pending = 2,
+
+            /// <summary>
             /// Enum Skipped for value: skipped
             /// </summary>
             [EnumMember(Value = "skipped")]
-            Skipped = 2
+            Skipped = 3
         }
 
 

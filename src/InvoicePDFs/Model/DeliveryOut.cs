@@ -56,7 +56,8 @@ namespace InvoicePDFs.Model
         /// <param name="status">status (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="sentAt">sentAt.</param>
-        public DeliveryOut(string id = default(string), string invoiceId = default(string), List<string> to = default(List<string>), List<string> cc = default(List<string>), List<string> bcc = default(List<string>), string subject = default(string), string message = default(string), bool attachPdf = default(bool), DeliveryStatus status = default(DeliveryStatus), string createdAt = default(string), string sentAt = default(string))
+        /// <param name="errorMessage">errorMessage.</param>
+        public DeliveryOut(string id = default(string), string invoiceId = default(string), List<string> to = default(List<string>), List<string> cc = default(List<string>), List<string> bcc = default(List<string>), string subject = default(string), string message = default(string), bool attachPdf = default(bool), DeliveryStatus status = default(DeliveryStatus), string createdAt = default(string), string sentAt = default(string), string errorMessage = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -104,6 +105,7 @@ namespace InvoicePDFs.Model
             this.CreatedAt = createdAt;
             this.Message = message;
             this.SentAt = sentAt;
+            this.ErrorMessage = errorMessage;
         }
 
         /// <summary>
@@ -167,6 +169,12 @@ namespace InvoicePDFs.Model
         public string SentAt { get; set; }
 
         /// <summary>
+        /// Gets or Sets ErrorMessage
+        /// </summary>
+        [DataMember(Name = "error_message", EmitDefaultValue = true)]
+        public string ErrorMessage { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -185,6 +193,7 @@ namespace InvoicePDFs.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  SentAt: ").Append(SentAt).Append("\n");
+            sb.Append("  ErrorMessage: ").Append(ErrorMessage).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

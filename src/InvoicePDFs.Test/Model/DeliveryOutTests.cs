@@ -152,5 +152,14 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'SentAt'
         }
+
+        /// <summary>
+        /// Test the property 'ErrorMessage'
+        /// </summary>
+        [Fact]
+        public void ErrorMessageTest()
+        {
+            // TODO unit test for the property 'ErrorMessage'
+        }
     }
 }
