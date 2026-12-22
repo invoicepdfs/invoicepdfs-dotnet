@@ -7813,13 +7813,25 @@ components:
         total:
           amount: amount
           currency: currency
+        gross_subtotal:
+          amount: amount
+          currency: currency
         tax_total:
           amount: amount
           currency: currency
         shipping_total:
           amount: amount
           currency: currency
+        exclusive_tax_total:
+          amount: amount
+          currency: currency
         subtotal:
+          amount: amount
+          currency: currency
+        printed_discount_total:
+          amount: amount
+          currency: currency
+        inclusive_tax_total:
           amount: amount
           currency: currency
       properties:
@@ -7834,6 +7846,14 @@ components:
         shipping_total:
           $ref: '#/components/schemas/Money'
         total:
+          $ref: '#/components/schemas/Money'
+        gross_subtotal:
+          $ref: '#/components/schemas/Money'
+        printed_discount_total:
+          $ref: '#/components/schemas/Money'
+        exclusive_tax_total:
+          $ref: '#/components/schemas/Money'
+        inclusive_tax_total:
           $ref: '#/components/schemas/Money'
       required:
       - discount_total
@@ -9108,13 +9128,25 @@ components:
             total:
               amount: amount
               currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
             tax_total:
               amount: amount
               currency: currency
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             subtotal:
+              amount: amount
+              currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
       properties:
@@ -9974,13 +10006,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -10005,13 +10046,25 @@ components:
             total:
               amount: amount
               currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
             tax_total:
               amount: amount
               currency: currency
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             subtotal:
+              amount: amount
+              currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           template_version: 0
@@ -10194,13 +10247,22 @@ components:
               shipping_total:
                 amount: amount
                 currency: currency
+              exclusive_tax_total:
+                amount: amount
+                currency: currency
               totals_drift:
                 amount: amount
                 currency: currency
               subtotal:
                 amount: amount
                 currency: currency
+              printed_discount_total:
+                amount: amount
+                currency: currency
               recomputed_total:
+                amount: amount
+                currency: currency
+              inclusive_tax_total:
                 amount: amount
                 currency: currency
             locale: locale
@@ -10225,13 +10287,25 @@ components:
               total:
                 amount: amount
                 currency: currency
+              gross_subtotal:
+                amount: amount
+                currency: currency
               tax_total:
                 amount: amount
                 currency: currency
               shipping_total:
                 amount: amount
                 currency: currency
+              exclusive_tax_total:
+                amount: amount
+                currency: currency
               subtotal:
+                amount: amount
+                currency: currency
+              printed_discount_total:
+                amount: amount
+                currency: currency
+              inclusive_tax_total:
                 amount: amount
                 currency: currency
             template_version: 0
@@ -10431,13 +10505,22 @@ components:
           shipping_total:
             amount: amount
             currency: currency
+          exclusive_tax_total:
+            amount: amount
+            currency: currency
           totals_drift:
             amount: amount
             currency: currency
           subtotal:
             amount: amount
             currency: currency
+          printed_discount_total:
+            amount: amount
+            currency: currency
           recomputed_total:
+            amount: amount
+            currency: currency
+          inclusive_tax_total:
             amount: amount
             currency: currency
         locale: locale
@@ -11186,13 +11269,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -11598,13 +11690,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -11643,13 +11744,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -12404,13 +12514,22 @@ components:
         shipping_total:
           amount: amount
           currency: currency
+        exclusive_tax_total:
+          amount: amount
+          currency: currency
         totals_drift:
           amount: amount
           currency: currency
         subtotal:
           amount: amount
           currency: currency
+        printed_discount_total:
+          amount: amount
+          currency: currency
         recomputed_total:
+          amount: amount
+          currency: currency
+        inclusive_tax_total:
           amount: amount
           currency: currency
       properties:
@@ -12431,6 +12550,12 @@ components:
         recomputed_total:
           $ref: '#/components/schemas/MoneyOut'
         totals_drift:
+          $ref: '#/components/schemas/MoneyOut'
+        printed_discount_total:
+          $ref: '#/components/schemas/MoneyOut'
+        exclusive_tax_total:
+          $ref: '#/components/schemas/MoneyOut'
+        inclusive_tax_total:
           $ref: '#/components/schemas/MoneyOut'
       required:
       - discount_total
@@ -13940,13 +14065,25 @@ components:
           total:
             amount: amount
             currency: currency
+          gross_subtotal:
+            amount: amount
+            currency: currency
           tax_total:
             amount: amount
             currency: currency
           shipping_total:
             amount: amount
             currency: currency
+          exclusive_tax_total:
+            amount: amount
+            currency: currency
           subtotal:
+            amount: amount
+            currency: currency
+          printed_discount_total:
+            amount: amount
+            currency: currency
+          inclusive_tax_total:
             amount: amount
             currency: currency
         template_version: 0
@@ -14045,13 +14182,25 @@ components:
             total:
               amount: amount
               currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
             tax_total:
               amount: amount
               currency: currency
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             subtotal:
+              amount: amount
+              currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           template_version: 0

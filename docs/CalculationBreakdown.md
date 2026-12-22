@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **TaxTotal** | [**Money**](Money.md) |  | 
 **ShippingTotal** | [**Money**](Money.md) |  | 
 **Total** | [**Money**](Money.md) |  | 
+**GrossSubtotal** | [**Money**](Money.md) |  | [optional] 
+**PrintedDiscountTotal** | [**Money**](Money.md) |  | [optional] 
+**ExclusiveTaxTotal** | [**Money**](Money.md) |  | [optional] 
+**InclusiveTaxTotal** | [**Money**](Money.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -48,7 +48,10 @@ namespace InvoicePDFs.Model
         /// <param name="total">total (required).</param>
         /// <param name="recomputedTotal">recomputedTotal.</param>
         /// <param name="totalsDrift">totalsDrift.</param>
-        public InvoiceTotalsOut(MoneyOut grossSubtotal = default(MoneyOut), MoneyOut subtotal = default(MoneyOut), MoneyOut discountTotal = default(MoneyOut), MoneyOut documentDiscountTotal = default(MoneyOut), MoneyOut taxTotal = default(MoneyOut), MoneyOut shippingTotal = default(MoneyOut), MoneyOut total = default(MoneyOut), MoneyOut recomputedTotal = default(MoneyOut), MoneyOut totalsDrift = default(MoneyOut))
+        /// <param name="printedDiscountTotal">printedDiscountTotal.</param>
+        /// <param name="exclusiveTaxTotal">exclusiveTaxTotal.</param>
+        /// <param name="inclusiveTaxTotal">inclusiveTaxTotal.</param>
+        public InvoiceTotalsOut(MoneyOut grossSubtotal = default(MoneyOut), MoneyOut subtotal = default(MoneyOut), MoneyOut discountTotal = default(MoneyOut), MoneyOut documentDiscountTotal = default(MoneyOut), MoneyOut taxTotal = default(MoneyOut), MoneyOut shippingTotal = default(MoneyOut), MoneyOut total = default(MoneyOut), MoneyOut recomputedTotal = default(MoneyOut), MoneyOut totalsDrift = default(MoneyOut), MoneyOut printedDiscountTotal = default(MoneyOut), MoneyOut exclusiveTaxTotal = default(MoneyOut), MoneyOut inclusiveTaxTotal = default(MoneyOut))
         {
             // to ensure "subtotal" is required (not null)
             if (subtotal == null)
@@ -84,6 +87,9 @@ namespace InvoicePDFs.Model
             this.DocumentDiscountTotal = documentDiscountTotal;
             this.RecomputedTotal = recomputedTotal;
             this.TotalsDrift = totalsDrift;
+            this.PrintedDiscountTotal = printedDiscountTotal;
+            this.ExclusiveTaxTotal = exclusiveTaxTotal;
+            this.InclusiveTaxTotal = inclusiveTaxTotal;
         }
 
         /// <summary>
@@ -141,6 +147,24 @@ namespace InvoicePDFs.Model
         public MoneyOut TotalsDrift { get; set; }
 
         /// <summary>
+        /// Gets or Sets PrintedDiscountTotal
+        /// </summary>
+        [DataMember(Name = "printed_discount_total", EmitDefaultValue = true)]
+        public MoneyOut PrintedDiscountTotal { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExclusiveTaxTotal
+        /// </summary>
+        [DataMember(Name = "exclusive_tax_total", EmitDefaultValue = true)]
+        public MoneyOut ExclusiveTaxTotal { get; set; }
+
+        /// <summary>
+        /// Gets or Sets InclusiveTaxTotal
+        /// </summary>
+        [DataMember(Name = "inclusive_tax_total", EmitDefaultValue = true)]
+        public MoneyOut InclusiveTaxTotal { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -157,6 +181,9 @@ namespace InvoicePDFs.Model
             sb.Append("  Total: ").Append(Total).Append("\n");
             sb.Append("  RecomputedTotal: ").Append(RecomputedTotal).Append("\n");
             sb.Append("  TotalsDrift: ").Append(TotalsDrift).Append("\n");
+            sb.Append("  PrintedDiscountTotal: ").Append(PrintedDiscountTotal).Append("\n");
+            sb.Append("  ExclusiveTaxTotal: ").Append(ExclusiveTaxTotal).Append("\n");
+            sb.Append("  InclusiveTaxTotal: ").Append(InclusiveTaxTotal).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

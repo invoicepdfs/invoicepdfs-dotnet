@@ -107,5 +107,41 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'Total'
         }
+
+        /// <summary>
+        /// Test the property 'GrossSubtotal'
+        /// </summary>
+        [Fact]
+        public void GrossSubtotalTest()
+        {
+            // TODO unit test for the property 'GrossSubtotal'
+        }
+
+        /// <summary>
+        /// Test the property 'PrintedDiscountTotal'
+        /// </summary>
+        [Fact]
+        public void PrintedDiscountTotalTest()
+        {
+            // TODO unit test for the property 'PrintedDiscountTotal'
+        }
+
+        /// <summary>
+        /// Test the property 'ExclusiveTaxTotal'
+        /// </summary>
+        [Fact]
+        public void ExclusiveTaxTotalTest()
+        {
+            // TODO unit test for the property 'ExclusiveTaxTotal'
+        }
+
+        /// <summary>
+        /// Test the property 'InclusiveTaxTotal'
+        /// </summary>
+        [Fact]
+        public void InclusiveTaxTotalTest()
+        {
+            // TODO unit test for the property 'InclusiveTaxTotal'
+        }
     }
 }
