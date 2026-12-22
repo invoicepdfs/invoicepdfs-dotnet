@@ -9650,6 +9650,7 @@ components:
       title: DocumentCustomFieldInput
       type: object
     DocumentDiscountInput:
+      additionalProperties: false
       example:
         reason: reason
         type: percentage
@@ -10306,6 +10307,7 @@ components:
       title: DocumentIssueStep
       type: object
     DocumentLineItemInput:
+      additionalProperties: false
       example:
         unit: unit
         quantity: "2"
@@ -10373,6 +10375,7 @@ components:
       title: DocumentLineItemInput
       type: object
     DocumentLineItemTaxInput:
+      additionalProperties: false
       example:
         inclusive: false
         rate: "8.875"
@@ -11944,6 +11947,7 @@ components:
       title: InvoiceCustomFieldInput
       type: object
     InvoiceDiscountInput:
+      additionalProperties: false
       example:
         reason: reason
         type: percentage
@@ -12190,6 +12194,7 @@ components:
       title: InvoiceDraftRequest
       type: object
     InvoiceLineItemInput:
+      additionalProperties: false
       example:
         unit: unit
         quantity: "2"
@@ -12260,6 +12265,7 @@ components:
       title: InvoiceLineItemInput
       type: object
     InvoiceLineItemTaxInput:
+      additionalProperties: false
       example:
         tax_rate_id: tax_rate_id
         inclusive: false
@@ -12582,6 +12588,7 @@ components:
       title: JobsListResponse
       type: object
     LineItemDiscountInput:
+      additionalProperties: false
       example:
         reason: reason
         type: percentage
@@ -12606,6 +12613,7 @@ components:
       title: LineItemDiscountInput
       type: object
     LineItemTaxInput:
+      additionalProperties: false
       example:
         tax_rate_id: tax_rate_id
         inclusive: false
@@ -14110,6 +14118,7 @@ components:
       title: SimpleBoolResponse
       type: object
     StandardLineItemInput:
+      additionalProperties: false
       description: "A fully priced line: unit, price, tax, discount and SKU."
       example:
         unit: unit
@@ -14316,6 +14325,7 @@ components:
       title: StatsResponse
       type: object
     TaxCategory:
+      additionalProperties: false
       description: |-
         How a tax is treated, as opposed to what it is called.
 
