@@ -56,7 +56,7 @@ namespace InvoicePDFs.Model
         /// <param name="id">id (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public BusinessProfileOut(string legalName = default(string), string displayName = default(string), string contactName = default(string), string email = default(string), string phone = default(string), string website = default(string), string taxId = default(string), PostalAddress address = default(PostalAddress), InvoiceBankAccountInput bankAccount = default(InvoiceBankAccountInput), ElectronicAddress electronicAddress = default(ElectronicAddress), string defaultCurrency = default(string), string defaultLocale = default(string), string defaultTimezone = default(string), string logoFileId = default(string), string id = default(string), string createdAt = default(string), string updatedAt = default(string))
+        public BusinessProfileOut(string legalName = default(string), string displayName = default(string), string contactName = default(string), string email = default(string), string phone = default(string), string website = default(string), string taxId = default(string), StoredPostalAddress address = default(StoredPostalAddress), InvoiceBankAccountInput bankAccount = default(InvoiceBankAccountInput), ElectronicAddress electronicAddress = default(ElectronicAddress), string defaultCurrency = default(string), string defaultLocale = default(string), string defaultTimezone = default(string), string logoFileId = default(string), string id = default(string), string createdAt = default(string), string updatedAt = default(string))
         {
             // to ensure "legalName" is required (not null)
             if (legalName == null)
@@ -145,7 +145,7 @@ namespace InvoicePDFs.Model
         /// Gets or Sets Address
         /// </summary>
         [DataMember(Name = "address", EmitDefaultValue = true)]
-        public PostalAddress Address { get; set; }
+        public StoredPostalAddress Address { get; set; }
 
         /// <summary>
         /// Gets or Sets BankAccount

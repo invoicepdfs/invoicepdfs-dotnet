@@ -209,6 +209,7 @@ docs/StatsCounts.md
 docs/StatsOverview.md
 docs/StatsRecentInvoice.md
 docs/StatsResponse.md
+docs/StoredPostalAddress.md
 docs/TaxCategory.md
 docs/TaxRateCreateRequest.md
 docs/TaxRateOut.md
@@ -472,6 +473,7 @@ src/InvoicePDFs.Test/Model/StatsCountsTests.cs
 src/InvoicePDFs.Test/Model/StatsOverviewTests.cs
 src/InvoicePDFs.Test/Model/StatsRecentInvoiceTests.cs
 src/InvoicePDFs.Test/Model/StatsResponseTests.cs
+src/InvoicePDFs.Test/Model/StoredPostalAddressTests.cs
 src/InvoicePDFs.Test/Model/TaxCategoryTests.cs
 src/InvoicePDFs.Test/Model/TaxRateCreateRequestTests.cs
 src/InvoicePDFs.Test/Model/TaxRateOutTests.cs
@@ -746,6 +748,7 @@ src/InvoicePDFs/Model/StatsCounts.cs
 src/InvoicePDFs/Model/StatsOverview.cs
 src/InvoicePDFs/Model/StatsRecentInvoice.cs
 src/InvoicePDFs/Model/StatsResponse.cs
+src/InvoicePDFs/Model/StoredPostalAddress.cs
 src/InvoicePDFs/Model/TaxCategory.cs
 src/InvoicePDFs/Model/TaxRateCreateRequest.cs
 src/InvoicePDFs/Model/TaxRateOut.cs

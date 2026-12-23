@@ -51,7 +51,7 @@ namespace InvoicePDFs.Model
         /// <param name="id">id (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public CustomerOut(string name = default(string), string contactName = default(string), string email = default(string), string phone = default(string), string taxId = default(string), PostalAddress billingAddress = default(PostalAddress), PostalAddress shippingAddress = default(PostalAddress), ElectronicAddress electronicAddress = default(ElectronicAddress), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), string id = default(string), string createdAt = default(string), string updatedAt = default(string))
+        public CustomerOut(string name = default(string), string contactName = default(string), string email = default(string), string phone = default(string), string taxId = default(string), StoredPostalAddress billingAddress = default(StoredPostalAddress), StoredPostalAddress shippingAddress = default(StoredPostalAddress), ElectronicAddress electronicAddress = default(ElectronicAddress), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), string id = default(string), string createdAt = default(string), string updatedAt = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -123,13 +123,13 @@ namespace InvoicePDFs.Model
         /// Gets or Sets BillingAddress
         /// </summary>
         [DataMember(Name = "billing_address", EmitDefaultValue = true)]
-        public PostalAddress BillingAddress { get; set; }
+        public StoredPostalAddress BillingAddress { get; set; }
 
         /// <summary>
         /// Gets or Sets ShippingAddress
         /// </summary>
         [DataMember(Name = "shipping_address", EmitDefaultValue = true)]
-        public PostalAddress ShippingAddress { get; set; }
+        public StoredPostalAddress ShippingAddress { get; set; }
 
         /// <summary>
         /// Gets or Sets ElectronicAddress

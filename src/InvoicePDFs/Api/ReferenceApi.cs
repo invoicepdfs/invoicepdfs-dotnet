@@ -30,7 +30,7 @@ namespace InvoicePDFs.Api
         /// List Countries
         /// </summary>
         /// <remarks>
-        /// The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -41,7 +41,7 @@ namespace InvoicePDFs.Api
         /// List Countries
         /// </summary>
         /// <remarks>
-        /// The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -228,7 +228,7 @@ namespace InvoicePDFs.Api
         /// List Countries
         /// </summary>
         /// <remarks>
-        /// The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -240,7 +240,7 @@ namespace InvoicePDFs.Api
         /// List Countries
         /// </summary>
         /// <remarks>
-        /// The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -552,7 +552,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Countries The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// List Countries The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -564,7 +564,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Countries The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// List Countries The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -613,7 +613,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Countries The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// List Countries The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -626,7 +626,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// List Countries The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        /// List Countries The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>

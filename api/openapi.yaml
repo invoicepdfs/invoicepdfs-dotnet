@@ -5166,7 +5166,8 @@ paths:
       description: |-
         The country codes accepted anywhere an address is given.
 
-        ISO 3166-1 alpha-2.
+        All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other
+        value in an address's `country` is refused with a 422.
       operationId: list_countries
       responses:
         "200":
@@ -7574,7 +7575,7 @@ components:
           nullable: true
           type: string
         address:
-          $ref: '#/components/schemas/PostalAddress'
+          $ref: '#/components/schemas/StoredPostalAddress'
         bank_account:
           $ref: '#/components/schemas/InvoiceBankAccountInput'
         electronic_address:
@@ -8421,9 +8422,9 @@ components:
           nullable: true
           type: string
         billing_address:
-          $ref: '#/components/schemas/PostalAddress'
+          $ref: '#/components/schemas/StoredPostalAddress'
         shipping_address:
-          $ref: '#/components/schemas/PostalAddress'
+          $ref: '#/components/schemas/StoredPostalAddress'
         electronic_address:
           $ref: '#/components/schemas/ElectronicAddress'
         metadata:
@@ -14472,6 +14473,40 @@ components:
       required:
       - data
       title: StatsResponse
+      type: object
+    StoredPostalAddress:
+      description: An address as saved. One stored before codes were enforced may
+        carry a name.
+      example:
+        country: country
+        city: city
+        state: state
+        postal_code: postal_code
+        line2: line2
+        line1: 1 Main St
+      properties:
+        line1:
+          example: 1 Main St
+          title: Line1
+          type: string
+        line2:
+          nullable: true
+          type: string
+        city:
+          nullable: true
+          type: string
+        state:
+          nullable: true
+          type: string
+        postal_code:
+          nullable: true
+          type: string
+        country:
+          nullable: true
+          type: string
+      required:
+      - line1
+      title: StoredPostalAddress
       type: object
     TaxCategory:
       additionalProperties: false

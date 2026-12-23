@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **Email** | **string** |  | [optional] 
 **Phone** | **string** |  | [optional] 
 **TaxId** | **string** |  | [optional] 
-**BillingAddress** | [**PostalAddress**](PostalAddress.md) |  | [optional] 
-**ShippingAddress** | [**PostalAddress**](PostalAddress.md) |  | [optional] 
+**BillingAddress** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
+**ShippingAddress** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
 **ElectronicAddress** | [**ElectronicAddress**](ElectronicAddress.md) |  | [optional] 
 **Metadata** | **Dictionary&lt;string, Object&gt;** |  | [optional] 
 **Id** | **string** |  | 
