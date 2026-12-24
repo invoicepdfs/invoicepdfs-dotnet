@@ -94,7 +94,11 @@ paths:
       - auth
       x-visibility: public
     patch:
-      description: Update the authenticated account's name or email.
+      description: |-
+        Update the authenticated account's name.
+
+        The email is the sign-in address: a request that carries `email` is refused
+        whole with 422, and nothing in it is applied.
       operationId: update_current_user
       requestBody:
         content:
@@ -6393,8 +6397,11 @@ components:
       type: object
     AuthMeAccount:
       example:
+        email_verified: false
         name: name
+        created_at: created_at
         id: id
+        email: email
         plan_id: plan_id
         plan_name: plan_name
       properties:
@@ -6404,6 +6411,18 @@ components:
         name:
           title: Name
           type: string
+        email:
+          nullable: true
+          type: string
+        email_verified:
+          default: false
+          description: Whether a Google or password sign-in has shown this account's
+            email verified.
+          title: Email Verified
+          type: boolean
+        created_at:
+          title: Created At
+          type: string
         plan_id:
           title: Plan Id
           type: string
@@ -6411,6 +6430,7 @@ components:
           title: Plan Name
           type: string
       required:
+      - created_at
       - id
       - name
       - plan_id
@@ -6420,8 +6440,11 @@ components:
     AuthMeData:
       example:
         account:
+          email_verified: false
           name: name
+          created_at: created_at
           id: id
+          email: email
           plan_id: plan_id
           plan_name: plan_name
       properties:
@@ -6450,8 +6473,11 @@ components:
       example:
         data:
           account:
+            email_verified: false
             name: name
+            created_at: created_at
             id: id
+            email: email
             plan_id: plan_id
             plan_name: plan_name
       properties:

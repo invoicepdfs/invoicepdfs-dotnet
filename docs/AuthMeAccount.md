@@ -6,6 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Name** | **string** |  | 
+**Email** | **string** |  | [optional] 
+**EmailVerified** | **bool** | Whether a Google or password sign-in has shown this account&#39;s email verified. | [optional] [default to false]
+**CreatedAt** | **string** |  | 
 **PlanId** | **string** |  | 
 **PlanName** | **string** |  | 
 

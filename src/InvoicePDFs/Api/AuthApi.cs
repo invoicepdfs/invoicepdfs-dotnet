@@ -187,7 +187,7 @@ namespace InvoicePDFs.Api
         /// Update Current User
         /// </summary>
         /// <remarks>
-        /// Update the authenticated account&#39;s name or email.
+        /// Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -199,7 +199,7 @@ namespace InvoicePDFs.Api
         /// Update Current User
         /// </summary>
         /// <remarks>
-        /// Update the authenticated account&#39;s name or email.
+        /// Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -390,7 +390,7 @@ namespace InvoicePDFs.Api
         /// Update Current User
         /// </summary>
         /// <remarks>
-        /// Update the authenticated account&#39;s name or email.
+        /// Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -403,7 +403,7 @@ namespace InvoicePDFs.Api
         /// Update Current User
         /// </summary>
         /// <remarks>
-        /// Update the authenticated account&#39;s name or email.
+        /// Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -1538,7 +1538,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Current User Update the authenticated account&#39;s name or email.
+        /// Update Current User Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -1551,7 +1551,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Current User Update the authenticated account&#39;s name or email.
+        /// Update Current User Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -1615,7 +1615,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Current User Update the authenticated account&#39;s name or email.
+        /// Update Current User Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>
@@ -1629,7 +1629,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Update Current User Update the authenticated account&#39;s name or email.
+        /// Update Current User Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authMePatchRequest"></param>

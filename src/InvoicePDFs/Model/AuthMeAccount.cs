@@ -41,9 +41,12 @@ namespace InvoicePDFs.Model
         /// </summary>
         /// <param name="id">id (required).</param>
         /// <param name="name">name (required).</param>
+        /// <param name="email">email.</param>
+        /// <param name="emailVerified">Whether a Google or password sign-in has shown this account&#39;s email verified. (default to false).</param>
+        /// <param name="createdAt">createdAt (required).</param>
         /// <param name="planId">planId (required).</param>
         /// <param name="planName">planName (required).</param>
-        public AuthMeAccount(string id = default(string), string name = default(string), string planId = default(string), string planName = default(string))
+        public AuthMeAccount(string id = default(string), string name = default(string), string email = default(string), bool emailVerified = false, string createdAt = default(string), string planId = default(string), string planName = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -57,6 +60,12 @@ namespace InvoicePDFs.Model
                 throw new ArgumentNullException("name is a required property for AuthMeAccount and cannot be null");
             }
             this.Name = name;
+            // to ensure "createdAt" is required (not null)
+            if (createdAt == null)
+            {
+                throw new ArgumentNullException("createdAt is a required property for AuthMeAccount and cannot be null");
+            }
+            this.CreatedAt = createdAt;
             // to ensure "planId" is required (not null)
             if (planId == null)
             {
@@ -69,6 +78,8 @@ namespace InvoicePDFs.Model
                 throw new ArgumentNullException("planName is a required property for AuthMeAccount and cannot be null");
             }
             this.PlanName = planName;
+            this.Email = email;
+            this.EmailVerified = emailVerified;
         }
 
         /// <summary>
@@ -82,6 +93,25 @@ namespace InvoicePDFs.Model
         /// </summary>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Email
+        /// </summary>
+        [DataMember(Name = "email", EmitDefaultValue = true)]
+        public string Email { get; set; }
+
+        /// <summary>
+        /// Whether a Google or password sign-in has shown this account&#39;s email verified.
+        /// </summary>
+        /// <value>Whether a Google or password sign-in has shown this account&#39;s email verified.</value>
+        [DataMember(Name = "email_verified", EmitDefaultValue = true)]
+        public bool EmailVerified { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CreatedAt
+        /// </summary>
+        [DataMember(Name = "created_at", IsRequired = true, EmitDefaultValue = true)]
+        public string CreatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets PlanId
@@ -105,6 +135,9 @@ namespace InvoicePDFs.Model
             sb.Append("class AuthMeAccount {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Email: ").Append(Email).Append("\n");
+            sb.Append("  EmailVerified: ").Append(EmailVerified).Append("\n");
+            sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  PlanId: ").Append(PlanId).Append("\n");
             sb.Append("  PlanName: ").Append(PlanName).Append("\n");
             sb.Append("}\n");

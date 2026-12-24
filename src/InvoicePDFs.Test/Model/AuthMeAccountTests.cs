@@ -73,6 +73,33 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Email'
+        /// </summary>
+        [Fact]
+        public void EmailTest()
+        {
+            // TODO unit test for the property 'Email'
+        }
+
+        /// <summary>
+        /// Test the property 'EmailVerified'
+        /// </summary>
+        [Fact]
+        public void EmailVerifiedTest()
+        {
+            // TODO unit test for the property 'EmailVerified'
+        }
+
+        /// <summary>
+        /// Test the property 'CreatedAt'
+        /// </summary>
+        [Fact]
+        public void CreatedAtTest()
+        {
+            // TODO unit test for the property 'CreatedAt'
+        }
+
+        /// <summary>
         /// Test the property 'PlanId'
         /// </summary>
         [Fact]
