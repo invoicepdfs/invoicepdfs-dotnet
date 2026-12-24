@@ -172,7 +172,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery
         /// </summary>
         /// <remarks>
-        /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -184,7 +184,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery
         /// </summary>
         /// <remarks>
-        /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -429,7 +429,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery
         /// </summary>
         /// <remarks>
-        /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -442,7 +442,7 @@ namespace InvoicePDFs.Api
         /// Retry Webhook Delivery
         /// </summary>
         /// <remarks>
-        /// Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -1598,7 +1598,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Retry Webhook Delivery Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -1611,7 +1611,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Retry Webhook Delivery Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -1674,7 +1674,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Retry Webhook Delivery Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>
@@ -1688,7 +1688,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Retry Webhook Delivery Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
+        /// Retry Webhook Delivery Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by &#x60;test_webhook_endpoint&#x60;. Resets the attempt counter on the same delivery and dispatches it now: a &#x60;retrying&#x60; delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already &#x60;delivered&#x60;, when its endpoint is disabled (&#x60;is_active&#x60; false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use &#x60;retry_delivery&#x60;.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deliveryId">The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.</param>

@@ -595,7 +595,7 @@ catch (ApiException e)
 
 Retry Webhook Delivery
 
-Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by `test_webhook_endpoint`.  Refused with 409 in any other status. To re-send an email, use `retry_delivery`.
+Send a pending, retrying or failed webhook delivery again, immediately.  Includes a delivery created by `test_webhook_endpoint`. Resets the attempt counter on the same delivery and dispatches it now: a `retrying` delivery is sent at once instead of waiting for its next scheduled attempt, and if this attempt fails the retry schedule starts again from the beginning.  Refused with 409 when the delivery is already `delivered`, when its endpoint is disabled (`is_active` false; enable it first), or while another attempt at the same delivery is in progress. To re-send an email, use `retry_delivery`.
 
 ### Example
 ```csharp

@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost*
 
 Download Document Xml
 
-The e-invoicing XML for a document already stored here.  Reads `data_json` directly rather than going through the render path's reconstruction: the status, the logo and the source document's number are all attached there for the *PDF*, and none of them belong in the XML. The credit note's BG-3 reference is already in the stored payload, resolved when the document was written.
+The e-invoicing XML for a document already stored here.  Use it to get the file to send through a Peppol access point or to a German public buyer. The XML is only produced for a document that passes the `profile`'s check, the one `validate_compliance` runs on the document's `data`; warnings do not block.  Returns the XML itself (`application/xml`), named after the document number and profile. A document that fails the check is a 422 `compliance_failed` producing no XML, whose `details` list every fatal violation (`rule`, `path`, `message`, `severity`, `ruleset`). Any other 422 explains a refusal: an unknown `profile`, a document type with no e-invoice form, or a document that states no `tax_scheme`.
 
 ### Example
 ```csharp
@@ -111,7 +111,7 @@ catch (ApiException e)
 
 Render Document Xml
 
-Produce the e-invoicing XML for a document supplied inline, without saving a document.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as `validate_compliance`, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use `download_document_xml`.  The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`, CII for Factur-X and `xrechnung_cii` — so it is not a separate input.  Returns the XML itself (`application/xml`), named after the document number and profile. A 422 explains a refusal: an unknown `profile`, a `document_type` with no e-invoice form (invoices and credit notes have one), a document that states no `tax_scheme`, or invalid arithmetic.
+Produce the e-invoicing XML for a document supplied inline, without saving a document.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as `validate_compliance` and runs the same check: the XML is only produced for a document that passes it. Warnings do not block. For a document stored here, use `download_document_xml`.  The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`, CII for Factur-X and `xrechnung_cii` — so it is not a separate input.  Returns the XML itself (`application/xml`), named after the document number and profile. A document that fails the check is a 422 `compliance_failed` producing no XML, whose `details` list every fatal violation (`rule`, `path`, `message`, `severity`, `ruleset`). Any other 422 explains a refusal: an unknown `profile`, a `document_type` with no e-invoice form (invoices and credit notes have one), a document that states no `tax_scheme`, or invalid arithmetic.
 
 ### Example
 ```csharp
