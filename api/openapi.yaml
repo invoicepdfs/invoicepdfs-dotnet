@@ -2235,7 +2235,9 @@ paths:
         Use it when you hold the document yourself: pass the whole document — seller,
         buyer, line items — in `data` and the design in `template`, with no
         customer, business profile or stored document needed. To render a document
-        stored here, use `create_document_render`. Each call counts one render
+        stored here, use `create_document_render`. `seller` and `buyer` keep their
+        meaning on every type: a `purchase_order` is issued by its `buyer` and sent
+        to its `seller`, the supplier. Each call counts one render
         against the monthly quota; at the limit it is refused with 429
         `quota_exceeded`. Check a body first with `validate_document` or
         `calculate_document`, which cost nothing.
@@ -9592,15 +9594,17 @@ components:
           type: string
         business_profile_id:
           description: "The `id` of the business profile to issue as (starts `biz_`):\
-            \ the seller printed on the document. An id not on your account is refused\
-            \ with 404."
+            \ the seller printed on the document, or the buyer on a `purchase_order`,\
+            \ which you send to a supplier. An id not on your account is refused with\
+            \ 404."
           example: biz_01ABC
           title: Business Profile Id
           type: string
         customer_id:
-          description: "The `id` of the stored customer to bill (starts `cus_`): the\
-            \ buyer printed on the document, with their billing address. An id not\
-            \ on your account is refused with 404."
+          description: "The `id` of the stored customer the document is addressed\
+            \ to (starts `cus_`): the buyer printed on the document, with their billing\
+            \ address, or the supplier on a `purchase_order`. An id not on your account\
+            \ is refused with 404."
           example: cus_01XYZ
           title: Customer Id
           type: string

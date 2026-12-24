@@ -108,8 +108,8 @@ namespace InvoicePDFs.Model
         /// <param name="dueDate">dueDate.</param>
         /// <param name="currency">Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. (required).</param>
         /// <param name="locale">locale.</param>
-        /// <param name="businessProfileId">The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404. (required).</param>
-        /// <param name="customerId">The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404. (required).</param>
+        /// <param name="businessProfileId">The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document, or the buyer on a &#x60;purchase_order&#x60;, which you send to a supplier. An id not on your account is refused with 404. (required).</param>
+        /// <param name="customerId">The &#x60;id&#x60; of the stored customer the document is addressed to (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address, or the supplier on a &#x60;purchase_order&#x60;. An id not on your account is refused with 404. (required).</param>
         /// <param name="sourceDocumentId">sourceDocumentId.</param>
         /// <param name="reason">reason.</param>
         /// <param name="shipTo">shipTo.</param>
@@ -212,17 +212,17 @@ namespace InvoicePDFs.Model
         public string Locale { get; set; }
 
         /// <summary>
-        /// The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404.
+        /// The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document, or the buyer on a &#x60;purchase_order&#x60;, which you send to a supplier. An id not on your account is refused with 404.
         /// </summary>
-        /// <value>The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404.</value>
+        /// <value>The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document, or the buyer on a &#x60;purchase_order&#x60;, which you send to a supplier. An id not on your account is refused with 404.</value>
         /// <example>biz_01ABC</example>
         [DataMember(Name = "business_profile_id", IsRequired = true, EmitDefaultValue = true)]
         public string BusinessProfileId { get; set; }
 
         /// <summary>
-        /// The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.
+        /// The &#x60;id&#x60; of the stored customer the document is addressed to (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address, or the supplier on a &#x60;purchase_order&#x60;. An id not on your account is refused with 404.
         /// </summary>
-        /// <value>The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.</value>
+        /// <value>The &#x60;id&#x60; of the stored customer the document is addressed to (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address, or the supplier on a &#x60;purchase_order&#x60;. An id not on your account is refused with 404.</value>
         /// <example>cus_01XYZ</example>
         [DataMember(Name = "customer_id", IsRequired = true, EmitDefaultValue = true)]
         public string CustomerId { get; set; }

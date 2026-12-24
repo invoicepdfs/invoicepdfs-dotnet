@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **DueDate** | **DateOnly** |  | [optional] 
 **Currency** | **string** | Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. | 
 **Locale** | **string** |  | [optional] 
-**BusinessProfileId** | **string** | The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404. | 
-**CustomerId** | **string** | The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404. | 
+**BusinessProfileId** | **string** | The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document, or the buyer on a &#x60;purchase_order&#x60;, which you send to a supplier. An id not on your account is refused with 404. | 
+**CustomerId** | **string** | The &#x60;id&#x60; of the stored customer the document is addressed to (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address, or the supplier on a &#x60;purchase_order&#x60;. An id not on your account is refused with 404. | 
 **SourceDocumentId** | **string** |  | [optional] 
 **Reason** | **string** |  | [optional] 
 **ShipTo** | [**PostalAddress**](PostalAddress.md) |  | [optional] 
