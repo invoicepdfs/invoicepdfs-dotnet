@@ -128,6 +128,8 @@ paths:
 
         The client authenticates with Firebase (email/password, Google, etc.)
         and sends the resulting ID token here to create an InvoicePDFs account.
+        The token's email must be verified (403 `email_not_verified` otherwise),
+        and the account is named from the token; `name` is ignored.
       operationId: register
       requestBody:
         content:
@@ -159,7 +161,8 @@ paths:
 
         Use this on login: the client authenticates with Firebase, sends the ID
         token here, and receives the InvoicePDFs account details. The Firebase
-        token itself is used as the Bearer token for subsequent API calls.
+        token itself is used as the Bearer token for subsequent API calls. The
+        token's email must be verified (403 `email_not_verified` otherwise).
       operationId: exchange_auth_token
       requestBody:
         content:
