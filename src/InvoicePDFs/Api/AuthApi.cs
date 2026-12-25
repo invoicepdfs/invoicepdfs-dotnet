@@ -141,7 +141,7 @@ namespace InvoicePDFs.Api
         /// Request Password Reset
         /// </summary>
         /// <remarks>
-        /// Send a password reset email via Firebase.
+        /// Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -153,7 +153,7 @@ namespace InvoicePDFs.Api
         /// Request Password Reset
         /// </summary>
         /// <remarks>
-        /// Send a password reset email via Firebase.
+        /// Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -340,7 +340,7 @@ namespace InvoicePDFs.Api
         /// Request Password Reset
         /// </summary>
         /// <remarks>
-        /// Send a password reset email via Firebase.
+        /// Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -353,7 +353,7 @@ namespace InvoicePDFs.Api
         /// Request Password Reset
         /// </summary>
         /// <remarks>
-        /// Send a password reset email via Firebase.
+        /// Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -1246,7 +1246,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Request Password Reset Send a password reset email via Firebase.
+        /// Request Password Reset Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -1259,7 +1259,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Request Password Reset Send a password reset email via Firebase.
+        /// Request Password Reset Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -1317,7 +1317,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Request Password Reset Send a password reset email via Firebase.
+        /// Request Password Reset Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
@@ -1331,7 +1331,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Request Password Reset Send a password reset email via Firebase.
+        /// Request Password Reset Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authForgotPasswordRequest"></param>
