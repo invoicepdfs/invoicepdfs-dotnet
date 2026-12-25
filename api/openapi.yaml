@@ -7257,6 +7257,7 @@ components:
       example:
         accent_color: '#06B6D4'
         hide_invoicepdfs_branding: false
+        show_header_total: true
         name: Acme Corp
         font_family: font_family
         header_text: header_text
@@ -7306,6 +7307,15 @@ components:
             elsewhere it has no effect.
           title: Hide Invoicepdfs Branding
           type: boolean
+        show_header_total:
+          default: true
+          description: "Print the total in the header of the first page, beside the\
+            \ document number and dates. false leaves it out; the totals table after\
+            \ the line items always shows the total. Default true. Has no effect on\
+            \ a template without a header total, such as `tpl_refined`, or on a delivery\
+            \ note, which prints no amounts."
+          title: Show Header Total
+          type: boolean
         is_default:
           default: false
           description: "true makes this the profile documents use when they name none,\
@@ -7319,18 +7329,19 @@ components:
       type: object
     BrandingProfileOut:
       example:
-        accent_color: accent_color
         hide_invoicepdfs_branding: true
-        updated_at: updated_at
+        show_header_total: true
         logo_file_id: logo_file_id
-        name: name
         created_at: created_at
-        id: id
-        font_family: font_family
         header_text: header_text
         footer_text: footer_text
         is_default: true
         primary_color: primary_color
+        accent_color: accent_color
+        updated_at: updated_at
+        name: name
+        id: id
+        font_family: font_family
       properties:
         id:
           title: Id
@@ -7362,6 +7373,10 @@ components:
         hide_invoicepdfs_branding:
           title: Hide Invoicepdfs Branding
           type: boolean
+        show_header_total:
+          default: true
+          title: Show Header Total
+          type: boolean
         created_at:
           title: Created At
           type: string
@@ -7384,6 +7399,7 @@ components:
       example:
         accent_color: accent_color
         hide_invoicepdfs_branding: true
+        show_header_total: true
         name: name
         font_family: font_family
         header_text: header_text
@@ -7426,6 +7442,14 @@ components:
             elsewhere it has no effect.
           title: Hide Invoicepdfs Branding
           type: boolean
+        show_header_total:
+          description: "Print the total in the header of the first page, beside the\
+            \ document number and dates. false leaves it out; the totals table after\
+            \ the line items always shows the total. Default true. Has no effect on\
+            \ a template without a header total, such as `tpl_refined`, or on a delivery\
+            \ note, which prints no amounts."
+          title: Show Header Total
+          type: boolean
         is_default:
           description: "true makes this the profile documents use when they name none,\
             \ clearing the previous default. false is refused with 409: make another\
@@ -7437,18 +7461,19 @@ components:
     BrandingProfileResponse:
       example:
         data:
-          accent_color: accent_color
           hide_invoicepdfs_branding: true
-          updated_at: updated_at
+          show_header_total: true
           logo_file_id: logo_file_id
-          name: name
           created_at: created_at
-          id: id
-          font_family: font_family
           header_text: header_text
           footer_text: footer_text
           is_default: true
           primary_color: primary_color
+          accent_color: accent_color
+          updated_at: updated_at
+          name: name
+          id: id
+          font_family: font_family
       properties:
         data:
           $ref: '#/components/schemas/BrandingProfileOut'
@@ -7459,30 +7484,32 @@ components:
     BrandingProfilesListResponse:
       example:
         data:
-        - accent_color: accent_color
-          hide_invoicepdfs_branding: true
-          updated_at: updated_at
+        - hide_invoicepdfs_branding: true
+          show_header_total: true
           logo_file_id: logo_file_id
-          name: name
           created_at: created_at
-          id: id
-          font_family: font_family
           header_text: header_text
           footer_text: footer_text
           is_default: true
           primary_color: primary_color
-        - accent_color: accent_color
-          hide_invoicepdfs_branding: true
+          accent_color: accent_color
           updated_at: updated_at
-          logo_file_id: logo_file_id
           name: name
-          created_at: created_at
           id: id
           font_family: font_family
+        - hide_invoicepdfs_branding: true
+          show_header_total: true
+          logo_file_id: logo_file_id
+          created_at: created_at
           header_text: header_text
           footer_text: footer_text
           is_default: true
           primary_color: primary_color
+          accent_color: accent_color
+          updated_at: updated_at
+          name: name
+          id: id
+          font_family: font_family
       properties:
         data:
           items:
@@ -8939,6 +8966,7 @@ components:
       example:
         accent_color: '#111827'
         hide_invoicepdfs_branding: false
+        show_header_total: true
         logo_file_id: logo_file_id
         font_family: font_family
         footer_text: Generated by InvoicePDFs
@@ -8965,6 +8993,15 @@ components:
         hide_invoicepdfs_branding:
           default: false
           title: Hide Invoicepdfs Branding
+          type: boolean
+        show_header_total:
+          default: true
+          description: "Print the total in the header of the first page, beside the\
+            \ document number and dates. false leaves it out; the totals table after\
+            \ the line items always shows the total. Default true. Has no effect on\
+            \ a template without a header total, such as `tpl_refined`, or on a delivery\
+            \ note, which prints no amounts."
+          title: Show Header Total
           type: boolean
       title: DocumentBrandingInput
       type: object
@@ -9005,6 +9042,7 @@ components:
           branding:
             accent_color: '#111827'
             hide_invoicepdfs_branding: false
+            show_header_total: true
             logo_file_id: logo_file_id
             font_family: font_family
             footer_text: Generated by InvoicePDFs
@@ -9251,6 +9289,7 @@ components:
           branding:
             accent_color: '#111827'
             hide_invoicepdfs_branding: false
+            show_header_total: true
             logo_file_id: logo_file_id
             font_family: font_family
             footer_text: Generated by InvoicePDFs
@@ -9482,6 +9521,7 @@ components:
         branding:
           accent_color: '#111827'
           hide_invoicepdfs_branding: false
+          show_header_total: true
           logo_file_id: logo_file_id
           font_family: font_family
           header_text: header_text
@@ -9799,6 +9839,7 @@ components:
         branding:
           accent_color: '#111827'
           hide_invoicepdfs_branding: false
+          show_header_total: true
           logo_file_id: logo_file_id
           font_family: font_family
           footer_text: Generated by InvoicePDFs
@@ -10800,6 +10841,7 @@ components:
         branding:
           accent_color: '#111827'
           hide_invoicepdfs_branding: false
+          show_header_total: true
           logo_file_id: logo_file_id
           font_family: font_family
           header_text: header_text
@@ -11128,6 +11170,7 @@ components:
           branding:
             accent_color: '#111827'
             hide_invoicepdfs_branding: false
+            show_header_total: true
             logo_file_id: logo_file_id
             font_family: font_family
             footer_text: Generated by InvoicePDFs
@@ -11537,6 +11580,7 @@ components:
           branding:
             accent_color: '#111827'
             hide_invoicepdfs_branding: false
+            show_header_total: true
             logo_file_id: logo_file_id
             font_family: font_family
             footer_text: Generated by InvoicePDFs
@@ -12062,6 +12106,7 @@ components:
       example:
         accent_color: '#111827'
         hide_invoicepdfs_branding: false
+        show_header_total: true
         logo_file_id: logo_file_id
         font_family: font_family
         header_text: header_text
@@ -12092,6 +12137,15 @@ components:
         hide_invoicepdfs_branding:
           default: false
           title: Hide Invoicepdfs Branding
+          type: boolean
+        show_header_total:
+          default: true
+          description: "Print the total in the header of the first page, beside the\
+            \ document number and dates. false leaves it out; the totals table after\
+            \ the line items always shows the total. Default true. Has no effect on\
+            \ a template without a header total, such as `tpl_refined`, or on a delivery\
+            \ note, which prints no amounts."
+          title: Show Header Total
           type: boolean
       title: InvoiceBrandingInput
       type: object
@@ -12153,6 +12207,7 @@ components:
         branding:
           accent_color: '#111827'
           hide_invoicepdfs_branding: false
+          show_header_total: true
           logo_file_id: logo_file_id
           font_family: font_family
           header_text: header_text
@@ -13514,6 +13569,7 @@ components:
           branding:
             accent_color: '#111827'
             hide_invoicepdfs_branding: false
+            show_header_total: true
             logo_file_id: logo_file_id
             font_family: font_family
             header_text: header_text
@@ -13782,6 +13838,7 @@ components:
           branding:
             accent_color: '#111827'
             hide_invoicepdfs_branding: false
+            show_header_total: true
             logo_file_id: logo_file_id
             font_family: font_family
             header_text: header_text

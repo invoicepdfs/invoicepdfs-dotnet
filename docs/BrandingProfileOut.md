@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **HeaderText** | **string** |  | [optional] 
 **FooterText** | **string** |  | 
 **HideInvoicepdfsBranding** | **bool** |  | 
+**ShowHeaderTotal** | **bool** |  | [optional] [default to true]
 **CreatedAt** | **string** |  | 
 **UpdatedAt** | **string** |  | 
 

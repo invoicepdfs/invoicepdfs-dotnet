@@ -145,6 +145,15 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ShowHeaderTotal'
+        /// </summary>
+        [Fact]
+        public void ShowHeaderTotalTest()
+        {
+            // TODO unit test for the property 'ShowHeaderTotal'
+        }
+
+        /// <summary>
         /// Test the property 'CreatedAt'
         /// </summary>
         [Fact]

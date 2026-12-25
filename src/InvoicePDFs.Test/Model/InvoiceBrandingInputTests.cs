@@ -116,5 +116,14 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'HideInvoicepdfsBranding'
         }
+
+        /// <summary>
+        /// Test the property 'ShowHeaderTotal'
+        /// </summary>
+        [Fact]
+        public void ShowHeaderTotalTest()
+        {
+            // TODO unit test for the property 'ShowHeaderTotal'
+        }
     }
 }

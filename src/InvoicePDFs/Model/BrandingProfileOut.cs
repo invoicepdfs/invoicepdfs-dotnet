@@ -49,9 +49,10 @@ namespace InvoicePDFs.Model
         /// <param name="headerText">headerText.</param>
         /// <param name="footerText">footerText (required).</param>
         /// <param name="hideInvoicepdfsBranding">hideInvoicepdfsBranding (required).</param>
+        /// <param name="showHeaderTotal">showHeaderTotal (default to true).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public BrandingProfileOut(string id = default(string), string name = default(string), bool isDefault = default(bool), string logoFileId = default(string), string primaryColor = default(string), string accentColor = default(string), string fontFamily = default(string), string headerText = default(string), string footerText = default(string), bool hideInvoicepdfsBranding = default(bool), string createdAt = default(string), string updatedAt = default(string))
+        public BrandingProfileOut(string id = default(string), string name = default(string), bool isDefault = default(bool), string logoFileId = default(string), string primaryColor = default(string), string accentColor = default(string), string fontFamily = default(string), string headerText = default(string), string footerText = default(string), bool hideInvoicepdfsBranding = default(bool), bool showHeaderTotal = true, string createdAt = default(string), string updatedAt = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -100,6 +101,7 @@ namespace InvoicePDFs.Model
             this.LogoFileId = logoFileId;
             this.FontFamily = fontFamily;
             this.HeaderText = headerText;
+            this.ShowHeaderTotal = showHeaderTotal;
         }
 
         /// <summary>
@@ -163,6 +165,12 @@ namespace InvoicePDFs.Model
         public bool HideInvoicepdfsBranding { get; set; }
 
         /// <summary>
+        /// Gets or Sets ShowHeaderTotal
+        /// </summary>
+        [DataMember(Name = "show_header_total", EmitDefaultValue = true)]
+        public bool ShowHeaderTotal { get; set; }
+
+        /// <summary>
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", IsRequired = true, EmitDefaultValue = true)]
@@ -192,6 +200,7 @@ namespace InvoicePDFs.Model
             sb.Append("  HeaderText: ").Append(HeaderText).Append("\n");
             sb.Append("  FooterText: ").Append(FooterText).Append("\n");
             sb.Append("  HideInvoicepdfsBranding: ").Append(HideInvoicepdfsBranding).Append("\n");
+            sb.Append("  ShowHeaderTotal: ").Append(ShowHeaderTotal).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("}\n");
