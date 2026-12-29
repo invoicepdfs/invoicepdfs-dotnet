@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **Payment** | [**InvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] 
 **Branding** | [**InvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] 
 **BrandingProfileId** | **string** |  | [optional] 
+**TemplateId** | **string** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

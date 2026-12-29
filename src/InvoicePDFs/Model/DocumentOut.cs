@@ -118,12 +118,14 @@ namespace InvoicePDFs.Model
         /// <param name="customerId">customerId (required).</param>
         /// <param name="sourceDocumentId">sourceDocumentId.</param>
         /// <param name="reason">reason.</param>
+        /// <param name="templateId">The design it prints with. (required).</param>
+        /// <param name="templateVersion">templateVersion.</param>
         /// <param name="data">data (required).</param>
         /// <param name="totals">totals (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="finalizedAt">finalizedAt.</param>
-        public DocumentOut(string id = default(string), DocumentTypeEnum documentType = default(DocumentTypeEnum), string number = default(string), DocumentStatus status = default(DocumentStatus), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), string sourceDocumentId = default(string), string reason = default(string), Dictionary<string, Object> data = default(Dictionary<string, Object>), InvoiceTotalsOut totals = default(InvoiceTotalsOut), string createdAt = default(string), string updatedAt = default(string), string finalizedAt = default(string))
+        public DocumentOut(string id = default(string), DocumentTypeEnum documentType = default(DocumentTypeEnum), string number = default(string), DocumentStatus status = default(DocumentStatus), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), string sourceDocumentId = default(string), string reason = default(string), string templateId = default(string), int? templateVersion = default(int?), Dictionary<string, Object> data = default(Dictionary<string, Object>), InvoiceTotalsOut totals = default(InvoiceTotalsOut), string createdAt = default(string), string updatedAt = default(string), string finalizedAt = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -163,6 +165,12 @@ namespace InvoicePDFs.Model
                 throw new ArgumentNullException("customerId is a required property for DocumentOut and cannot be null");
             }
             this.CustomerId = customerId;
+            // to ensure "templateId" is required (not null)
+            if (templateId == null)
+            {
+                throw new ArgumentNullException("templateId is a required property for DocumentOut and cannot be null");
+            }
+            this.TemplateId = templateId;
             // to ensure "data" is required (not null)
             if (data == null)
             {
@@ -191,6 +199,7 @@ namespace InvoicePDFs.Model
             this.Locale = locale;
             this.SourceDocumentId = sourceDocumentId;
             this.Reason = reason;
+            this.TemplateVersion = templateVersion;
             this.FinalizedAt = finalizedAt;
         }
 
@@ -255,6 +264,19 @@ namespace InvoicePDFs.Model
         public string Reason { get; set; }
 
         /// <summary>
+        /// The design it prints with.
+        /// </summary>
+        /// <value>The design it prints with.</value>
+        [DataMember(Name = "template_id", IsRequired = true, EmitDefaultValue = true)]
+        public string TemplateId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TemplateVersion
+        /// </summary>
+        [DataMember(Name = "template_version", EmitDefaultValue = true)]
+        public int? TemplateVersion { get; set; }
+
+        /// <summary>
         /// Gets or Sets Data
         /// </summary>
         [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
@@ -304,6 +326,8 @@ namespace InvoicePDFs.Model
             sb.Append("  CustomerId: ").Append(CustomerId).Append("\n");
             sb.Append("  SourceDocumentId: ").Append(SourceDocumentId).Append("\n");
             sb.Append("  Reason: ").Append(Reason).Append("\n");
+            sb.Append("  TemplateId: ").Append(TemplateId).Append("\n");
+            sb.Append("  TemplateVersion: ").Append(TemplateVersion).Append("\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("  Totals: ").Append(Totals).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");

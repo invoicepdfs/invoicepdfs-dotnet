@@ -53,7 +53,7 @@ namespace InvoicePDFs.Api
         /// Delete Template
         /// </summary>
         /// <remarks>
-        /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -65,7 +65,7 @@ namespace InvoicePDFs.Api
         /// Delete Template
         /// </summary>
         /// <remarks>
-        /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -168,7 +168,7 @@ namespace InvoicePDFs.Api
         /// Get Template Preview
         /// </summary>
         /// <remarks>
-        /// See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -180,7 +180,7 @@ namespace InvoicePDFs.Api
         /// Get Template Preview
         /// </summary>
         /// <remarks>
-        /// See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -356,7 +356,7 @@ namespace InvoicePDFs.Api
         /// Delete Template
         /// </summary>
         /// <remarks>
-        /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -369,7 +369,7 @@ namespace InvoicePDFs.Api
         /// Delete Template
         /// </summary>
         /// <remarks>
-        /// Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -481,7 +481,7 @@ namespace InvoicePDFs.Api
         /// Get Template Preview
         /// </summary>
         /// <remarks>
-        /// See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -494,7 +494,7 @@ namespace InvoicePDFs.Api
         /// Get Template Preview
         /// </summary>
         /// <remarks>
-        /// See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </remarks>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -922,7 +922,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Delete Template Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -934,7 +934,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Delete Template Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -997,7 +997,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Delete Template Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -1010,7 +1010,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Delete Template Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+        /// Delete Template Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -1700,7 +1700,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Template Preview See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// Get Template Preview See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -1713,7 +1713,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Template Preview See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// Get Template Preview See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -1777,7 +1777,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Template Preview See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// Get Template Preview See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>
@@ -1791,7 +1791,7 @@ namespace InvoicePDFs.Api
         }
 
         /// <summary>
-        /// Get Template Preview See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+        /// Get Template Preview See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
         /// </summary>
         /// <exception cref="InvoicePDFs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.</param>

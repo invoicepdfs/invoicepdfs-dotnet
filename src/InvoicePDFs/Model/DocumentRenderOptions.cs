@@ -62,15 +62,14 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRenderOptions" /> class.
         /// </summary>
-        /// <param name="templateId">Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so. (default to &quot;tpl_graphite&quot;).</param>
+        /// <param name="templateId">templateId.</param>
         /// <param name="templateVersion">templateVersion.</param>
         /// <param name="pageSize">&#x60;LETTER&#x60; or &#x60;A4&#x60;. (default to &quot;LETTER&quot;).</param>
         /// <param name="expiresIn">How long the render stays downloadable, in seconds (1 minute to 7 days). It is also the lifetime of the signature in &#x60;download_url&#x60;, which is why it is bounded: an unbounded value meant an unbounded grant. A value below the floor used to be accepted and produced a render that had already expired. (default to 3600).</param>
         /// <param name="format">&#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3, which is what a French or German counterparty means by Factur-X or ZUGFeRD. (default to FormatEnum.Pdf).</param>
-        public DocumentRenderOptions(string templateId = @"tpl_graphite", int? templateVersion = default(int?), string pageSize = @"LETTER", int expiresIn = 3600, FormatEnum? format = FormatEnum.Pdf)
+        public DocumentRenderOptions(string templateId = default(string), int? templateVersion = default(int?), string pageSize = @"LETTER", int expiresIn = 3600, FormatEnum? format = FormatEnum.Pdf)
         {
-            // use default value if no "templateId" provided
-            this.TemplateId = templateId ?? @"tpl_graphite";
+            this.TemplateId = templateId;
             this.TemplateVersion = templateVersion;
             // use default value if no "pageSize" provided
             this.PageSize = pageSize ?? @"LETTER";
@@ -79,10 +78,9 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.
+        /// Gets or Sets TemplateId
         /// </summary>
-        /// <value>Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.</value>
-        [DataMember(Name = "template_id", EmitDefaultValue = false)]
+        [DataMember(Name = "template_id", EmitDefaultValue = true)]
         public string TemplateId { get; set; }
 
         /// <summary>

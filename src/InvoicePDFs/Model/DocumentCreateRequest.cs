@@ -125,7 +125,8 @@ namespace InvoicePDFs.Model
         /// <param name="payment">payment.</param>
         /// <param name="branding">branding.</param>
         /// <param name="brandingProfileId">brandingProfileId.</param>
-        public DocumentCreateRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, string number = default(string), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), string sourceDocumentId = default(string), string reason = default(string), PostalAddress shipTo = default(PostalAddress), string buyerReference = default(string), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), List<StandardLineItemInput> lineItems = default(List<StandardLineItemInput>), List<LineItemDiscountInput> discounts = default(List<LineItemDiscountInput>), InvoiceShippingInput shipping = default(InvoiceShippingInput), List<InvoiceNoteInput> notes = default(List<InvoiceNoteInput>), List<InvoiceTermInput> terms = default(List<InvoiceTermInput>), List<InvoiceCustomFieldInput> customFields = default(List<InvoiceCustomFieldInput>), InvoicePaymentInput payment = default(InvoicePaymentInput), InvoiceBrandingInput branding = default(InvoiceBrandingInput), string brandingProfileId = default(string))
+        /// <param name="templateId">templateId.</param>
+        public DocumentCreateRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, string number = default(string), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), string sourceDocumentId = default(string), string reason = default(string), PostalAddress shipTo = default(PostalAddress), string buyerReference = default(string), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), List<StandardLineItemInput> lineItems = default(List<StandardLineItemInput>), List<LineItemDiscountInput> discounts = default(List<LineItemDiscountInput>), InvoiceShippingInput shipping = default(InvoiceShippingInput), List<InvoiceNoteInput> notes = default(List<InvoiceNoteInput>), List<InvoiceTermInput> terms = default(List<InvoiceTermInput>), List<InvoiceCustomFieldInput> customFields = default(List<InvoiceCustomFieldInput>), InvoicePaymentInput payment = default(InvoicePaymentInput), InvoiceBrandingInput branding = default(InvoiceBrandingInput), string brandingProfileId = default(string), string templateId = default(string))
         {
             // to ensure "issueDate" is required (not null)
             if (issueDate == null)
@@ -175,6 +176,7 @@ namespace InvoicePDFs.Model
             this.Payment = payment;
             this.Branding = branding;
             this.BrandingProfileId = brandingProfileId;
+            this.TemplateId = templateId;
         }
 
         /// <summary>
@@ -323,6 +325,12 @@ namespace InvoicePDFs.Model
         public string BrandingProfileId { get; set; }
 
         /// <summary>
+        /// Gets or Sets TemplateId
+        /// </summary>
+        [DataMember(Name = "template_id", EmitDefaultValue = true)]
+        public string TemplateId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -353,6 +361,7 @@ namespace InvoicePDFs.Model
             sb.Append("  Payment: ").Append(Payment).Append("\n");
             sb.Append("  Branding: ").Append(Branding).Append("\n");
             sb.Append("  BrandingProfileId: ").Append(BrandingProfileId).Append("\n");
+            sb.Append("  TemplateId: ").Append(TemplateId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -383,6 +392,12 @@ namespace InvoicePDFs.Model
             if (this.Currency != null && this.Currency.Length < 3)
             {
                 yield return new ValidationResult("Invalid value for Currency, length must be greater than 3.", new [] { "Currency" });
+            }
+
+            // TemplateId (string) maxLength
+            if (this.TemplateId != null && this.TemplateId.Length > 64)
+            {
+                yield return new ValidationResult("Invalid value for TemplateId, length must be less than 64.", new [] { "TemplateId" });
             }
 
             yield break;

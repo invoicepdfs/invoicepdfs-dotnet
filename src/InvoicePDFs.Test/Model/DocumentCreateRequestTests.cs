@@ -260,5 +260,14 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'BrandingProfileId'
         }
+
+        /// <summary>
+        /// Test the property 'TemplateId'
+        /// </summary>
+        [Fact]
+        public void TemplateIdTest()
+        {
+            // TODO unit test for the property 'TemplateId'
+        }
     }
 }

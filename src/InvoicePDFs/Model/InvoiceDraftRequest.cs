@@ -121,7 +121,8 @@ namespace InvoicePDFs.Model
         /// <param name="customFields">customFields.</param>
         /// <param name="payment">payment.</param>
         /// <param name="branding">branding.</param>
-        public InvoiceDraftRequest(string invoiceNumber = default(string), DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), PostalAddress shipTo = default(PostalAddress), string buyerReference = default(string), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), string precedingInvoiceNumber = default(string), List<InvoiceLineItemInput> lineItems = default(List<InvoiceLineItemInput>), List<InvoiceDiscountInput> discounts = default(List<InvoiceDiscountInput>), InvoiceShippingInput shipping = default(InvoiceShippingInput), List<InvoiceNoteInput> notes = default(List<InvoiceNoteInput>), List<InvoiceTermInput> terms = default(List<InvoiceTermInput>), List<InvoiceCustomFieldInput> customFields = default(List<InvoiceCustomFieldInput>), InvoicePaymentInput payment = default(InvoicePaymentInput), InvoiceBrandingInput branding = default(InvoiceBrandingInput))
+        /// <param name="templateId">templateId.</param>
+        public InvoiceDraftRequest(string invoiceNumber = default(string), DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), string locale = default(string), string businessProfileId = default(string), string customerId = default(string), PostalAddress shipTo = default(PostalAddress), string buyerReference = default(string), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), string precedingInvoiceNumber = default(string), List<InvoiceLineItemInput> lineItems = default(List<InvoiceLineItemInput>), List<InvoiceDiscountInput> discounts = default(List<InvoiceDiscountInput>), InvoiceShippingInput shipping = default(InvoiceShippingInput), List<InvoiceNoteInput> notes = default(List<InvoiceNoteInput>), List<InvoiceTermInput> terms = default(List<InvoiceTermInput>), List<InvoiceCustomFieldInput> customFields = default(List<InvoiceCustomFieldInput>), InvoicePaymentInput payment = default(InvoicePaymentInput), InvoiceBrandingInput branding = default(InvoiceBrandingInput), string templateId = default(string))
         {
             // to ensure "invoiceNumber" is required (not null)
             if (invoiceNumber == null)
@@ -174,6 +175,7 @@ namespace InvoicePDFs.Model
             this.CustomFields = customFields;
             this.Payment = payment;
             this.Branding = branding;
+            this.TemplateId = templateId;
         }
 
         /// <summary>
@@ -302,6 +304,12 @@ namespace InvoicePDFs.Model
         public InvoiceBrandingInput Branding { get; set; }
 
         /// <summary>
+        /// Gets or Sets TemplateId
+        /// </summary>
+        [DataMember(Name = "template_id", EmitDefaultValue = true)]
+        public string TemplateId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -330,6 +338,7 @@ namespace InvoicePDFs.Model
             sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  Payment: ").Append(Payment).Append("\n");
             sb.Append("  Branding: ").Append(Branding).Append("\n");
+            sb.Append("  TemplateId: ").Append(TemplateId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -350,6 +359,12 @@ namespace InvoicePDFs.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // TemplateId (string) maxLength
+            if (this.TemplateId != null && this.TemplateId.Length > 64)
+            {
+                yield return new ValidationResult("Invalid value for TemplateId, length must be less than 64.", new [] { "TemplateId" });
+            }
+
             yield break;
         }
     }
