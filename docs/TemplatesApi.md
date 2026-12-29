@@ -10,6 +10,7 @@ All URIs are relative to *http://localhost*
 | [**GetBuiltinTemplate**](TemplatesApi.md#getbuiltintemplate) | **GET** /api/v1/templates/builtin/{template_id} | Get Builtin Template |
 | [**GetCustomTemplate**](TemplatesApi.md#getcustomtemplate) | **GET** /api/v1/templates/custom/{template_id} | Get Custom Template |
 | [**GetTemplate**](TemplatesApi.md#gettemplate) | **GET** /api/v1/templates/{template_id} | Get Template |
+| [**GetTemplatePreview**](TemplatesApi.md#gettemplatepreview) | **GET** /api/v1/templates/{template_id}/preview | Get Template Preview |
 | [**ListCustomTemplates**](TemplatesApi.md#listcustomtemplates) | **GET** /api/v1/templates/custom | List Custom Templates |
 | [**ListTemplates**](TemplatesApi.md#listtemplates) | **GET** /api/v1/templates | List Templates |
 | [**PreviewTemplate**](TemplatesApi.md#previewtemplate) | **POST** /api/v1/templates/{template_id}/preview | Preview Template |
@@ -139,7 +140,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
             try
             {
@@ -178,7 +179,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -230,7 +231,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
             try
             {
@@ -273,7 +274,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -303,7 +304,7 @@ catch (ApiException e)
 
 Get Builtin Template
 
-One built-in template: its id, name and the options it accepts.
+One built-in template: what it looks like and every setting it uses.
 
 ### Example
 ```csharp
@@ -325,7 +326,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
             try
             {
@@ -368,7 +369,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -420,7 +421,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
             try
             {
@@ -463,7 +464,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -493,7 +494,7 @@ catch (ApiException e)
 
 Get Template
 
-One built-in template: its id, name and the options it accepts.
+One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
 
 ### Example
 ```csharp
@@ -515,7 +516,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
             try
             {
@@ -558,7 +559,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -578,6 +579,101 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="gettemplatepreview"></a>
+# **GetTemplatePreview**
+> System.IO.Stream GetTemplatePreview (string templateId)
+
+Get Template Preview
+
+See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use `preview_template`, which does.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using InvoicePDFs.Api;
+using InvoicePDFs.Client;
+using InvoicePDFs.Model;
+
+namespace Example
+{
+    public class GetTemplatePreviewExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "http://localhost";
+            // Configure Bearer token for authorization: HTTPBearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TemplatesApi(config);
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
+
+            try
+            {
+                // Get Template Preview
+                System.IO.Stream result = apiInstance.GetTemplatePreview(templateId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TemplatesApi.GetTemplatePreview: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetTemplatePreviewWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get Template Preview
+    ApiResponse<System.IO.Stream> response = apiInstance.GetTemplatePreviewWithHttpInfo(templateId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling TemplatesApi.GetTemplatePreviewWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+
+### Return type
+
+**System.IO.Stream**
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: image/webp, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The picture. &#x60;Content-Location&#x60; is a public link to it. |  -  |
 | **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -681,11 +777,11 @@ catch (ApiException e)
 
 <a id="listtemplates"></a>
 # **ListTemplates**
-> TemplatesListResponse ListTemplates ()
+> TemplatesListResponse ListTemplates (string? search = null, string? category = null, string? color = null, int? limit = null)
 
 List Templates
 
-List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
 
 ### Example
 ```csharp
@@ -707,11 +803,15 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
+            var search = "search_example";  // string? | Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`. (optional) 
+            var category = "basic";  // string? | `basic` (plain, on white paper) or `colorful`. (optional) 
+            var color = "black";  // string? | A colour the design shows. (optional) 
+            var limit = 56;  // int? | The most to return. All of them by default. (optional) 
 
             try
             {
                 // List Templates
-                TemplatesListResponse result = apiInstance.ListTemplates();
+                TemplatesListResponse result = apiInstance.ListTemplates(search, category, color, limit);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -732,7 +832,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List Templates
-    ApiResponse<TemplatesListResponse> response = apiInstance.ListTemplatesWithHttpInfo();
+    ApiResponse<TemplatesListResponse> response = apiInstance.ListTemplatesWithHttpInfo(search, category, color, limit);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -746,7 +846,14 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **search** | **string?** | Words the design must match, all of them, in its name, description, colours or tags, such as &#x60;navy serif&#x60; or &#x60;striped rows&#x60;. | [optional]  |
+| **category** | **string?** | &#x60;basic&#x60; (plain, on white paper) or &#x60;colorful&#x60;. | [optional]  |
+| **color** | **string?** | A colour the design shows. | [optional]  |
+| **limit** | **int?** | The most to return. All of them by default. | [optional]  |
+
 ### Return type
 
 [**TemplatesListResponse**](TemplatesListResponse.md)
@@ -765,6 +872,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -796,7 +904,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
             var documentRenderRequest = new DocumentRenderRequest(); // DocumentRenderRequest | 
             var version = 56;  // int? | Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions. (optional) 
             var idempotencyKey = "idempotencyKey_example";  // string? | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional) 
@@ -842,7 +950,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 | **documentRenderRequest** | [**DocumentRenderRequest**](DocumentRenderRequest.md) |  |  |
 | **version** | **int?** | Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. | [optional]  |
 | **idempotencyKey** | **string?** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional]  |
@@ -897,7 +1005,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
             try
             {
@@ -940,7 +1048,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -992,7 +1100,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new TemplatesApi(config);
-            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+            var templateId = "templateId_example";  // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
             var templatePatchRequest = new TemplatePatchRequest(); // TemplatePatchRequest | 
 
             try
@@ -1036,7 +1144,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 | **templatePatchRequest** | [**TemplatePatchRequest**](TemplatePatchRequest.md) |  |  |
 
 ### Return type

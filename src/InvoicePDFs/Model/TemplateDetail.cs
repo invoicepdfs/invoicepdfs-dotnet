@@ -32,6 +32,106 @@ namespace InvoicePDFs.Model
     public partial class TemplateDetail : IValidatableObject
     {
         /// <summary>
+        /// &#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas.
+        /// </summary>
+        /// <value>&#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CategoryEnum
+        {
+            /// <summary>
+            /// Enum Basic for value: basic
+            /// </summary>
+            [EnumMember(Value = "basic")]
+            Basic = 1,
+
+            /// <summary>
+            /// Enum Colorful for value: colorful
+            /// </summary>
+            [EnumMember(Value = "colorful")]
+            Colorful = 2
+        }
+
+
+        /// <summary>
+        /// &#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas.
+        /// </summary>
+        /// <value>&#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas.</value>
+        [DataMember(Name = "category", IsRequired = true, EmitDefaultValue = true)]
+        public CategoryEnum Category { get; set; }
+        /// <summary>
+        /// Defines Colors
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ColorsEnum
+        {
+            /// <summary>
+            /// Enum Black for value: black
+            /// </summary>
+            [EnumMember(Value = "black")]
+            Black = 1,
+
+            /// <summary>
+            /// Enum Grey for value: grey
+            /// </summary>
+            [EnumMember(Value = "grey")]
+            Grey = 2,
+
+            /// <summary>
+            /// Enum Brown for value: brown
+            /// </summary>
+            [EnumMember(Value = "brown")]
+            Brown = 3,
+
+            /// <summary>
+            /// Enum Blue for value: blue
+            /// </summary>
+            [EnumMember(Value = "blue")]
+            Blue = 4,
+
+            /// <summary>
+            /// Enum Teal for value: teal
+            /// </summary>
+            [EnumMember(Value = "teal")]
+            Teal = 5,
+
+            /// <summary>
+            /// Enum Green for value: green
+            /// </summary>
+            [EnumMember(Value = "green")]
+            Green = 6,
+
+            /// <summary>
+            /// Enum Red for value: red
+            /// </summary>
+            [EnumMember(Value = "red")]
+            Red = 7,
+
+            /// <summary>
+            /// Enum Orange for value: orange
+            /// </summary>
+            [EnumMember(Value = "orange")]
+            Orange = 8,
+
+            /// <summary>
+            /// Enum Purple for value: purple
+            /// </summary>
+            [EnumMember(Value = "purple")]
+            Purple = 9,
+
+            /// <summary>
+            /// Enum Yellow for value: yellow
+            /// </summary>
+            [EnumMember(Value = "yellow")]
+            Yellow = 10,
+
+            /// <summary>
+            /// Enum Pink for value: pink
+            /// </summary>
+            [EnumMember(Value = "pink")]
+            Pink = 11
+        }
+
+        /// <summary>
         /// Defines DocumentType
         /// </summary>
         [JsonConverter(typeof(StringEnumConverter))]
@@ -60,9 +160,16 @@ namespace InvoicePDFs.Model
         /// </summary>
         /// <param name="templateId">templateId (required).</param>
         /// <param name="name">name (required).</param>
+        /// <param name="description">What the design looks like, in one line. (required).</param>
+        /// <param name="category">&#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas. (required).</param>
+        /// <param name="colors">The colours it shows, the main one first. (required).</param>
+        /// <param name="tags">Its typeface and layout, such as &#x60;serif&#x60;, &#x60;striped rows&#x60; or &#x60;side column&#x60;. (required).</param>
+        /// <param name="previewUrl">A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public. (required).</param>
+        /// <param name="thumbnailUrl">The same picture, 400 pixels wide. Public. (required).</param>
         /// <param name="documentType">documentType (default to DocumentTypeEnum.Invoice).</param>
-        /// <param name="engine">engine (required).</param>
-        public TemplateDetail(string templateId = default(string), string name = default(string), DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, string engine = default(string))
+        /// <param name="engine">engine (default to &quot;html-css&quot;).</param>
+        /// <param name="config">config (required).</param>
+        public TemplateDetail(string templateId = default(string), string name = default(string), string description = default(string), CategoryEnum category = default(CategoryEnum), List<ColorsEnum> colors = default(List<ColorsEnum>), List<string> tags = default(List<string>), string previewUrl = default(string), string thumbnailUrl = default(string), DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, string engine = @"html-css", TemplateConfig config = default(TemplateConfig))
         {
             // to ensure "templateId" is required (not null)
             if (templateId == null)
@@ -76,13 +183,46 @@ namespace InvoicePDFs.Model
                 throw new ArgumentNullException("name is a required property for TemplateDetail and cannot be null");
             }
             this.Name = name;
-            // to ensure "engine" is required (not null)
-            if (engine == null)
+            // to ensure "description" is required (not null)
+            if (description == null)
             {
-                throw new ArgumentNullException("engine is a required property for TemplateDetail and cannot be null");
+                throw new ArgumentNullException("description is a required property for TemplateDetail and cannot be null");
             }
-            this.Engine = engine;
+            this.Description = description;
+            this.Category = category;
+            // to ensure "colors" is required (not null)
+            if (colors == null)
+            {
+                throw new ArgumentNullException("colors is a required property for TemplateDetail and cannot be null");
+            }
+            this.Colors = colors;
+            // to ensure "tags" is required (not null)
+            if (tags == null)
+            {
+                throw new ArgumentNullException("tags is a required property for TemplateDetail and cannot be null");
+            }
+            this.Tags = tags;
+            // to ensure "previewUrl" is required (not null)
+            if (previewUrl == null)
+            {
+                throw new ArgumentNullException("previewUrl is a required property for TemplateDetail and cannot be null");
+            }
+            this.PreviewUrl = previewUrl;
+            // to ensure "thumbnailUrl" is required (not null)
+            if (thumbnailUrl == null)
+            {
+                throw new ArgumentNullException("thumbnailUrl is a required property for TemplateDetail and cannot be null");
+            }
+            this.ThumbnailUrl = thumbnailUrl;
+            // to ensure "config" is required (not null)
+            if (config == null)
+            {
+                throw new ArgumentNullException("config is a required property for TemplateDetail and cannot be null");
+            }
+            this.Config = config;
             this.DocumentType = documentType;
+            // use default value if no "engine" provided
+            this.Engine = engine ?? @"html-css";
         }
 
         /// <summary>
@@ -98,10 +238,51 @@ namespace InvoicePDFs.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// What the design looks like, in one line.
+        /// </summary>
+        /// <value>What the design looks like, in one line.</value>
+        [DataMember(Name = "description", IsRequired = true, EmitDefaultValue = true)]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The colours it shows, the main one first.
+        /// </summary>
+        /// <value>The colours it shows, the main one first.</value>
+        [DataMember(Name = "colors", IsRequired = true, EmitDefaultValue = true)]
+        public List<TemplateDetail.ColorsEnum> Colors { get; set; }
+
+        /// <summary>
+        /// Its typeface and layout, such as &#x60;serif&#x60;, &#x60;striped rows&#x60; or &#x60;side column&#x60;.
+        /// </summary>
+        /// <value>Its typeface and layout, such as &#x60;serif&#x60;, &#x60;striped rows&#x60; or &#x60;side column&#x60;.</value>
+        [DataMember(Name = "tags", IsRequired = true, EmitDefaultValue = true)]
+        public List<string> Tags { get; set; }
+
+        /// <summary>
+        /// A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+        /// </summary>
+        /// <value>A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.</value>
+        [DataMember(Name = "preview_url", IsRequired = true, EmitDefaultValue = true)]
+        public string PreviewUrl { get; set; }
+
+        /// <summary>
+        /// The same picture, 400 pixels wide. Public.
+        /// </summary>
+        /// <value>The same picture, 400 pixels wide. Public.</value>
+        [DataMember(Name = "thumbnail_url", IsRequired = true, EmitDefaultValue = true)]
+        public string ThumbnailUrl { get; set; }
+
+        /// <summary>
         /// Gets or Sets Engine
         /// </summary>
-        [DataMember(Name = "engine", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "engine", EmitDefaultValue = false)]
         public string Engine { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Config
+        /// </summary>
+        [DataMember(Name = "config", IsRequired = true, EmitDefaultValue = true)]
+        public TemplateConfig Config { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -113,8 +294,15 @@ namespace InvoicePDFs.Model
             sb.Append("class TemplateDetail {\n");
             sb.Append("  TemplateId: ").Append(TemplateId).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  Category: ").Append(Category).Append("\n");
+            sb.Append("  Colors: ").Append(Colors).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  PreviewUrl: ").Append(PreviewUrl).Append("\n");
+            sb.Append("  ThumbnailUrl: ").Append(ThumbnailUrl).Append("\n");
             sb.Append("  DocumentType: ").Append(DocumentType).Append("\n");
             sb.Append("  Engine: ").Append(Engine).Append("\n");
+            sb.Append("  Config: ").Append(Config).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

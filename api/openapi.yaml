@@ -2599,12 +2599,71 @@ paths:
         List the built-in designs every account can render with.
 
         Use it to find a valid template id before rendering — the `template_id`
-        of `create_document_render` or `template.id` of `render_document`. Your own
+        of `create_document_render` or `template.id` of `render_document`. There are
+        almost 200, so narrow them with `search`, `category` or `color`, and offer
+        the user a few. `get_template_preview` shows what one looks like. Your own
         designs are listed separately by `list_custom_templates`.
 
-        Returns `data`, every built-in template with its `template_id` (such as
-        `tpl_modern`) and `name`. There is no paging; the list is short.
+        Returns `data`, each design with its `template_id` (such as `tpl_graphite`),
+        `name`, a one-line `description`, `colors`, `tags` and a public `preview_url`
+        to show the user. `pagination.has_more` says whether `limit` left some out.
       operationId: list_templates
+      parameters:
+      - description: "Words the design must match, all of them, in its name, description,\
+          \ colours or tags, such as `navy serif` or `striped rows`."
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          maxLength: 200
+          nullable: true
+          type: string
+        style: form
+      - description: "`basic` (plain, on white paper) or `colorful`."
+        explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          enum:
+          - basic
+          - colorful
+          nullable: true
+          type: string
+        style: form
+      - description: A colour the design shows.
+        explode: true
+        in: query
+        name: color
+        required: false
+        schema:
+          enum:
+          - black
+          - grey
+          - brown
+          - blue
+          - teal
+          - green
+          - red
+          - orange
+          - purple
+          - yellow
+          - pink
+          nullable: true
+          type: string
+        style: form
+      - description: The most to return. All of them by default.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          nullable: true
+          type: integer
+        style: form
       responses:
         "200":
           content:
@@ -2612,6 +2671,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/TemplatesListResponse'
           description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+          description: Validation Error
       security:
       - HTTPBearer: []
       summary: List Templates
@@ -2620,10 +2685,11 @@ paths:
       x-visibility: public
   /api/v1/templates/builtin/{template_id}:
     get:
-      description: "One built-in template: its id, name and the options it accepts."
+      description: "One built-in template: what it looks like and every setting it\
+        \ uses."
       operationId: get_builtin_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2741,7 +2807,7 @@ paths:
         `409` if a document or a recurring schedule still names it.
       operationId: delete_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2770,7 +2836,7 @@ paths:
       description: One of this account's templates.
       operationId: get_custom_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2803,7 +2869,7 @@ paths:
       description: Change a custom template. Only the fields you send are changed.
       operationId: update_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2844,7 +2910,7 @@ paths:
         \ the original."
       operationId: duplicate_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2882,7 +2948,7 @@ paths:
         pinnable, so a document rendered months from now can still be reproduced.
       operationId: publish_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2913,10 +2979,15 @@ paths:
       x-visibility: public
   /api/v1/templates/{template_id}:
     get:
-      description: "One built-in template: its id, name and the options it accepts."
+      description: |-
+        One built-in template: what it looks like and every setting it uses.
+
+        `data.config` holds the settings. To make a design of your own from it, call
+        `create_template` with this `template_id` as `base_template_id` and only the
+        settings to change in `config`.
       operationId: get_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -2946,6 +3017,44 @@ paths:
       - templates
       x-visibility: public
   /api/v1/templates/{template_id}/preview:
+    get:
+      description: |-
+        See a built-in template: a picture of a sample invoice printed in it.
+
+        The picture is already made, so this is free: it uses no render. To see the
+        design with your own data, use `preview_template`, which does.
+      operationId: get_template_preview
+      parameters:
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
+          \ the `id` of a custom template you created."
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          title: Template Id
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            image/webp:
+              schema:
+                format: binary
+                type: string
+          description: The picture. `Content-Location` is a public link to it.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+          description: Validation Error
+      security:
+      - HTTPBearer: []
+      summary: Get Template Preview
+      tags:
+      - templates
+      x-visibility: public
     post:
       description: |-
         Render a template against sample data to see how it looks.
@@ -2955,7 +3064,7 @@ paths:
         as a way to render documents.
       operationId: preview_template
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -3023,7 +3132,7 @@ paths:
       description: "Every published version of a custom template, newest first."
       operationId: list_template_versions
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -3060,7 +3169,7 @@ paths:
         that was live when it was issued rather than today's.
       operationId: create_template_version
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -3100,7 +3209,7 @@ paths:
       description: One version's stored configuration.
       operationId: get_template_version
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -3149,7 +3258,7 @@ paths:
         Take a version first if the config being replaced is worth keeping.
       operationId: restore_template_version
       parameters:
-      - description: "The template's `id`: a built-in one such as `tpl_classic`, or\
+      - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
           \ the `id` of a custom template you created."
         explode: false
         in: path
@@ -6643,7 +6752,7 @@ components:
           archive_format: zip
           combine: false
         template_version: 1
-        template_id: tpl_modern
+        template_id: tpl_graphite
         operation: render
         items:
         - data:
@@ -6686,10 +6795,11 @@ components:
           title: Items
           type: array
         template_id:
-          default: tpl_modern
+          default: tpl_graphite
           description: "The template every item renders with: a built-in id such as\
-            \ `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown\
-            \ id refuses the whole batch."
+            \ `tpl_graphite` (the default) or one of your `ctpl_` templates. One that\
+            \ does not exist prints with `tpl_graphite`, and `template_id` in the\
+            \ answer says so."
           title: Template Id
           type: string
         template_version:
@@ -7312,8 +7422,7 @@ components:
           description: "Print the total in the header of the first page, beside the\
             \ document number and dates. false leaves it out; the totals table after\
             \ the line items always shows the total. Default true. Has no effect on\
-            \ a template without a header total, such as `tpl_refined`, or on a delivery\
-            \ note, which prints no amounts."
+            \ a delivery note, which prints no amounts."
           title: Show Header Total
           type: boolean
         is_default:
@@ -7446,8 +7555,7 @@ components:
           description: "Print the total in the header of the first page, beside the\
             \ document number and dates. false leaves it out; the totals table after\
             \ the line items always shows the total. Default true. Has no effect on\
-            \ a template without a header total, such as `tpl_refined`, or on a delivery\
-            \ note, which prints no amounts."
+            \ a delivery note, which prints no amounts."
           title: Show Header Total
           type: boolean
         is_default:
@@ -8277,6 +8385,30 @@ components:
         published_at: published_at
         config:
           accent_color: accent_color
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: footer_text
@@ -8335,6 +8467,30 @@ components:
           published_at: published_at
           config:
             accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: footer_text
@@ -8363,6 +8519,30 @@ components:
           published_at: published_at
           config:
             accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: footer_text
@@ -8378,6 +8558,30 @@ components:
           published_at: published_at
           config:
             accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: footer_text
@@ -8968,6 +9172,30 @@ components:
         hide_invoicepdfs_branding: false
         show_header_total: true
         logo_file_id: logo_file_id
+        style:
+          group_thousands: true
+          header_color: header_color
+          density: compact
+          stripe_colors:
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          footer: plain
+          heading_font: heading_font
+          title: standard
+          panel_color: panel_color
+          page_color: page_color
+          title_side: left
+          total: line
+          corners: square
+          footer_color: footer_color
+          parties: plain
+          header: plain
+          palette: palette
+          date_format: iso
+          table: plain
         font_family: font_family
         footer_text: Generated by InvoicePDFs
         primary_color: '#111827'
@@ -8999,10 +9227,11 @@ components:
           description: "Print the total in the header of the first page, beside the\
             \ document number and dates. false leaves it out; the totals table after\
             \ the line items always shows the total. Default true. Has no effect on\
-            \ a template without a header total, such as `tpl_refined`, or on a delivery\
-            \ note, which prints no amounts."
+            \ a delivery note, which prints no amounts."
           title: Show Header Total
           type: boolean
+        style:
+          $ref: '#/components/schemas/TemplateStyle'
       title: DocumentBrandingInput
       type: object
     DocumentCalculateRequest:
@@ -9044,6 +9273,30 @@ components:
             hide_invoicepdfs_branding: false
             show_header_total: true
             logo_file_id: logo_file_id
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             footer_text: Generated by InvoicePDFs
             primary_color: '#111827'
@@ -9291,6 +9544,30 @@ components:
             hide_invoicepdfs_branding: false
             show_header_total: true
             logo_file_id: logo_file_id
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             footer_text: Generated by InvoicePDFs
             primary_color: '#111827'
@@ -9523,6 +9800,30 @@ components:
           hide_invoicepdfs_branding: false
           show_header_total: true
           logo_file_id: logo_file_id
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: Generated by InvoicePDFs
@@ -9841,6 +10142,30 @@ components:
           hide_invoicepdfs_branding: false
           show_header_total: true
           logo_file_id: logo_file_id
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           footer_text: Generated by InvoicePDFs
           primary_color: '#111827'
@@ -10269,7 +10594,7 @@ components:
         render:
           template_version: 1
           format: pdf
-          template_id: tpl_modern
+          template_id: tpl_graphite
           expires_in: 364564
           page_size: LETTER
         email:
@@ -10843,6 +11168,30 @@ components:
           hide_invoicepdfs_branding: false
           show_header_total: true
           logo_file_id: logo_file_id
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: Generated by InvoicePDFs
@@ -11083,14 +11432,16 @@ components:
       example:
         template_version: 1
         format: pdf
-        template_id: tpl_modern
+        template_id: tpl_graphite
         expires_in: 364564
         page_size: LETTER
       properties:
         template_id:
-          default: tpl_modern
-          description: "Which design to print with: a built-in template such as `tpl_modern`\
-            \ or `tpl_classic`, or the `id` of a custom template."
+          default: tpl_graphite
+          description: "Which design to print with: a built-in template such as `tpl_graphite`\
+            \ or `tpl_orbit`, or the `id` of a custom template. One that does not\
+            \ exist prints with `tpl_graphite`, and `template_id` in the answer says\
+            \ so."
           title: Template Id
           type: string
         template_version:
@@ -11128,7 +11479,7 @@ components:
     DocumentRenderRequest:
       example:
         template:
-          id: tpl_modern
+          id: tpl_graphite
           version: 1
         output:
           mode: sync
@@ -11172,6 +11523,30 @@ components:
             hide_invoicepdfs_branding: false
             show_header_total: true
             logo_file_id: logo_file_id
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             footer_text: Generated by InvoicePDFs
             primary_color: '#111827'
@@ -11440,13 +11815,15 @@ components:
       type: string
     DocumentTemplateRef:
       example:
-        id: tpl_modern
+        id: tpl_graphite
         version: 1
       properties:
         id:
-          description: "Which design to print with: a built-in template such as `tpl_modern`\
-            \ or `tpl_classic`, or the `id` of a custom template."
-          example: tpl_modern
+          description: "Which design to print with: a built-in template such as `tpl_graphite`\
+            \ or `tpl_orbit`, or the `id` of a custom template. One that does not\
+            \ exist prints with `tpl_graphite`, and `template_id` in the answer says\
+            \ so."
+          example: tpl_graphite
           title: Id
           type: string
         version:
@@ -11582,6 +11959,30 @@ components:
             hide_invoicepdfs_branding: false
             show_header_total: true
             logo_file_id: logo_file_id
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             footer_text: Generated by InvoicePDFs
             primary_color: '#111827'
@@ -12108,6 +12509,30 @@ components:
         hide_invoicepdfs_branding: false
         show_header_total: true
         logo_file_id: logo_file_id
+        style:
+          group_thousands: true
+          header_color: header_color
+          density: compact
+          stripe_colors:
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          footer: plain
+          heading_font: heading_font
+          title: standard
+          panel_color: panel_color
+          page_color: page_color
+          title_side: left
+          total: line
+          corners: square
+          footer_color: footer_color
+          parties: plain
+          header: plain
+          palette: palette
+          date_format: iso
+          table: plain
         font_family: font_family
         header_text: header_text
         footer_text: Generated by InvoicePDFs
@@ -12143,10 +12568,11 @@ components:
           description: "Print the total in the header of the first page, beside the\
             \ document number and dates. false leaves it out; the totals table after\
             \ the line items always shows the total. Default true. Has no effect on\
-            \ a template without a header total, such as `tpl_refined`, or on a delivery\
-            \ note, which prints no amounts."
+            \ a delivery note, which prints no amounts."
           title: Show Header Total
           type: boolean
+        style:
+          $ref: '#/components/schemas/TemplateStyle'
       title: InvoiceBrandingInput
       type: object
     InvoiceCustomFieldInput:
@@ -12209,6 +12635,30 @@ components:
           hide_invoicepdfs_branding: false
           show_header_total: true
           logo_file_id: logo_file_id
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: Generated by InvoicePDFs
@@ -13571,6 +14021,30 @@ components:
             hide_invoicepdfs_branding: false
             show_header_total: true
             logo_file_id: logo_file_id
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: Generated by InvoicePDFs
@@ -13840,6 +14314,30 @@ components:
             hide_invoicepdfs_branding: false
             show_header_total: true
             logo_file_id: logo_file_id
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: Generated by InvoicePDFs
@@ -14869,6 +15367,30 @@ components:
         non-empty default and so cannot say that.
       example:
         accent_color: accent_color
+        style:
+          group_thousands: true
+          header_color: header_color
+          density: compact
+          stripe_colors:
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          - stripe_colors
+          footer: plain
+          heading_font: heading_font
+          title: standard
+          panel_color: panel_color
+          page_color: page_color
+          title_side: left
+          total: line
+          corners: square
+          footer_color: footer_color
+          parties: plain
+          header: plain
+          palette: palette
+          date_format: iso
+          table: plain
         font_family: font_family
         header_text: header_text
         footer_text: footer_text
@@ -14891,15 +15413,41 @@ components:
         footer_text:
           nullable: true
           type: string
+        style:
+          $ref: '#/components/schemas/TemplateStyle'
       title: TemplateConfig
       type: object
     TemplateCreateRequest:
       example:
-        base_template_id: tpl_modern
+        base_template_id: tpl_graphite
         name: name
         description: description
         config:
           accent_color: accent_color
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: footer_text
@@ -14916,10 +15464,10 @@ components:
           nullable: true
           type: string
         base_template_id:
-          default: tpl_modern
-          description: "The built-in design this template adjusts: `tpl_modern` (the\
-            \ default), `tpl_classic`, `tpl_minimal`, `tpl_bold`, `tpl_compact` or\
-            \ `tpl_refined`. Any other id is refused, and it cannot be changed later."
+          default: tpl_graphite
+          description: "The built-in design this template adjusts, `tpl_graphite`\
+            \ by default. `GET /templates` lists them all. One that does not exist\
+            \ is saved as the default. It cannot be changed later."
           title: Base Template Id
           type: string
         config:
@@ -14930,9 +15478,49 @@ components:
       type: object
     TemplateDetail:
       example:
-        engine: engine
+        engine: html-css
+        preview_url: preview_url
         name: name
+        description: description
         template_id: template_id
+        category: basic
+        thumbnail_url: thumbnail_url
+        config:
+          accent_color: accent_color
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
+          font_family: font_family
+          header_text: header_text
+          footer_text: footer_text
+          primary_color: primary_color
+        colors:
+        - black
+        - black
+        tags:
+        - tags
+        - tags
         document_type: invoice
       properties:
         template_id:
@@ -14941,6 +15529,52 @@ components:
         name:
           title: Name
           type: string
+        description:
+          description: "What the design looks like, in one line."
+          title: Description
+          type: string
+        category:
+          description: '`basic` is plain on white paper; `colorful` has tinted paper
+            or filled areas.'
+          enum:
+          - basic
+          - colorful
+          title: Category
+          type: string
+        colors:
+          description: "The colours it shows, the main one first."
+          items:
+            enum:
+            - black
+            - grey
+            - brown
+            - blue
+            - teal
+            - green
+            - red
+            - orange
+            - purple
+            - yellow
+            - pink
+            type: string
+          title: Colors
+          type: array
+        tags:
+          description: "Its typeface and layout, such as `serif`, `striped rows` or\
+            \ `side column`."
+          items:
+            type: string
+          title: Tags
+          type: array
+        preview_url:
+          description: "A picture of a sample invoice in this design (WebP, 1000 pixels\
+            \ wide). Public."
+          title: Preview Url
+          type: string
+        thumbnail_url:
+          description: "The same picture, 400 pixels wide. Public."
+          title: Thumbnail Url
+          type: string
         document_type:
           default: invoice
           enum:
@@ -14948,20 +15582,69 @@ components:
           title: Document Type
           type: string
         engine:
+          default: html-css
           title: Engine
           type: string
+        config:
+          $ref: '#/components/schemas/TemplateConfig'
       required:
-      - engine
+      - category
+      - colors
+      - config
+      - description
       - name
+      - preview_url
+      - tags
       - template_id
+      - thumbnail_url
       title: TemplateDetail
       type: object
     TemplateDetailResponse:
       example:
         data:
-          engine: engine
+          engine: html-css
+          preview_url: preview_url
           name: name
+          description: description
           template_id: template_id
+          category: basic
+          thumbnail_url: thumbnail_url
+          config:
+            accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
+            font_family: font_family
+            header_text: header_text
+            footer_text: footer_text
+            primary_color: primary_color
+          colors:
+          - black
+          - black
+          tags:
+          - tags
+          - tags
           document_type: invoice
       properties:
         data:
@@ -14976,6 +15659,30 @@ components:
         description: description
         config:
           accent_color: accent_color
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: footer_text
@@ -14995,10 +15702,166 @@ components:
           $ref: '#/components/schemas/TemplateConfig'
       title: TemplatePatchRequest
       type: object
+    TemplateStyle:
+      additionalProperties: false
+      description: Layout settings. A setting left out keeps the template's own.
+      example:
+        group_thousands: true
+        header_color: header_color
+        density: compact
+        stripe_colors:
+        - stripe_colors
+        - stripe_colors
+        - stripe_colors
+        - stripe_colors
+        - stripe_colors
+        footer: plain
+        heading_font: heading_font
+        title: standard
+        panel_color: panel_color
+        page_color: page_color
+        title_side: left
+        total: line
+        corners: square
+        footer_color: footer_color
+        parties: plain
+        header: plain
+        palette: palette
+        date_format: iso
+        table: plain
+      properties:
+        heading_font:
+          maxLength: 128
+          nullable: true
+          pattern: "^[A-Za-z0-9 ,\\-]+$"
+          type: string
+        palette:
+          nullable: true
+          pattern: "^(grey|blue|indigo|teal|green|red|orange|purple|yellow|pink)-(10|[1-9])$"
+          type: string
+        page_color:
+          nullable: true
+          pattern: "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          type: string
+        panel_color:
+          nullable: true
+          pattern: "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          type: string
+        header_color:
+          nullable: true
+          pattern: "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          type: string
+        footer_color:
+          nullable: true
+          pattern: "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          type: string
+        stripe_colors:
+          items:
+            pattern: "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+            type: string
+          maxItems: 8
+          minItems: 1
+          nullable: true
+          type: array
+        header:
+          enum:
+          - plain
+          - rule
+          - band
+          - card
+          - stripe
+          - edge
+          - frame
+          - sidebar
+          nullable: true
+          type: string
+        footer:
+          enum:
+          - plain
+          - rule
+          - band
+          - stripe
+          nullable: true
+          type: string
+        parties:
+          enum:
+          - plain
+          - bar
+          - cards
+          nullable: true
+          type: string
+        title:
+          enum:
+          - standard
+          - display
+          - spaced_caps
+          nullable: true
+          type: string
+        title_side:
+          enum:
+          - left
+          - right
+          nullable: true
+          type: string
+        table:
+          enum:
+          - plain
+          - lines
+          - striped
+          - grid
+          - tinted
+          - filled
+          nullable: true
+          type: string
+        total:
+          enum:
+          - line
+          - box
+          - solid
+          - band
+          nullable: true
+          type: string
+        corners:
+          enum:
+          - square
+          - soft
+          - round
+          nullable: true
+          type: string
+        density:
+          enum:
+          - compact
+          - standard
+          - airy
+          nullable: true
+          type: string
+        date_format:
+          enum:
+          - iso
+          - medium
+          - long
+          - day_first
+          nullable: true
+          type: string
+        group_thousands:
+          nullable: true
+          type: boolean
+      title: TemplateStyle
+      type: object
     TemplateSummary:
       example:
+        preview_url: preview_url
         name: name
+        description: description
         template_id: template_id
+        category: basic
+        thumbnail_url: thumbnail_url
+        colors:
+        - black
+        - black
+        tags:
+        - tags
+        - tags
         document_type: invoice
       properties:
         template_id:
@@ -15007,6 +15870,52 @@ components:
         name:
           title: Name
           type: string
+        description:
+          description: "What the design looks like, in one line."
+          title: Description
+          type: string
+        category:
+          description: '`basic` is plain on white paper; `colorful` has tinted paper
+            or filled areas.'
+          enum:
+          - basic
+          - colorful
+          title: Category
+          type: string
+        colors:
+          description: "The colours it shows, the main one first."
+          items:
+            enum:
+            - black
+            - grey
+            - brown
+            - blue
+            - teal
+            - green
+            - red
+            - orange
+            - purple
+            - yellow
+            - pink
+            type: string
+          title: Colors
+          type: array
+        tags:
+          description: "Its typeface and layout, such as `serif`, `striped rows` or\
+            \ `side column`."
+          items:
+            type: string
+          title: Tags
+          type: array
+        preview_url:
+          description: "A picture of a sample invoice in this design (WebP, 1000 pixels\
+            \ wide). Public."
+          title: Preview Url
+          type: string
+        thumbnail_url:
+          description: "The same picture, 400 pixels wide. Public."
+          title: Thumbnail Url
+          type: string
         document_type:
           default: invoice
           enum:
@@ -15014,8 +15923,14 @@ components:
           title: Document Type
           type: string
       required:
+      - category
+      - colors
+      - description
       - name
+      - preview_url
+      - tags
       - template_id
+      - thumbnail_url
       title: TemplateSummary
       type: object
     TemplateVersionCreateRequest:
@@ -15041,6 +15956,30 @@ components:
         version: 0
         config:
           accent_color: accent_color
+          style:
+            group_thousands: true
+            header_color: header_color
+            density: compact
+            stripe_colors:
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            - stripe_colors
+            footer: plain
+            heading_font: heading_font
+            title: standard
+            panel_color: panel_color
+            page_color: page_color
+            title_side: left
+            total: line
+            corners: square
+            footer_color: footer_color
+            parties: plain
+            header: plain
+            palette: palette
+            date_format: iso
+            table: plain
           font_family: font_family
           header_text: header_text
           footer_text: footer_text
@@ -15085,6 +16024,30 @@ components:
           version: 0
           config:
             accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: footer_text
@@ -15107,6 +16070,30 @@ components:
           version: 0
           config:
             accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: footer_text
@@ -15119,6 +16106,30 @@ components:
           version: 0
           config:
             accent_color: accent_color
+            style:
+              group_thousands: true
+              header_color: header_color
+              density: compact
+              stripe_colors:
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              - stripe_colors
+              footer: plain
+              heading_font: heading_font
+              title: standard
+              panel_color: panel_color
+              page_color: page_color
+              title_side: left
+              total: line
+              corners: square
+              footer_color: footer_color
+              parties: plain
+              header: plain
+              palette: palette
+              date_format: iso
+              table: plain
             font_family: font_family
             header_text: header_text
             footer_text: footer_text
@@ -15139,11 +16150,31 @@ components:
           next_cursor: next_cursor
           has_more: false
         data:
-        - name: name
+        - preview_url: preview_url
+          name: name
+          description: description
           template_id: template_id
+          category: basic
+          thumbnail_url: thumbnail_url
+          colors:
+          - black
+          - black
+          tags:
+          - tags
+          - tags
           document_type: invoice
-        - name: name
+        - preview_url: preview_url
+          name: name
+          description: description
           template_id: template_id
+          category: basic
+          thumbnail_url: thumbnail_url
+          colors:
+          - black
+          - black
+          tags:
+          - tags
+          - tags
           document_type: invoice
       properties:
         data:

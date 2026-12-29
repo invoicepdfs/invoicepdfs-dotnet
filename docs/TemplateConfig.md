@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **FontFamily** | **string** |  | [optional] 
 **HeaderText** | **string** |  | [optional] 
 **FooterText** | **string** |  | [optional] 
+**Style** | [**TemplateStyle**](TemplateStyle.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -39,7 +39,7 @@ namespace InvoicePDFs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentTemplateRef" /> class.
         /// </summary>
-        /// <param name="id">Which design to print with: a built-in template such as &#x60;tpl_modern&#x60; or &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template. (required).</param>
+        /// <param name="id">Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so. (required).</param>
         /// <param name="varVersion">varVersion.</param>
         public DocumentTemplateRef(string id = default(string), int? varVersion = default(int?))
         {
@@ -53,10 +53,10 @@ namespace InvoicePDFs.Model
         }
 
         /// <summary>
-        /// Which design to print with: a built-in template such as &#x60;tpl_modern&#x60; or &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template.
+        /// Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.
         /// </summary>
-        /// <value>Which design to print with: a built-in template such as &#x60;tpl_modern&#x60; or &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template.</value>
-        /// <example>tpl_modern</example>
+        /// <value>Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.</value>
+        /// <example>tpl_graphite</example>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 

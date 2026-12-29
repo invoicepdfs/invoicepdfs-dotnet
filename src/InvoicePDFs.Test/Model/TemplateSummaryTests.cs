@@ -73,6 +73,60 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Description'
+        /// </summary>
+        [Fact]
+        public void DescriptionTest()
+        {
+            // TODO unit test for the property 'Description'
+        }
+
+        /// <summary>
+        /// Test the property 'Category'
+        /// </summary>
+        [Fact]
+        public void CategoryTest()
+        {
+            // TODO unit test for the property 'Category'
+        }
+
+        /// <summary>
+        /// Test the property 'Colors'
+        /// </summary>
+        [Fact]
+        public void ColorsTest()
+        {
+            // TODO unit test for the property 'Colors'
+        }
+
+        /// <summary>
+        /// Test the property 'Tags'
+        /// </summary>
+        [Fact]
+        public void TagsTest()
+        {
+            // TODO unit test for the property 'Tags'
+        }
+
+        /// <summary>
+        /// Test the property 'PreviewUrl'
+        /// </summary>
+        [Fact]
+        public void PreviewUrlTest()
+        {
+            // TODO unit test for the property 'PreviewUrl'
+        }
+
+        /// <summary>
+        /// Test the property 'ThumbnailUrl'
+        /// </summary>
+        [Fact]
+        public void ThumbnailUrlTest()
+        {
+            // TODO unit test for the property 'ThumbnailUrl'
+        }
+
+        /// <summary>
         /// Test the property 'DocumentType'
         /// </summary>
         [Fact]

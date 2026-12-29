@@ -39,13 +39,15 @@ namespace InvoicePDFs.Model
         /// <param name="fontFamily">fontFamily.</param>
         /// <param name="headerText">headerText.</param>
         /// <param name="footerText">footerText.</param>
-        public TemplateConfig(string primaryColor = default(string), string accentColor = default(string), string fontFamily = default(string), string headerText = default(string), string footerText = default(string))
+        /// <param name="style">style.</param>
+        public TemplateConfig(string primaryColor = default(string), string accentColor = default(string), string fontFamily = default(string), string headerText = default(string), string footerText = default(string), TemplateStyle style = default(TemplateStyle))
         {
             this.PrimaryColor = primaryColor;
             this.AccentColor = accentColor;
             this.FontFamily = fontFamily;
             this.HeaderText = headerText;
             this.FooterText = footerText;
+            this.Style = style;
         }
 
         /// <summary>
@@ -79,6 +81,12 @@ namespace InvoicePDFs.Model
         public string FooterText { get; set; }
 
         /// <summary>
+        /// Gets or Sets Style
+        /// </summary>
+        [DataMember(Name = "style", EmitDefaultValue = true)]
+        public TemplateStyle Style { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -91,6 +99,7 @@ namespace InvoicePDFs.Model
             sb.Append("  FontFamily: ").Append(FontFamily).Append("\n");
             sb.Append("  HeaderText: ").Append(HeaderText).Append("\n");
             sb.Append("  FooterText: ").Append(FooterText).Append("\n");
+            sb.Append("  Style: ").Append(Style).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

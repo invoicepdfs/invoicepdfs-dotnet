@@ -126,6 +126,18 @@ namespace InvoicePDFs.Test.Api
         }
 
         /// <summary>
+        /// Test GetTemplatePreview
+        /// </summary>
+        [Fact]
+        public void GetTemplatePreviewTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string templateId = null;
+            //var response = instance.GetTemplatePreview(templateId);
+            //Assert.IsType<System.IO.Stream>(response);
+        }
+
+        /// <summary>
         /// Test ListCustomTemplates
         /// </summary>
         [Fact]
@@ -145,7 +157,11 @@ namespace InvoicePDFs.Test.Api
         public void ListTemplatesTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //var response = instance.ListTemplates();
+            //string? search = null;
+            //string? category = null;
+            //string? color = null;
+            //int? limit = null;
+            //var response = instance.ListTemplates(search, category, color, limit);
             //Assert.IsType<TemplatesListResponse>(response);
         }
 

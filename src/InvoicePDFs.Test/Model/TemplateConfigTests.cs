@@ -98,5 +98,14 @@ namespace InvoicePDFs.Test.Model
         {
             // TODO unit test for the property 'FooterText'
         }
+
+        /// <summary>
+        /// Test the property 'Style'
+        /// </summary>
+        [Fact]
+        public void StyleTest()
+        {
+            // TODO unit test for the property 'Style'
+        }
     }
 }

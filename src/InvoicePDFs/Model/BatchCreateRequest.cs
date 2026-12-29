@@ -62,10 +62,10 @@ namespace InvoicePDFs.Model
         /// </summary>
         /// <param name="operation">What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item. (default to OperationEnum.Render).</param>
         /// <param name="items">The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch&#39;s ZIP, named after its &#x60;external_id&#x60;, or its item id when it has none. (required).</param>
-        /// <param name="templateId">The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch. (default to &quot;tpl_modern&quot;).</param>
+        /// <param name="templateId">The template every item renders with: a built-in id such as &#x60;tpl_graphite&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so. (default to &quot;tpl_graphite&quot;).</param>
         /// <param name="templateVersion">templateVersion.</param>
         /// <param name="output">output.</param>
-        public BatchCreateRequest(OperationEnum? operation = OperationEnum.Render, List<BatchItemInput> items = default(List<BatchItemInput>), string templateId = @"tpl_modern", int? templateVersion = default(int?), BatchOutputOptions output = default(BatchOutputOptions))
+        public BatchCreateRequest(OperationEnum? operation = OperationEnum.Render, List<BatchItemInput> items = default(List<BatchItemInput>), string templateId = @"tpl_graphite", int? templateVersion = default(int?), BatchOutputOptions output = default(BatchOutputOptions))
         {
             // to ensure "items" is required (not null)
             if (items == null)
@@ -75,7 +75,7 @@ namespace InvoicePDFs.Model
             this.Items = items;
             this.Operation = operation;
             // use default value if no "templateId" provided
-            this.TemplateId = templateId ?? @"tpl_modern";
+            this.TemplateId = templateId ?? @"tpl_graphite";
             this.TemplateVersion = templateVersion;
             this.Output = output;
         }
@@ -88,9 +88,9 @@ namespace InvoicePDFs.Model
         public List<BatchItemInput> Items { get; set; }
 
         /// <summary>
-        /// The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch.
+        /// The template every item renders with: a built-in id such as &#x60;tpl_graphite&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.
         /// </summary>
-        /// <value>The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch.</value>
+        /// <value>The template every item renders with: a built-in id such as &#x60;tpl_graphite&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.</value>
         [DataMember(Name = "template_id", EmitDefaultValue = false)]
         public string TemplateId { get; set; }
 
