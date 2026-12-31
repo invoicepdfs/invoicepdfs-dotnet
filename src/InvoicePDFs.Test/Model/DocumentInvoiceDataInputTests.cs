@@ -190,6 +190,24 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Notes'
+        /// </summary>
+        [Fact]
+        public void NotesTest()
+        {
+            // TODO unit test for the property 'Notes'
+        }
+
+        /// <summary>
+        /// Test the property 'Terms'
+        /// </summary>
+        [Fact]
+        public void TermsTest()
+        {
+            // TODO unit test for the property 'Terms'
+        }
+
+        /// <summary>
         /// Test the property 'Payment'
         /// </summary>
         [Fact]

@@ -54,9 +54,11 @@ namespace InvoicePDFs.Model
         /// <param name="discounts">discounts.</param>
         /// <param name="shipping">shipping.</param>
         /// <param name="customFields">customFields.</param>
+        /// <param name="notes">Printed under Notes..</param>
+        /// <param name="terms">Printed under Terms..</param>
         /// <param name="payment">payment.</param>
         /// <param name="branding">branding.</param>
-        public DocumentInvoiceDataInput(string invoiceNumber = default(string), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), DocumentPartyInput seller = default(DocumentPartyInput), DocumentPartyInput buyer = default(DocumentPartyInput), DocumentPartyInput shipTo = default(DocumentPartyInput), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), string buyerReference = default(string), string precedingInvoiceNumber = default(string), List<DocumentLineItemInput> lineItems = default(List<DocumentLineItemInput>), List<DocumentDiscountInput> discounts = default(List<DocumentDiscountInput>), DocumentShippingInput shipping = default(DocumentShippingInput), List<DocumentCustomFieldInput> customFields = default(List<DocumentCustomFieldInput>), DocumentPaymentInput payment = default(DocumentPaymentInput), DocumentBrandingInput branding = default(DocumentBrandingInput))
+        public DocumentInvoiceDataInput(string invoiceNumber = default(string), DateOnly issueDate = default(DateOnly), DateOnly dueDate = default(DateOnly), string currency = default(string), DocumentPartyInput seller = default(DocumentPartyInput), DocumentPartyInput buyer = default(DocumentPartyInput), DocumentPartyInput shipTo = default(DocumentPartyInput), string taxScheme = default(string), DateOnly deliveryDate = default(DateOnly), string buyerReference = default(string), string precedingInvoiceNumber = default(string), List<DocumentLineItemInput> lineItems = default(List<DocumentLineItemInput>), List<DocumentDiscountInput> discounts = default(List<DocumentDiscountInput>), DocumentShippingInput shipping = default(DocumentShippingInput), List<DocumentCustomFieldInput> customFields = default(List<DocumentCustomFieldInput>), List<InvoiceNoteInput> notes = default(List<InvoiceNoteInput>), List<InvoiceTermInput> terms = default(List<InvoiceTermInput>), DocumentPaymentInput payment = default(DocumentPaymentInput), DocumentBrandingInput branding = default(DocumentBrandingInput))
         {
             // to ensure "invoiceNumber" is required (not null)
             if (invoiceNumber == null)
@@ -103,6 +105,8 @@ namespace InvoicePDFs.Model
             this.Discounts = discounts;
             this.Shipping = shipping;
             this.CustomFields = customFields;
+            this.Notes = notes;
+            this.Terms = terms;
             this.Payment = payment;
             this.Branding = branding;
         }
@@ -201,6 +205,20 @@ namespace InvoicePDFs.Model
         public List<DocumentCustomFieldInput> CustomFields { get; set; }
 
         /// <summary>
+        /// Printed under Notes.
+        /// </summary>
+        /// <value>Printed under Notes.</value>
+        [DataMember(Name = "notes", EmitDefaultValue = false)]
+        public List<InvoiceNoteInput> Notes { get; set; }
+
+        /// <summary>
+        /// Printed under Terms.
+        /// </summary>
+        /// <value>Printed under Terms.</value>
+        [DataMember(Name = "terms", EmitDefaultValue = false)]
+        public List<InvoiceTermInput> Terms { get; set; }
+
+        /// <summary>
         /// Gets or Sets Payment
         /// </summary>
         [DataMember(Name = "payment", EmitDefaultValue = true)]
@@ -235,6 +253,8 @@ namespace InvoicePDFs.Model
             sb.Append("  Discounts: ").Append(Discounts).Append("\n");
             sb.Append("  Shipping: ").Append(Shipping).Append("\n");
             sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
+            sb.Append("  Notes: ").Append(Notes).Append("\n");
+            sb.Append("  Terms: ").Append(Terms).Append("\n");
             sb.Append("  Payment: ").Append(Payment).Append("\n");
             sb.Append("  Branding: ").Append(Branding).Append("\n");
             sb.Append("}\n");

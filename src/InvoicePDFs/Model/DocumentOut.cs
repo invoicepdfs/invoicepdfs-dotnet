@@ -120,7 +120,7 @@ namespace InvoicePDFs.Model
         /// <param name="reason">reason.</param>
         /// <param name="templateId">The design it prints with. (required).</param>
         /// <param name="templateVersion">templateVersion.</param>
-        /// <param name="data">data (required).</param>
+        /// <param name="data">The document&#39;s content, in the shape &#x60;data&#x60; takes on the stateless endpoints such as &#x60;POST /documents/calculate&#x60; and &#x60;POST /documents/validate-compliance&#x60;, so it can be sent to them as is. Its state is on the document itself: &#x60;status&#x60;, &#x60;locale&#x60;, &#x60;source_document_id&#x60;. (required).</param>
         /// <param name="totals">totals (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
@@ -277,8 +277,9 @@ namespace InvoicePDFs.Model
         public int? TemplateVersion { get; set; }
 
         /// <summary>
-        /// Gets or Sets Data
+        /// The document&#39;s content, in the shape &#x60;data&#x60; takes on the stateless endpoints such as &#x60;POST /documents/calculate&#x60; and &#x60;POST /documents/validate-compliance&#x60;, so it can be sent to them as is. Its state is on the document itself: &#x60;status&#x60;, &#x60;locale&#x60;, &#x60;source_document_id&#x60;.
         /// </summary>
+        /// <value>The document&#39;s content, in the shape &#x60;data&#x60; takes on the stateless endpoints such as &#x60;POST /documents/calculate&#x60; and &#x60;POST /documents/validate-compliance&#x60;, so it can be sent to them as is. Its state is on the document itself: &#x60;status&#x60;, &#x60;locale&#x60;, &#x60;source_document_id&#x60;.</value>
         [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, Object> Data { get; set; }
 

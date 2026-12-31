@@ -91,6 +91,15 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'HeaderText'
+        /// </summary>
+        [Fact]
+        public void HeaderTextTest()
+        {
+            // TODO unit test for the property 'HeaderText'
+        }
+
+        /// <summary>
         /// Test the property 'FooterText'
         /// </summary>
         [Fact]
