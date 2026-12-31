@@ -95,6 +95,28 @@ namespace InvoicePDFs.Model
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public DocumentTypeEnum? DocumentType { get; set; }
         /// <summary>
+        /// Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.
+        /// </summary>
+        /// <value>Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum SchemaVersionEnum
+        {
+            /// <summary>
+            /// Enum _10 for value: 1.0
+            /// </summary>
+            [EnumMember(Value = "1.0")]
+            _10 = 1
+        }
+
+
+        /// <summary>
+        /// Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.
+        /// </summary>
+        /// <value>Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.</value>
+        [DataMember(Name = "schema_version", EmitDefaultValue = false)]
+        [Obsolete]
+        public SchemaVersionEnum? SchemaVersion { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRenderRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -103,10 +125,11 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="DocumentRenderRequest" /> class.
         /// </summary>
         /// <param name="documentType">Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;. (default to DocumentTypeEnum.Invoice).</param>
+        /// <param name="schemaVersion">Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version. (default to SchemaVersionEnum._10).</param>
         /// <param name="data">data (required).</param>
         /// <param name="template">template (required).</param>
         /// <param name="output">output.</param>
-        public DocumentRenderRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, DocumentInvoiceDataInput data = default(DocumentInvoiceDataInput), DocumentTemplateRef template = default(DocumentTemplateRef), DocumentOutputOptions output = default(DocumentOutputOptions))
+        public DocumentRenderRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, SchemaVersionEnum? schemaVersion = SchemaVersionEnum._10, DocumentInvoiceDataInput data = default(DocumentInvoiceDataInput), DocumentTemplateRef template = default(DocumentTemplateRef), DocumentOutputOptions output = default(DocumentOutputOptions))
         {
             // to ensure "data" is required (not null)
             if (data == null)
@@ -121,6 +144,7 @@ namespace InvoicePDFs.Model
             }
             this.Template = template;
             this.DocumentType = documentType;
+            this.SchemaVersion = schemaVersion;
             this.Output = output;
         }
 
@@ -151,6 +175,7 @@ namespace InvoicePDFs.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class DocumentRenderRequest {\n");
             sb.Append("  DocumentType: ").Append(DocumentType).Append("\n");
+            sb.Append("  SchemaVersion: ").Append(SchemaVersion).Append("\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("  Template: ").Append(Template).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");

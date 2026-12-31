@@ -64,6 +64,15 @@ namespace InvoicePDFs.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'SchemaVersion'
+        /// </summary>
+        [Fact]
+        public void SchemaVersionTest()
+        {
+            // TODO unit test for the property 'SchemaVersion'
+        }
+
+        /// <summary>
         /// Test the property 'Data'
         /// </summary>
         [Fact]

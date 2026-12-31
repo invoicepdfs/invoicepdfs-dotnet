@@ -95,6 +95,28 @@ namespace InvoicePDFs.Model
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public DocumentTypeEnum? DocumentType { get; set; }
         /// <summary>
+        /// Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.
+        /// </summary>
+        /// <value>Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum SchemaVersionEnum
+        {
+            /// <summary>
+            /// Enum _10 for value: 1.0
+            /// </summary>
+            [EnumMember(Value = "1.0")]
+            _10 = 1
+        }
+
+
+        /// <summary>
+        /// Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.
+        /// </summary>
+        /// <value>Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.</value>
+        [DataMember(Name = "schema_version", EmitDefaultValue = false)]
+        [Obsolete]
+        public SchemaVersionEnum? SchemaVersion { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentComplianceRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -103,9 +125,10 @@ namespace InvoicePDFs.Model
         /// Initializes a new instance of the <see cref="DocumentComplianceRequest" /> class.
         /// </summary>
         /// <param name="documentType">Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;. (default to DocumentTypeEnum.Invoice).</param>
+        /// <param name="schemaVersion">Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version. (default to SchemaVersionEnum._10).</param>
         /// <param name="data">data (required).</param>
         /// <param name="profile">Which ruleset to hold the document to, one of: &#x60;factur_x_en16931&#x60; (Factur-X / ZUGFeRD (EN 16931 profile)); &#x60;peppol_bis_billing_3&#x60; (Peppol BIS Billing 3.0); &#x60;xrechnung_ubl&#x60; (XRechnung 3.0 (UBL)); &#x60;xrechnung_cii&#x60; (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it. (required).</param>
-        public DocumentComplianceRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, DocumentInvoiceDataInput data = default(DocumentInvoiceDataInput), string profile = default(string))
+        public DocumentComplianceRequest(DocumentTypeEnum? documentType = DocumentTypeEnum.Invoice, SchemaVersionEnum? schemaVersion = SchemaVersionEnum._10, DocumentInvoiceDataInput data = default(DocumentInvoiceDataInput), string profile = default(string))
         {
             // to ensure "data" is required (not null)
             if (data == null)
@@ -120,6 +143,7 @@ namespace InvoicePDFs.Model
             }
             this.Profile = profile;
             this.DocumentType = documentType;
+            this.SchemaVersion = schemaVersion;
         }
 
         /// <summary>
@@ -145,6 +169,7 @@ namespace InvoicePDFs.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class DocumentComplianceRequest {\n");
             sb.Append("  DocumentType: ").Append(DocumentType).Append("\n");
+            sb.Append("  SchemaVersion: ").Append(SchemaVersion).Append("\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("  Profile: ").Append(Profile).Append("\n");
             sb.Append("}\n");
