@@ -45,6 +45,7 @@ jobs:
       - name: Fetch OpenAPI spec
         run: |
           curl -fsSL -H "Accept: application/vnd.github.raw+json" \
+            -H "Authorization: Bearer ${{ github.token }}" \
             "https://api.github.com/repos/invoicepdfs/invoicepdfs-openapi/contents/openapi-3.0.json?ref=v${{ steps.v.outputs.version }}" \
             -o openapi.json
       - name: Generate client
