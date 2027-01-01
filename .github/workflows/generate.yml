@@ -4,13 +4,23 @@ name: Generate SDK
 # Run manually (Actions tab) or triggered automatically when the spec updates.
 # Requires org/repo secret SDK_SYNC_TOKEN (read access to invoicepdfs-openapi).
 
+run-name: Generate SDK from spec ${{ inputs.spec_ref || github.event.client_payload.spec_ref || 'main' }}
+
 on:
   workflow_dispatch:
+    inputs:
+      spec_ref:
+        description: "invoicepdfs-openapi ref to generate from: main, or a release tag such as v0.4.0"
+        default: main
   repository_dispatch:
     types: [spec-updated]
 
 permissions:
   contents: write
+
+# A repository_dispatch sets client_payload.spec_ref; without one this follows main.
+env:
+  SPEC_REF: ${{ inputs.spec_ref || github.event.client_payload.spec_ref || 'main' }}
 
 concurrency:
   group: generate-${{ github.repository }}
@@ -22,12 +32,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch latest OpenAPI spec
+      - name: Fetch the OpenAPI spec at ${{ env.SPEC_REF }}
         run: |
+          if ! [[ "$SPEC_REF" =~ ^(main|v[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::spec_ref must be main or a vX.Y.Z tag, not '$SPEC_REF'."
+            exit 1
+          fi
           curl -fsSL \
             -H "Accept: application/vnd.github.raw+json" \
-            "https://api.github.com/repos/invoicepdfs/invoicepdfs-openapi/contents/openapi-3.0.json?ref=main" \
+            "https://api.github.com/repos/invoicepdfs/invoicepdfs-openapi/contents/openapi-3.0.json?ref=${SPEC_REF}" \
             -o openapi.json
+          declared="$(jq -r .info.version openapi.json)"
+          if [[ "$SPEC_REF" == v* ]] && [ "$declared" != "${SPEC_REF#v}" ]; then
+            echo "::error::$SPEC_REF holds a spec declaring $declared."
+            exit 1
+          fi
 
       # This generator's default is a literal 1.0.0, and unlike typescript-fetch and
       # java it does not fall back to the spec's version — so the package declared
@@ -86,10 +105,12 @@ jobs:
           git config user.name "invoicepdfs-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then
+          if git diff --cached --quiet && [ "$SPEC_REF" = main ]; then
             echo "No changes."
           else
-            git commit -m "Regenerate client from OpenAPI spec"
+            # A tag always gets a commit naming it, even an empty one: the API's
+            # release workflow tags the commit that names its spec.
+            git commit --allow-empty -m "Regenerate client from OpenAPI spec (spec $SPEC_REF)"
             for a in 1 2 3 4 5; do
               git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)" || true
               git push && break

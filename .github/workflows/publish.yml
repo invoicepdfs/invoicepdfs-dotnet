@@ -28,10 +28,24 @@ jobs:
           else
             echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
           fi
+      # The tag is the release, but the committed src/InvoicePDFs/InvoicePDFs.csproj is what the API's
+      # release workflow generated for it. Asserted rather than patched from the
+      # tag, so a package never ships a version its repository disagrees with.
+      - name: Tag and src/InvoicePDFs/InvoicePDFs.csproj agree
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          declared="$(sed -nE 's#.*<Version>([^<]+)</Version>.*#\1#p' src/InvoicePDFs/InvoicePDFs.csproj | head -1)"
+          echo "release=$VERSION src/InvoicePDFs/InvoicePDFs.csproj=$declared"
+          if [ "$declared" != "$VERSION" ]; then
+            echo "::error::version mismatch: releasing $VERSION, but src/InvoicePDFs/InvoicePDFs.csproj declares $declared." \
+                 "Release the commit the API release workflow tagged."
+            exit 1
+          fi
       - name: Fetch OpenAPI spec
         run: |
           curl -fsSL -H "Accept: application/vnd.github.raw+json" \
-            "https://api.github.com/repos/invoicepdfs/invoicepdfs-openapi/contents/openapi-3.0.json?ref=main" \
+            "https://api.github.com/repos/invoicepdfs/invoicepdfs-openapi/contents/openapi-3.0.json?ref=v${{ steps.v.outputs.version }}" \
             -o openapi.json
       - name: Generate client
         run: |
