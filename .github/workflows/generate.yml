@@ -40,6 +40,7 @@ jobs:
           fi
           curl -fsSL \
             -H "Accept: application/vnd.github.raw+json" \
+            -H "Authorization: Bearer ${{ github.token }}" \
             "https://api.github.com/repos/invoicepdfs/invoicepdfs-openapi/contents/openapi-3.0.json?ref=${SPEC_REF}" \
             -o openapi.json
           declared="$(jq -r .info.version openapi.json)"
